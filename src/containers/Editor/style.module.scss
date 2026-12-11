@@ -5,6 +5,22 @@
     flex-wrap: wrap;
 }
 
+.spoilerButton {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    border-radius: 4px;
+    padding: 0 6px;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
+
+    &:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: -2px;
+    }
+}
+
 .textarea {
     width: 100%;
     padding: 8px 14px;

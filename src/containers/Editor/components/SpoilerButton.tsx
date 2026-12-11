@@ -1,6 +1,7 @@
 import MdEditor, { type PluginProps } from 'react-markdown-editor-lite';
 import { useTranslation } from '@/modules/i18next';
 import { SPOILER_MARKER } from '@/utils/spoiler';
+import style from '../style.module.scss';
 
 function SpoilerButton({ editor }: PluginProps) {
     const { t } = useTranslation();
@@ -27,7 +28,7 @@ function SpoilerButton({ editor }: PluginProps) {
     return (
         <button
             type="button"
-            className="button"
+            className={`button ${style.spoilerButton}`}
             title={t('editor.insert_spoiler')}
             onClick={insertSpoiler}
         >
