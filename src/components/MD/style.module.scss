@@ -4,6 +4,22 @@
         margin: 0 0 0.5rem 0;
     }
 
+    details {
+        border: 1px solid currentColor;
+        border-radius: 6px;
+        padding: 0.5rem 0.75rem;
+        margin: 1rem 0;
+    }
+
+    summary {
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+    details:not([open]) > summary {
+        margin-bottom: 0;
+    }
+
     // Headings
     h1,
     h2,

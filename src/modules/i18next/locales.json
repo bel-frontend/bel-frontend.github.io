@@ -87,6 +87,8 @@
             "metadata_label": "Метаданыя",
             "mode_both": "Р | П",
             "mode_editor": "Рэдактар",
+            "insert_spoiler": "Уставіць спойлер",
+            "spoiler_placeholder": "Схаваны тэкст",
             "mode_preview": "Перадагляд",
             "pin_label": "Замацаваць уверсе",
             "pin_top_label": "Замацаваць уверсе",
@@ -109,6 +111,7 @@
             "tooltip": "Збіраем на падтрымку інфраструктуры і паляпшэнне нашага сайту"
         },
         "article": {
+            "spoiler": "Спойлер",
             "comment_name_placeholder": "Ваша імя",
             "like_login_required": "Увайдзіце, каб пазначыць падабайку",
             "like_question": "Спадабаўся артыкул?",
@@ -388,6 +391,8 @@
             "metadata_label": "Metadata",
             "mode_both": "E | P",
             "mode_editor": "Editor",
+            "insert_spoiler": "Insert spoiler",
+            "spoiler_placeholder": "Hidden text",
             "mode_preview": "Preview",
             "pin_label": "Pin to top",
             "pin_top_label": "Pin to top",
@@ -410,6 +415,7 @@
             "tooltip": "Support our infrastructure and site improvement"
         },
         "article": {
+            "spoiler": "Spoiler",
             "comment_name_placeholder": "Your name",
             "like_login_required": "Log in to like",
             "like_question": "Did you like the article?",

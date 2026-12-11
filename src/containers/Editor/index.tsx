@@ -5,7 +5,6 @@ import { debounce } from 'lodash';
 import { useTranslation } from '@/modules/i18next';
 
 import MdEditor from 'react-markdown-editor-lite';
-import MarkdownIt from 'markdown-it';
 
 import TextField from '@mui/material/TextField';
 import TextareaAutosize from '@mui/material/TextareaAutosize';
@@ -36,12 +35,12 @@ import { AUTOSAVE_STORAGE_KEY, AUTOSAVE_INTERVAL_MS } from './constants';
 import { UploadController } from './components/UploadController';
 import { EditorChatDrawer } from './components/EditorChatDrawer';
 import { usePreviewWindow } from './usePreviewWindow';
+import { renderMarkdown } from './renderMarkdown';
+import './components/SpoilerButton';
 
 import 'react-markdown-editor-lite/lib/index.css';
 import style from './style.module.scss';
 import { Save } from '@mui/icons-material';
-
-const mdParser = new MarkdownIt({ typographer: true });
 
 const Editor = ({ params: { id } }: { params: { id: number | string } }) => {
     const history = useRouter();
@@ -78,9 +77,12 @@ const Editor = ({ params: { id } }: { params: { id: number | string } }) => {
     ]);
     const [previewContent, setPreviewContent] = React.useState(values.content);
 
+    const spoilerLabel = t('article.spoiler');
+
     // Preview window hook
     const { openPreviewWindow, isPreviewWindowOpen } = usePreviewWindow({
         previewContent,
+        spoilerLabel,
         title: t('editor.preview_window_title'),
     });
 
@@ -443,7 +445,7 @@ const Editor = ({ params: { id } }: { params: { id: number | string } }) => {
                                 <>
                                     <MdEditor
                                         renderHTML={(text) =>
-                                            mdParser.render(text)
+                                            renderMarkdown(text, spoilerLabel)
                                         }
                                         onChange={({ text }) =>
                                             setFieldValue('content', text)

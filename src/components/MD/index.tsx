@@ -3,6 +3,8 @@ import React, { memo, useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import { useTranslation } from '@/modules/i18next';
+import { remarkSpoilers } from './remarkSpoilers';
 import { CodeBlock } from './CodeBlock';
 import { Popup } from '../Popup';
 import style from './style.module.scss';
@@ -13,6 +15,7 @@ const Mermaid = dynamic(
 );
 
 export const MD = memo(({ children, className = '' }: any) => {
+    const { t } = useTranslation();
     const [imageModal, setImageModal] = useState<{
         isOpen: boolean;
         src: string;
@@ -90,7 +93,10 @@ export const MD = memo(({ children, className = '' }: any) => {
         <>
             <ReactMarkdown
                 className={[style.container, className].join(' ')}
-                remarkPlugins={[remarkGfm]}
+                remarkPlugins={[
+                    remarkGfm,
+                    [remarkSpoilers, { label: t('article.spoiler') }],
+                ]}
                 components={components}
             >
                 {children}

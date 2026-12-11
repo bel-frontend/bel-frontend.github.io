@@ -1,11 +1,10 @@
 import { useState, useCallback, useEffect } from 'react';
-import MarkdownIt from 'markdown-it';
-
-const mdParser = new MarkdownIt({ typographer: true });
+import { renderMarkdown } from './renderMarkdown';
 
 interface UsePreviewWindowProps {
     previewContent: string;
     title: string;
+    spoilerLabel: string;
 }
 
 /**
@@ -15,6 +14,7 @@ interface UsePreviewWindowProps {
 export const usePreviewWindow = ({
     previewContent,
     title,
+    spoilerLabel,
 }: UsePreviewWindowProps) => {
     const [previewWindow, setPreviewWindow] = useState<Window | null>(null);
 
@@ -157,6 +157,17 @@ export const usePreviewWindow = ({
                             padding: 0;
                         }
 
+                        details {
+                            border: 1px solid currentColor;
+                            border-radius: 6px;
+                            padding: 0.5rem 0.75rem;
+                        }
+
+                        summary {
+                            cursor: pointer;
+                            font-weight: 600;
+                        }
+
                         /* Blockquotes */
                         blockquote {
                             border-left: 4px solid rgba(0, 0, 0, 0.2);
@@ -267,7 +278,7 @@ export const usePreviewWindow = ({
                 newWindow.postMessage(
                     {
                         type: 'UPDATE_PREVIEW',
-                        content: mdParser.render(previewContent),
+                        content: renderMarkdown(previewContent, spoilerLabel),
                     },
                     window.location.origin,
                 );
@@ -283,18 +294,18 @@ export const usePreviewWindow = ({
                 }
             }, 500);
         }
-    }, [previewContent, title]);
+    }, [previewContent, spoilerLabel, title]);
 
     // Update preview content when it changes
     useEffect(() => {
-        if (previewWindow && !previewWindow.closed && previewContent) {
-            const renderedHtml = mdParser.render(previewContent);
+        if (previewWindow && !previewWindow.closed) {
+            const renderedHtml = renderMarkdown(previewContent, spoilerLabel);
             previewWindow.postMessage(
                 { type: 'UPDATE_PREVIEW', content: renderedHtml },
                 window.location.origin,
             );
         }
-    }, [previewContent, previewWindow]);
+    }, [previewContent, previewWindow, spoilerLabel]);
 
     // Cleanup preview window on unmount
     useEffect(() => {
