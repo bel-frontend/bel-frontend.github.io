@@ -189,7 +189,30 @@
             "cancel": "Скасаваць",
             "tabs": {
                 "users": "Карыстальнікі",
-                "moderation": "Мадэрацыя"
+                "moderation": "Мадэрацыя",
+                "news": "Навіны"
+            },
+            "news": {
+                "stats": "Навін на сайце: {{news}} (схаваных: {{hidden}}) · sentArticlesWithNews: {{sent}} · fetchedArticles: {{fetched}}",
+                "history_title": "Гісторыя адпраўленых навін",
+                "history_hint": "Калекцыя sentArticlesWithNews: па ёй пайплайн вызначае, што навіна ўжо была адпраўлена.",
+                "include_fetched": "Таксама ачысціць fetchedArticles (інакш старыя навіны не будуць апрацаваныя паўторна)",
+                "clear_history": "Ачысціць гісторыю",
+                "clear_history_confirm": "Выдаліць усе запісы з sentArticlesWithNews{{fetched}}? Гэта нельга адмяніць.",
+                "clear_history_done": "Выдалена: sentArticlesWithNews — {{sent}}, fetchedArticles — {{fetched}}",
+                "list_title": "Навіны на сайце",
+                "delete_all": "Выдаліць усе навіны",
+                "delete_all_confirm": "Выдаліць УСЕ навіны са стужкі сайта? Гэта нельга адмяніць.",
+                "delete_all_done": "Выдалена навін: {{count}}",
+                "delete": "Выдаліць",
+                "delete_confirm": "Выдаліць навіну «{{title}}»?",
+                "title": "Загаловак",
+                "category": "Катэгорыя",
+                "source": "Крыніца",
+                "published": "Апублікавана",
+                "hidden": "Схавана",
+                "empty": "Навін няма",
+                "error": "Памылка запыту"
             },
             "users": {
                 "search": "Пошук па email",
@@ -480,7 +503,30 @@
             "cancel": "Cancel",
             "tabs": {
                 "users": "Users",
-                "moderation": "Moderation"
+                "moderation": "Moderation",
+                "news": "News"
+            },
+            "news": {
+                "stats": "News on site: {{news}} (hidden: {{hidden}}) · sentArticlesWithNews: {{sent}} · fetchedArticles: {{fetched}}",
+                "history_title": "Sent news history",
+                "history_hint": "The sentArticlesWithNews collection is used by the pipeline to detect already sent news.",
+                "include_fetched": "Also clear fetchedArticles (otherwise old news will not be reprocessed)",
+                "clear_history": "Clear history",
+                "clear_history_confirm": "Delete all records from sentArticlesWithNews{{fetched}}? This cannot be undone.",
+                "clear_history_done": "Deleted: sentArticlesWithNews — {{sent}}, fetchedArticles — {{fetched}}",
+                "list_title": "News on the site",
+                "delete_all": "Delete all news",
+                "delete_all_confirm": "Delete ALL news from the site feed? This cannot be undone.",
+                "delete_all_done": "News deleted: {{count}}",
+                "delete": "Delete",
+                "delete_confirm": "Delete news \u201c{{title}}\u201d?",
+                "title": "Title",
+                "category": "Category",
+                "source": "Source",
+                "published": "Published",
+                "hidden": "Hidden",
+                "empty": "No news",
+                "error": "Request failed"
             },
             "users": {
                 "search": "Search by email",

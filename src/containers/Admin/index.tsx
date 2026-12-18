@@ -10,6 +10,7 @@ import { checkPermission } from '@/utils/permissions';
 import { USER_ROLES } from '@/constants/users';
 import { UsersTab } from './components/UsersTab';
 import { ModerationTab } from './components/ModerationTab';
+import { NewsTab } from './components/NewsTab';
 
 export default function Admin() {
     const { t } = useTranslation();
@@ -44,15 +45,16 @@ export default function Admin() {
                 >
                     <Tab label={t('admin.tabs.users')} />
                     <Tab label={t('admin.tabs.moderation')} />
+                    <Tab label={t('admin.tabs.news')} />
                 </Tabs>
                 {tab === 0 ? (
                     <UsersTab
                         currentUserId={currentUser?.user_id}
                         currentUserRole={currentUser?.role}
                     />
-                ) : (
-                    <ModerationTab />
-                )}
+                ) : null}
+                {tab === 1 ? <ModerationTab /> : null}
+                {tab === 2 ? <NewsTab /> : null}
             </Card>
         </Box>
     );
