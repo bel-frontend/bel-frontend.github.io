@@ -240,6 +240,7 @@
         },
         "header": {
             "menu": {
+                "news": "Навіны",
                 "lessons": "Урокі",
                 "contacts": "Кантакты",
                 "create_article": "Стварыць артыкул",
@@ -530,6 +531,7 @@
         },
         "header": {
             "menu": {
+                "news": "News",
                 "lessons": "Lessons",
                 "contacts": "Contacts",
                 "create_article": "Create Article",

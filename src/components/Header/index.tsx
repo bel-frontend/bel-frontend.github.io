@@ -9,6 +9,7 @@ import Box from '@mui/material/Box';
 import Toolbar from '@mui/material/Toolbar';
 import IconButton from '@mui/material/IconButton';
 import SchoolIcon from '@mui/icons-material/School';
+import NewspaperIcon from '@mui/icons-material/Newspaper';
 import SearchIcon from '@mui/icons-material/Search';
 import InputAdornment from '@mui/material/InputAdornment';
 import TextField from '@mui/material/TextField';
@@ -156,6 +157,12 @@ export const Header = ({ userIsAuth, isMobile }: any) => {
                     </MenuItem>
                 </>
             ) : null}
+            <MenuItem onClick={() => { router.push('/news'); handleMobileMenuClose(); }}>
+                <IconButton aria-label={t('header.menu.news')} color="inherit">
+                    <NewspaperIcon />
+                </IconButton>
+                <p>{t('header.menu.news')}</p>
+            </MenuItem>
             <MenuItem onClick={() => { router.push('/lessons'); handleMobileMenuClose(); }}>
                 <IconButton aria-label={t('header.menu.lessons')} color="inherit">
                     <SchoolIcon />
@@ -222,6 +229,14 @@ export const Header = ({ userIsAuth, isMobile }: any) => {
                         />
                         <Box sx={{ flexGrow: 1 }} />
                         <Box sx={{ display: 'flex', alignItems: 'center' }}>
+                            <IconButton
+                                color="inherit"
+                                aria-label={t('header.menu.news')}
+                                title={t('header.menu.news')}
+                                onClick={() => router.push('/news')}
+                            >
+                                <NewspaperIcon />
+                            </IconButton>
                             <ThemeToggle />
                             <LanguageSwitcher />
                             <IconButton
