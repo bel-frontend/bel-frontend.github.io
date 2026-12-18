@@ -3,7 +3,11 @@
  * Не выкарыстоўвае redux, каб можна было выклікаць з server components.
  */
 
-export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'https://api.bel-geek.com';
+// У dev — лакальны бэкэнд (як у src/modules/saga.ts), у prod — api.bel-geek.com.
+// Перавызначаецца праз NEXT_PUBLIC_API_URL.
+export const API_URL =
+    process.env.NEXT_PUBLIC_API_URL ??
+    (process.env.NODE_ENV === 'development' ? 'http://localhost:3002' : 'https://api.bel-geek.com');
 export const NEWS_REVALIDATE_SECONDS = 300;
 
 export const NEWS_CATEGORIES = [
@@ -72,6 +76,7 @@ export const fetchNewsList = async ({
             next: { revalidate: NEWS_REVALIDATE_SECONDS, tags: ['news'] },
         });
         if (!res.ok) {
+            console.warn(`fetchNewsList: ${res.status} from ${API_URL}/news`);
             return EMPTY_LIST(page, limit);
         }
         return (await res.json()) as NewsListResponse;
