@@ -17,6 +17,15 @@ const GET_GEMINI_NEWS_REQUEST = `${modules}/GET_GEMINI_NEWS_REQUEST`;
 const getOpenAiNewsRequest = actionCreator(GET_OPENAI_NEWS_REQUEST);
 const getGeminiNewsRequest = actionCreator(GET_GEMINI_NEWS_REQUEST);
 
+const HIDE_NEWS_REQUEST = `${modules}/HIDE_NEWS_REQUEST`;
+export const hideNewsRequest = actionCreator(HIDE_NEWS_REQUEST);
+
+apiRoutes.add(HIDE_NEWS_REQUEST, ({ id, hidden = true }: any = {}) => ({
+    url: `/news/${id}/hide`,
+    method: 'patch',
+    data: { hidden },
+}));
+
 apiRoutes.add(GET_OPENAI_NEWS_REQUEST, () => {
     return {
         url: `/get-rss-news`,

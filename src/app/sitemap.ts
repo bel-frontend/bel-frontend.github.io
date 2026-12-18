@@ -4,6 +4,7 @@ import {
     getArticlesIdsRequest,
     getArticlesIdsSelector,
 } from '@/modules/artickles';
+import { fetchNewsList } from '@/modules/news/api';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const { articles = [] } = await getDataWrapper(
@@ -14,6 +15,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         },
         {},
     );
+
+    const { items: news } = await fetchNewsList({ limit: 50 });
 
     const url = 'https://bel-geek.com';
 
@@ -30,6 +33,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             changeFrequency: 'yearly',
             priority: 1,
         },
+        {
+            url: `${url}/news`,
+            lastModified: news[0]?.createdAt ? new Date(news[0].createdAt) : new Date(),
+            changeFrequency: 'hourly',
+            priority: 0.9,
+        },
+        ...news.map((item) => ({
+            url: `${url}/news/${item._id}`,
+            lastModified: new Date(item.createdAt),
+            changeFrequency: 'monthly' as const,
+            priority: 0.6,
+        })),
         ...articles.map(({ artickle_id }: { artickle_id: number }) => ({
             url: `${url}/article/${artickle_id}`,
             lastModified: new Date(),

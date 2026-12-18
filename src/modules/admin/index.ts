@@ -86,3 +86,66 @@ export const getAdminUsersSelector = apiSelector(GET_ADMIN_USERS_REQUEST);
 export const getModerationArticlesSelector = apiSelector(
     GET_MODERATION_ARTICLES_REQUEST,
 );
+
+// ============================================
+// 📰 Навіны (адмінка)
+// ============================================
+
+export interface AdminNewsItem {
+    _id: string;
+    title: string;
+    category: string;
+    source: string;
+    link: string;
+    publishedAt: string;
+    hidden: boolean;
+}
+
+export interface AdminNewsStats {
+    sentArticles: number;
+    fetchedArticles: number;
+    news: number;
+    hiddenNews: number;
+}
+
+export const GET_ADMIN_NEWS_STATS_REQUEST = `${modules}/GET_ADMIN_NEWS_STATS_REQUEST`;
+export const GET_ADMIN_NEWS_REQUEST = `${modules}/GET_ADMIN_NEWS_REQUEST`;
+export const CLEAR_SENT_ARTICLES_REQUEST = `${modules}/CLEAR_SENT_ARTICLES_REQUEST`;
+export const DELETE_ALL_NEWS_REQUEST = `${modules}/DELETE_ALL_NEWS_REQUEST`;
+export const DELETE_NEWS_REQUEST = `${modules}/DELETE_NEWS_REQUEST`;
+
+export const getAdminNewsStatsRequest = actionCreator(GET_ADMIN_NEWS_STATS_REQUEST);
+export const getAdminNewsRequest = actionCreator(GET_ADMIN_NEWS_REQUEST);
+export const clearSentArticlesRequest = actionCreator(CLEAR_SENT_ARTICLES_REQUEST);
+export const deleteAllNewsRequest = actionCreator(DELETE_ALL_NEWS_REQUEST);
+export const deleteNewsRequest = actionCreator(DELETE_NEWS_REQUEST);
+
+apiRoutes.add(GET_ADMIN_NEWS_STATS_REQUEST, () => ({
+    url: `/admin/news/stats`,
+    method: 'get',
+}));
+
+apiRoutes.add(GET_ADMIN_NEWS_REQUEST, ({ ...params }: any = {}) => ({
+    url: `/admin/news`,
+    method: 'get',
+    params,
+}));
+
+apiRoutes.add(CLEAR_SENT_ARTICLES_REQUEST, ({ includeFetched = false }: any = {}) => ({
+    url: `/admin/news/sent-articles`,
+    method: 'delete',
+    params: { includeFetched: String(Boolean(includeFetched)) },
+}));
+
+apiRoutes.add(DELETE_ALL_NEWS_REQUEST, () => ({
+    url: `/admin/news`,
+    method: 'delete',
+}));
+
+apiRoutes.add(DELETE_NEWS_REQUEST, ({ id }: any = {}) => ({
+    url: `/admin/news/${id}`,
+    method: 'delete',
+}));
+
+export const getAdminNewsStatsSelector = apiSelector(GET_ADMIN_NEWS_STATS_REQUEST);
+export const getAdminNewsSelector = apiSelector(GET_ADMIN_NEWS_REQUEST);

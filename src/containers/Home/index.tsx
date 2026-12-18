@@ -21,6 +21,7 @@ import Pagination from './components/Pagination';
 import { EpisodePreview } from './components/EpisodePreview/';
 import { TelegramLink } from './components/TelegramLink';
 import { TagsCloud } from './components/TagsCloud';
+import { LatestNews } from '@/containers/News/LatestNews';
 
 import style from './style.module.scss';
 
@@ -119,6 +120,8 @@ const Home = async ({
                 <TelegramLink className={style.telegram} />
 
                 <Box sx={{ mb: 3 }}><Link href="/lessons">Урокі: падрыхтоўка да AWS Certified AI Practitioner</Link></Box>
+
+                {Number(page) === 1 && !searchText && !tagsFilter ? <LatestNews /> : null}
 
                 <TagsCloud tags={tags} />
 
