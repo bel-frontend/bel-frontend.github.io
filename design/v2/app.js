@@ -144,13 +144,43 @@
         b.addEventListener('click', () => document.getElementById(b.dataset.jump)?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })),
     );
 
+    // ---------- Відэа і стрымы ----------
+    // колькасць гледачоў «жыве»
+    every(2600, () => document.querySelectorAll('[data-viewers]').forEach((el) => {
+        const base = Number(el.dataset.viewers);
+        const cur = Number(el.textContent) || base;
+        const next = Math.max(1, Math.round(cur + (Math.random() - 0.45) * Math.max(3, base * 0.04)));
+        el.textContent = next;
+    }));
+    document.querySelectorAll('[data-remind]').forEach((b) => b.addEventListener('click', (e) => {
+        e.preventDefault();
+        b.classList.toggle('on');
+        const label = b.querySelector('span');
+        if (label) label.textContent = b.classList.contains('on') ? 'Нагадаем' : 'Нагадаць';
+    }));
+    document.querySelectorAll('[data-vtab]').forEach((t) => t.addEventListener('click', () => {
+        document.querySelectorAll('[data-vtab]').forEach((x) => x.classList.toggle('on', x === t));
+        document.querySelectorAll('.vgrid .vcard').forEach((c) => c.classList.toggle('hide', t.dataset.vtab !== 'all' && c.dataset.cat !== t.dataset.vtab));
+    }));
+    document.querySelector('[data-player]')?.addEventListener('click', (e) => {
+        const p = e.currentTarget;
+        if (e.target.closest('a')) return;
+        p.classList.add('clicked');
+        p.querySelector('.player-note').textContent = 'Тут загрузіцца плэер Twitch (player.twitch.tv?parent=bel-geek.com)';
+    });
+
+    // ---------- Мабільнае меню раздзелаў ----------
+    document.querySelector('[data-menu]')?.addEventListener('click', () => body.classList.toggle('menu-open'));
+    document.querySelectorAll('.menu-sheet a').forEach((a) => a.addEventListener('click', () => body.classList.remove('menu-open')));
+    if (q.has('menu')) body.classList.add('menu-open');
+
     // ---------- Змест на мабільных (bottom sheet) ----------
     const backdrop = document.createElement('div');
     backdrop.className = 'toc-backdrop';
     document.body.append(backdrop);
     const closeToc = () => document.body.classList.remove('toc-open');
     document.querySelector('[data-toc]')?.addEventListener('click', () => document.body.classList.toggle('toc-open'));
-    backdrop.addEventListener('click', closeToc);
+    backdrop.addEventListener('click', () => { closeToc(); body.classList.remove('menu-open'); });
     document.querySelectorAll('.toc a').forEach((a) => a.addEventListener('click', closeToc));
     if (new URLSearchParams(location.search).has('toc')) document.body.classList.add('toc-open');
 

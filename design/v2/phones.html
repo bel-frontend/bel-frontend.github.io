@@ -20,7 +20,7 @@
     const theme = q.get('theme') === 'dark' ? 'dark' : 'light';
     if (theme === 'dark') document.body.classList.add('dark');
     const names = { home: 'Галоўная', article: 'Артыкул', news: 'Навіны', lessons: 'Урокі', profile: 'Профіль', editor: 'Рэдактар', login: 'Уваход', contacts: 'Кантакты' };
-    const extra = (q.has('static') ? '&static=1' : '') + (q.has('toc') ? '&toc=1' : '');
+    const extra = (q.has('static') ? '&static=1' : '') + (q.has('toc') ? '&toc=1' : '') + (q.has('menu') ? '&menu=1' : '');
     const h = Number(q.get('h')) || 0; // ?h=4000 — увесь старонкавы скрол адным кадрам
     if (h) document.head.insertAdjacentHTML('beforeend', `<style>.phone{height:${h + 24}px;border-radius:40px}iframe{height:${h}px;border-radius:30px}</style>`);
     for (const page of (q.get('pages') || 'home,article,news').split(',')) {

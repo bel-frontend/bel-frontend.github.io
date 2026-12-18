@@ -29,6 +29,9 @@
     <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24" fill="currentColor"><path d="M15 3l6 6-3 1-4 4 .5 4.5L13 20l-3.5-3.5L4 22l-.7-.7 5.5-5.5L5 12.3 6.5 10.8 11 11.3l4-4z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></symbol>
     <symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 21V4h11l-2 4 2 4H5"/></symbol>
 </svg>
 
@@ -43,11 +46,13 @@
                 <span><b>Софт</b>Linux 6.20: новы планавальнік і хутчэйшы Btrfs</span>
                 <span><b>Навука</b>Астраномы знайшлі ваду ў атмасферы экзапланеты</span>
                 <span><b>ШІ</b>OpenAI абнавіла API для галасавых агентаў</span>
+                <span><b class="tk-live">● Эфір</b>yan_codes стрыміць «Rust з нуля» на Twitch</span>
                 <span><b>Тэхніка</b>Apple прадставіла MacBook Pro з чыпам M5 Max</span>
                 <span><b>Гульні</b>NVIDIA выпусціла драйвер з падтрымкай DLSS 5</span>
                 <span><b>Софт</b>Linux 6.20: новы планавальнік і хутчэйшы Btrfs</span>
                 <span><b>Навука</b>Астраномы знайшлі ваду ў атмасферы экзапланеты</span>
                 <span><b>ШІ</b>OpenAI абнавіла API для галасавых агентаў</span>
+                <span><b class="tk-live">● Эфір</b>yan_codes стрыміць «Rust з нуля» на Twitch</span>
             </div>
         </div>
     </div>
@@ -62,11 +67,12 @@
             <a href="#news" data-nav="news">Навіны<span class="badge"></span></a>
             <a href="#lessons" data-nav="lessons">Урокі</a>
             <a href="#projects" data-nav="projects">Праекты</a>
-            <a href="#contacts" data-nav="contacts">Кантакты</a>
+            <a href="#media" data-nav="media">Відэа<span class="badge live-dot"></span></a>
         </nav>
         <div class="search"><svg class="icon"><use href="#i-search"/></svg><span class="ph">Пошук артыкулаў і навін</span><kbd>⌘K</kbd></div>
         <span class="spacer m-only"></span>
         <div class="lang d-only"><span class="on">BE</span><span>EN</span></div>
+        <button class="icon-btn m-only" data-menu aria-label="Раздзелы"><svg class="icon"><use href="#i-menu"/></svg></button>
         <button class="icon-btn" data-theme title="Светлая / цёмная тэма"><svg class="icon"><use href="#i-moon"/></svg></button>
         <a class="btn btn-primary d-only" href="#editor"><svg class="icon"><use href="#i-plus"/></svg>Напісаць</a>
         <a class="user-btn d-only" href="#profile"><span class="avatar a2">МЛ</span><span class="uname">Марына</span></a>
@@ -248,6 +254,36 @@
             <div class="m-only" style="margin-top:14px"><a class="btn btn-ghost" style="width:100%" href="#">Паказаць яшчэ артыкулы</a></div>
         </section>
 
+        <!-- Відэа і стрымы -->
+        <section class="section reveal" id="home-media">
+            <div class="section-head">
+                <div><span class="eyebrow">YouTube · Twitch</span><h2>Агляды і стрымы</h2><p>Агляды тэхнікі па-беларуску і стрымы ўдзельнікаў супольнасці</p></div>
+                <a class="btn btn-ghost" href="#media">Усе відэа <svg class="icon"><use href="#i-arrow"/></svg></a>
+            </div>
+            <div class="media-grid">
+                <div class="media-main">
+                    <a class="tile spot vmain" href="#media"><div class="vthumb cover g-react"><img src="img/vid-phone.jpg" alt="" onerror="this.remove()"><span class="vplay"><svg class="icon"><use href="#i-play"/></svg></span><span class="vdur">14:32</span></div><div class="vbody"><div class="row"><span class="chip yt">YouTube · Агляд</span><span class="chip neutral">Новае</span></div><h3>Смартфон за $300: ці хапае гэтага ў 2026?</h3><span class="muted small">Bel-Geek · 2,1 тыс. праглядаў · 3 дні таму</span></div></a>
+                    <div class="vrow m-rail">
+                        <a class="tile spot vcard" href="#media" data-cat="laptops"><div class="vthumb cover g-k8s"><img src="img/vid-laptop.jpg" alt="" onerror="this.remove()"><span class="vplay"><svg class="icon"><use href="#i-play"/></svg></span><span class="vdur">18:05</span></div><div class="vbody"><span class="chip yt">Параўнанне</span><b>Ноўтбук для праграміста: што выбраць да $1000</b><span class="muted small">5,4 тыс. праглядаў · тыдзень таму</span></div></a>
+                        <a class="tile spot vcard" href="#media" data-cat="audio"><div class="vthumb cover g-rust"><img src="img/vid-headphones.jpg" alt="" onerror="this.remove()"><span class="vplay"><svg class="icon"><use href="#i-play"/></svg></span><span class="vdur">11:47</span></div><div class="vbody"><span class="chip yt">Тэст</span><b>Навушнікі з шумапрыглушэннем: тэст у метро і офісе</b><span class="muted small">1,8 тыс. праглядаў · 2 тыдні таму</span></div></a>
+                        <a class="tile spot vcard" href="#media" data-cat="guides"><div class="vthumb cover g-ai"><img src="img/stream-setup.jpg" alt="" onerror="this.remove()"><span class="vplay"><svg class="icon"><use href="#i-play"/></svg></span><span class="vdur">9:20</span></div><div class="vbody"><span class="chip yt">Гайд</span><b>Стрым-сетап за $500: што купіць на старце</b><span class="muted small">3,2 тыс. праглядаў · месяц таму</span></div></a>
+                    </div>
+                </div>
+                <div class="media-side">
+                <aside class="tile live-tile">
+                    <div class="tile-head"><h3><span class="live red"></span>Зараз у эфіры</h3><span class="chip tw">Twitch</span></div>
+                    <a class="srow" href="#media"><span class="avatar a3 live-ring">ЯТ</span><span class="sinfo"><b>yan_codes</b><span class="muted small">Праграмаванне · Rust з нуля: пішам CLI-утыліту</span></span><span class="viewers"><i></i><b data-viewers="184">184</b></span></a><a class="srow" href="#media"><span class="avatar a1 live-ring">ЛС</span><span class="sinfo"><b>lesavik_plays</b><span class="muted small">Інды-гульні · Праходзім новую інды-гульню па-беларуску</span></span><span class="viewers"><i></i><b data-viewers="326">326</b></span></a><a class="srow" href="#media"><span class="avatar a4 live-ring">КВ</span><span class="sinfo"><b>kava_dev</b><span class="muted small">Мэйкерства · Збіраем разумную лямпу на ESP32</span></span><span class="viewers"><i></i><b data-viewers="57">57</b></span></a>
+                    <div class="soon">
+                        <span class="muted small">Хутка</span>
+                        <div class="soon-item"><time><b>20:00</b>сёння</time><span><b>zorka_gg</b><span class="muted small">Тэстуем новыя відэакарты</span></span><button class="icon-btn sm" data-remind aria-label="Нагадаць"><svg class="icon"><use href="#i-bell"/></svg></button></div>
+                    </div>
+                    <a class="btn btn-ghost news-all" href="#media">Усе стрымы і расклад <svg class="icon"><use href="#i-arrow"/></svg></a>
+                </aside>
+                <a class="tile spot yt-sub" href="#media"><span class="ic">▶</span><span><b>Новы агляд кожную пятніцу</b><span class="muted small">Падпішыцеся на YouTube, каб не прапусціць</span></span><span class="btn sm yt-btn">Падпісацца</span></a>
+                </div>
+            </div>
+        </section>
+
         <!-- Тэх-навіны -->
         <section class="section reveal">
             <div class="section-head">
@@ -276,6 +312,8 @@
                     <a class="tile spot lift social" href="#"><span class="ic" style="background:#5865f2">DC</span><b>Discord</b><span class="muted small">Чат супольнасці і прымаўкавы бот</span></a>
                     <a class="tile spot lift social" href="#"><span class="ic" style="background:#0a66c2">in</span><b>LinkedIn</b><span class="muted small">Група для прафесійных кантактаў</span></a>
                     <a class="tile spot lift social" href="#"><span class="ic" style="background:#1f2328">GH</span><b>GitHub</b><span class="muted small">Код сайта і паведамленні пра памылкі</span></a>
+                    <a class="tile spot lift social" href="#media"><span class="ic" style="background:#ff0033">YT</span><b>YouTube</b><span class="muted small">Агляды тэхнікі па-беларуску</span></a>
+                    <a class="tile spot lift social" href="#media"><span class="ic" style="background:#9146ff">TW</span><b>Twitch</b><span class="muted small">Стрымы ўдзельнікаў супольнасці</span></a>
                 </div>
             </div>
         </section>
@@ -495,6 +533,62 @@
     </div>
 </main>
 
+<!-- ============================ ВІДЭА ============================ -->
+<main class="page" id="media">
+    <section class="hero media-hero">
+        <div class="aurora"><i></i><i></i><i></i></div>
+        <div class="wrap">
+            <span class="eyebrow"><span class="live red"></span>YouTube · Twitch</span>
+            <h1>Відэа і <span class="grad">стрымы</span></h1>
+            <p class="lead">Агляды тэхнікі па-беларуску на нашым YouTube і стрымы ўдзельнікаў супольнасці на Twitch: праграмаванне, жалеза, гульні і мэйкерства.</p>
+            <div class="hero-cta"><a class="btn btn-lg yt-btn" href="#"><svg class="icon"><use href="#i-play"/></svg>Падпісацца на YouTube</a><a class="btn btn-lg tw-btn" href="#">Twitch-каманда</a></div>
+        </div>
+    </section>
+    <div class="wrap">
+        <section class="section reveal" style="padding-top:8px">
+            <div class="section-head"><div><h2 class="h-live"><span class="live red"></span>Зараз у эфіры</h2><p>3 стрымы · плэер загружаецца толькі пасля кліку</p></div></div>
+            <div class="live-grid">
+                <div class="tile player" data-player>
+                    <div class="vthumb cover g-ai"><img src="img/stream-setup.jpg" alt="" onerror="this.remove()"><span class="live-badge">● LIVE</span><span class="vviewers"><i></i><b data-viewers="326">326</b> гледачоў</span>
+                        <button class="vplay big" aria-label="Глядзець"><svg class="icon"><use href="#i-play"/></svg></button>
+                        <span class="player-note">Плэер Twitch загрузіцца пасля кліку — без трэкінгу да таго</span>
+                    </div>
+                    <div class="vbody"><div class="row"><span class="avatar a1 live-ring">ЛС</span><span class="sinfo"><b>lesavik_plays</b><span class="muted small">Інды-гульні · Праходзім новую інды-гульню па-беларуску</span></span><a class="btn btn-primary" href="#">Адкрыць на Twitch ↗</a></div></div>
+                </div>
+                <aside class="tile live-tile">
+                    <div class="tile-head"><h3>Іншыя эфіры</h3><span class="chip tw">Twitch</span></div>
+                    <a class="srow" href="#media"><span class="avatar a3 live-ring">ЯТ</span><span class="sinfo"><b>yan_codes</b><span class="muted small">Праграмаванне · Rust з нуля: пішам CLI-утыліту</span></span><span class="viewers"><i></i><b data-viewers="184">184</b></span></a><a class="srow" href="#media"><span class="avatar a4 live-ring">КВ</span><span class="sinfo"><b>kava_dev</b><span class="muted small">Мэйкерства · Збіраем разумную лямпу на ESP32</span></span><span class="viewers"><i></i><b data-viewers="57">57</b></span></a>
+                    <div class="soon"><span class="muted small">Хутка</span><div class="soon-item"><time><b>20:00</b>сёння</time><span><b>zorka_gg</b><span class="muted small">Тэстуем новыя відэакарты</span></span><button class="icon-btn sm" data-remind aria-label="Нагадаць"><svg class="icon"><use href="#i-bell"/></svg></button></div></div>
+                </aside>
+            </div>
+        </section>
+
+        <section class="section reveal">
+            <div class="section-head"><div><h2>Агляды на YouTube</h2><p>Тэхніка, гайды і відэаверсіі артыкулаў</p></div><a class="btn btn-ghost" href="#">Канал ↗</a></div>
+            <div class="rail vtabs">
+                <button class="pill on" data-vtab="all">Усе</button><button class="pill" data-vtab="phones">Смартфоны</button><button class="pill" data-vtab="laptops">Ноўтбукі</button><button class="pill" data-vtab="audio">Аўдыя</button><button class="pill" data-vtab="guides">Гайды</button>
+            </div>
+            <div class="vgrid">
+                <a class="tile spot vcard" href="#media" data-cat="phones"><div class="vthumb cover g-react"><img src="img/vid-phone.jpg" alt="" onerror="this.remove()"><span class="vplay"><svg class="icon"><use href="#i-play"/></svg></span><span class="vdur">14:32</span></div><div class="vbody"><span class="chip yt">Агляд</span><b>Смартфон за $300: ці хапае гэтага ў 2026?</b><span class="muted small">2,1 тыс. праглядаў · 3 дні таму</span></div></a><a class="tile spot vcard" href="#media" data-cat="laptops"><div class="vthumb cover g-k8s"><img src="img/vid-laptop.jpg" alt="" onerror="this.remove()"><span class="vplay"><svg class="icon"><use href="#i-play"/></svg></span><span class="vdur">18:05</span></div><div class="vbody"><span class="chip yt">Параўнанне</span><b>Ноўтбук для праграміста: што выбраць да $1000</b><span class="muted small">5,4 тыс. праглядаў · тыдзень таму</span></div></a><a class="tile spot vcard" href="#media" data-cat="audio"><div class="vthumb cover g-rust"><img src="img/vid-headphones.jpg" alt="" onerror="this.remove()"><span class="vplay"><svg class="icon"><use href="#i-play"/></svg></span><span class="vdur">11:47</span></div><div class="vbody"><span class="chip yt">Тэст</span><b>Навушнікі з шумапрыглушэннем: тэст у метро і офісе</b><span class="muted small">1,8 тыс. праглядаў · 2 тыдні таму</span></div></a><a class="tile spot vcard" href="#media" data-cat="guides"><div class="vthumb cover g-ai"><img src="img/stream-setup.jpg" alt="" onerror="this.remove()"><span class="vplay"><svg class="icon"><use href="#i-play"/></svg></span><span class="vdur">9:20</span></div><div class="vbody"><span class="chip yt">Гайд</span><b>Стрым-сетап за $500: што купіць на старце</b><span class="muted small">3,2 тыс. праглядаў · месяц таму</span></div></a><a class="tile spot vcard" href="#media" data-cat="guides"><div class="vthumb cover g-ai"><img src="img/cover-ai.jpg" alt="" onerror="this.remove()"><span class="vplay"><svg class="icon"><use href="#i-play"/></svg></span><span class="vdur">22:10</span></div><div class="vbody"><span class="chip yt">Відэаверсія</span><b>Лакальныя LLM на ноўтбуку: відэаверсія артыкула</b><span class="muted small">4,0 тыс. праглядаў · 2 дні таму</span></div></a><a class="tile spot vcard" href="#media" data-cat="guides"><div class="vthumb cover g-rust"><img src="img/cover-rust.jpg" alt="" onerror="this.remove()"><span class="vplay"><svg class="icon"><use href="#i-play"/></svg></span><span class="vdur">15:02</span></div><div class="vbody"><span class="chip yt">Гайд</span><b>Rust за 15 хвілін: першая праграма</b><span class="muted small">2,7 тыс. праглядаў · 3 тыдні таму</span></div></a>
+            </div>
+        </section>
+
+        <section class="section reveal">
+            <div class="section-head"><div><h2>Расклад стрымаў</h2><p>Націсніце «Нагадаць», каб атрымаць паведамленне перад эфірам</p></div></div>
+            <div class="tile sched"><div class="sched-item"><span class="day"><b>Пн</b>19:00</span><span class="avatar a3">YA</span><span class="sinfo"><b>yan_codes</b><span class="muted small">Rust з нуля, частка 4</span></span><span class="chip neutral">Праграмаванне</span><button class="btn btn-ghost sm" data-remind><svg class="icon"><use href="#i-bell"/></svg><span>Нагадаць</span></button></div><div class="sched-item"><span class="day"><b>Ср</b>20:00</span><span class="avatar a2">ZO</span><span class="sinfo"><b>zorka_gg</b><span class="muted small">Тэстуем новыя відэакарты</span></span><span class="chip neutral">Тэхніка</span><button class="btn btn-ghost sm" data-remind><svg class="icon"><use href="#i-bell"/></svg><span>Нагадаць</span></button></div><div class="sched-item"><span class="day"><b>Пт</b>18:30</span><span class="avatar a4">KA</span><span class="sinfo"><b>kava_dev</b><span class="muted small">ESP32 і разумны дом</span></span><span class="chip neutral">Мэйкерства</span><button class="btn btn-ghost sm" data-remind><svg class="icon"><use href="#i-bell"/></svg><span>Нагадаць</span></button></div><div class="sched-item"><span class="day"><b>Сб</b>16:00</span><span class="avatar a1">LE</span><span class="sinfo"><b>lesavik_plays</b><span class="muted small">Інды-гульні выхадных</span></span><span class="chip neutral">Гульні</span><button class="btn btn-ghost sm" data-remind><svg class="icon"><use href="#i-bell"/></svg><span>Нагадаць</span></button></div></div>
+        </section>
+
+        <section class="section reveal">
+            <div class="section-head"><div><h2>Стрымеры супольнасці</h2><p>Удзельнікі Bel-Geek, якія стрымяць па-беларуску</p></div></div>
+            <div class="streamers">
+                <div class="tile spot streamer"><span class="avatar a3 live-ring">ЯТ</span><b>yan_codes</b><span class="muted small">Rust, бэкэнд, open source</span><span class="small">1,2 тыс. падпісчыкаў</span><span class="chip live-chip">● У эфіры</span><a class="btn btn-ghost" href="#">Twitch ↗</a></div><div class="tile spot streamer"><span class="avatar a1 live-ring">ЛС</span><b>lesavik_plays</b><span class="muted small">Інды-гульні і гульнявы дызайн</span><span class="small">2,8 тыс. падпісчыкаў</span><span class="chip live-chip">● У эфіры</span><a class="btn btn-ghost" href="#">Twitch ↗</a></div><div class="tile spot streamer"><span class="avatar a4 live-ring">КВ</span><b>kava_dev</b><span class="muted small">Электроніка, ESP32, 3D-друк</span><span class="small">640 падпісчыкаў</span><span class="chip live-chip">● У эфіры</span><a class="btn btn-ghost" href="#">Twitch ↗</a></div><div class="tile spot streamer"><span class="avatar a2">ЗР</span><b>zorka_gg</b><span class="muted small">Жалеза, зборка ПК, тэсты</span><span class="small">1,9 тыс. падпісчыкаў</span><span class="chip neutral">Па раскладзе</span><a class="btn btn-ghost" href="#">Twitch ↗</a></div>
+                <a class="tile streamer add" href="#"><span class="add-ic">+</span><b>Дадаць свой канал</b><span class="muted small">Стрыміце па-беларуску пра тэхналогіі, гульні ці мэйкерства? Далучайцеся. Умова адна — без палітыкі.</span><span class="btn btn-primary">Падаць заяўку</span></a>
+            </div>
+        </section>
+        <p class="disclaimer muted small">Bel-Geek — блог супольнасці, не СМІ. Відэа і стрымы адлюстроўваюць асабістую думку аўтараў.</p>
+    </div>
+</main>
+
 <!-- ============================ УРОКІ ============================ -->
 <main class="page" id="lessons">
     <div class="wrap">
@@ -678,13 +772,25 @@ const useStore = create((set) => ({
                 <span class="muted small" style="max-width:36ch">Тэхналогіі і навука на беларускай мове. Адкрытая пляцоўка для аўтараў.</span>
                 <div class="lang" style="justify-self:start"><span class="on">BE</span><span>EN</span></div>
             </div>
-            <div><h4>Раздзелы</h4><ul><li><a href="#home">Артыкулы</a></li><li><a href="#news">Навіны</a></li><li><a href="#lessons">Урокі</a></li><li><a href="#editor">Стаць аўтарам</a></li></ul></div>
+            <div><h4>Раздзелы</h4><ul><li><a href="#home">Артыкулы</a></li><li><a href="#news">Навіны</a></li><li><a href="#lessons">Урокі</a></li><li><a href="#media">Відэа і стрымы</a></li><li><a href="#projects">Праекты</a></li><li><a href="#editor">Стаць аўтарам</a></li></ul></div>
             <div><h4>Праекты</h4><ul><li><a href="#projects">Goman</a></li><li><a href="#projects">DnD</a></li><li><a href="#projects">Zaspa</a></li><li><a href="#projects">Composer</a></li><li><a href="#projects">PassCV</a></li></ul></div>
-            <div><h4>Супольнасць</h4><ul><li><a href="#">Telegram</a></li><li><a href="#">Discord</a></li><li><a href="#">LinkedIn</a></li><li><a href="#">GitHub</a></li><li><a href="#">RSS</a></li><li><a href="#contacts">Кантакты</a></li></ul></div>
+            <div><h4>Супольнасць</h4><ul><li><a href="#">Telegram</a></li><li><a href="#">Discord</a></li><li><a href="#">LinkedIn</a></li><li><a href="#">GitHub</a></li><li><a href="#media">YouTube</a></li><li><a href="#media">Twitch</a></li><li><a href="#">RSS</a></li><li><a href="#contacts">Кантакты</a></li></ul></div>
         </div>
-        <div class="footer-bottom"><span>© 2026 Bel-Geek. Усе правы абаронены.</span><span>☕ <a href="#" style="color:var(--brand)">Падтрымаць праект</a></span></div>
+        <div class="footer-bottom"><span>© 2026 Bel-Geek — блог супольнасці пра тэхналогіі. Не з'яўляецца СМІ.</span><span>☕ <a href="#" style="color:var(--brand)">Падтрымаць праект</a></span></div>
     </div>
 </footer>
+
+<!-- Мабільнае меню раздзелаў -->
+<nav class="menu-sheet" aria-label="Раздзелы">
+    <b>Раздзелы</b>
+    <a href="#home"><span>📰</span>Артыкулы</a>
+    <a href="#news"><span>⚡</span>Навіны</a>
+    <a href="#lessons"><span>🎓</span>Урокі</a>
+    <a href="#media"><span>▶️</span>Відэа і стрымы<i class="live red"></i></a>
+    <a href="#projects"><span>🧩</span>Праекты</a>
+    <a href="#contacts"><span>✉️</span>Кантакты</a>
+    <div class="row"><div class="lang"><span class="on">BE</span><span>EN</span></div><a class="btn btn-primary" href="#editor" style="flex:1">Напісаць артыкул</a></div>
+</nav>
 
 <!-- Мабільная ніжняя панэль -->
 <nav class="tabbar">
@@ -703,7 +809,7 @@ const useStore = create((set) => ({
 
 <!-- Пераключальнік старонак макета -->
 <nav class="proto">
-    <a href="#home">Галоўная</a><a href="#news">Навіны</a><a href="#article">Артыкул</a><a href="#projects">Праекты</a><a href="#lessons">Урокі</a><a href="#contacts">Кантакты</a><a href="#profile">Профіль</a><a href="#editor">Рэдактар</a><a href="#login">Уваход</a>
+    <a href="#home">Галоўная</a><a href="#news">Навіны</a><a href="#article">Артыкул</a><a href="#projects">Праекты</a><a href="#media">Відэа</a><a href="#lessons">Урокі</a><a href="#contacts">Кантакты</a><a href="#profile">Профіль</a><a href="#editor">Рэдактар</a><a href="#login">Уваход</a>
 </nav>
 
 <script src="app.js"></script>
