@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="be">
+<head>
+<meta charset="utf-8">
+<title>Bel-Geek — мабільная версія (макет)</title>
+<!-- Прагляд мабільнай версіі прататыпа ў рамках 390×844. Параметры: ?theme=dark ?pages=home,article,news ?h=4000 (поўная вышыня) -->
+<style>
+    body { margin: 0; padding: 40px 24px; font: 14px/1.4 -apple-system, "Inter", sans-serif; background: #e9ecf3; display: flex; gap: 28px; justify-content: center; flex-wrap: wrap; }
+    body.dark { background: #03050b; color: #e8ecf5; }
+    figure { margin: 0; display: grid; gap: 12px; justify-items: center; }
+    .phone { width: 390px; height: 844px; border-radius: 54px; padding: 12px; background: #0b0d12; box-shadow: 0 30px 80px rgba(0,0,0,.25), inset 0 0 0 2px #2a2e38; position: relative; }
+    .phone::before { content: ""; position: absolute; top: 22px; left: 50%; width: 110px; height: 30px; margin-left: -55px; border-radius: 20px; background: #000; z-index: 2; }
+    iframe { width: 366px; height: 820px; border: 0; border-radius: 43px; background: #fff; display: block; }
+    figcaption { font-weight: 600; opacity: .7; }
+</style>
+</head>
+<body>
+<script>
+    const q = new URLSearchParams(location.search);
+    const theme = q.get('theme') === 'dark' ? 'dark' : 'light';
+    if (theme === 'dark') document.body.classList.add('dark');
+    const names = { home: 'Галоўная', article: 'Артыкул', news: 'Навіны', lessons: 'Урокі', profile: 'Профіль', editor: 'Рэдактар', login: 'Уваход', contacts: 'Кантакты' };
+    const extra = (q.has('static') ? '&static=1' : '') + (q.has('toc') ? '&toc=1' : '');
+    const h = Number(q.get('h')) || 0; // ?h=4000 — увесь старонкавы скрол адным кадрам
+    if (h) document.head.insertAdjacentHTML('beforeend', `<style>.phone{height:${h + 24}px;border-radius:40px}iframe{height:${h}px;border-radius:30px}</style>`);
+    for (const page of (q.get('pages') || 'home,article,news').split(',')) {
+        const fig = document.createElement('figure');
+        fig.innerHTML = `<div class="phone"><iframe src="index.html?page=${page}&theme=${theme}${extra}" title="${names[page] || page}"></iframe></div><figcaption>${names[page] || page}</figcaption>`;
+        document.body.append(fig);
+    }
+</script>
+</body>
+</html>

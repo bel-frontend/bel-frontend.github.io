@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="be">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bel-Geek — макет рэдызайну v2</title>
+<!--
+  Клікабельны прататып рэдызайну (не частка прыкладання).
+  Старонкі: #home #news #article #lessons #contacts #profile #editor #login
+  Параметры: ?theme=dark  ?page=<старонка>  ?static=1 (без анімацый, для скрыншотаў)
+-->
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Іконкі -->
+<svg width="0" height="0" style="position:absolute">
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-news" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></symbol>
+    <symbol id="i-learn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3.3 5 6.8 5c2 0 3.4 1.1 5.2 3 1.8-1.9 3.2-3 5.2-3 3.5 0 5.6 3.6 4.3 6.8C19.5 16.4 12 21 12 21z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="currentColor"><path d="M15 3l6 6-3 1-4 4 .5 4.5L13 20l-3.5-3.5L4 22l-.7-.7 5.5-5.5L5 12.3 6.5 10.8 11 11.3l4-4z"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 21V4h11l-2 4 2 4H5"/></symbol>
+</svg>
+
+<!-- Бягучы радок навін -->
+<div class="ticker">
+    <div class="wrap">
+        <a class="ticker-label" href="#news"><span class="live"></span>Наўпрост</a>
+        <div class="ticker-track">
+            <div class="ticker-move">
+                <span><b>Тэхніка</b>Apple прадставіла MacBook Pro з чыпам M5 Max</span>
+                <span><b>Гульні</b>NVIDIA выпусціла драйвер з падтрымкай DLSS 5</span>
+                <span><b>Софт</b>Linux 6.20: новы планавальнік і хутчэйшы Btrfs</span>
+                <span><b>Навука</b>Астраномы знайшлі ваду ў атмасферы экзапланеты</span>
+                <span><b>ШІ</b>OpenAI абнавіла API для галасавых агентаў</span>
+                <span><b>Тэхніка</b>Apple прадставіла MacBook Pro з чыпам M5 Max</span>
+                <span><b>Гульні</b>NVIDIA выпусціла драйвер з падтрымкай DLSS 5</span>
+                <span><b>Софт</b>Linux 6.20: новы планавальнік і хутчэйшы Btrfs</span>
+                <span><b>Навука</b>Астраномы знайшлі ваду ў атмасферы экзапланеты</span>
+                <span><b>ШІ</b>OpenAI абнавіла API для галасавых агентаў</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Шапка -->
+<header class="header">
+    <div class="wrap">
+        <a class="logo" href="#home"><span class="logo-mark">BG</span>Bel-Geek</a>
+        <nav class="nav">
+            <a href="#home" data-nav="home">Артыкулы</a>
+            <a href="#news" data-nav="news">Навіны<span class="badge"></span></a>
+            <a href="#lessons" data-nav="lessons">Урокі</a>
+            <a href="#home" data-scroll="projects">Праекты</a>
+            <a href="#contacts" data-nav="contacts">Кантакты</a>
+        </nav>
+        <div class="search"><svg class="icon"><use href="#i-search"/></svg><span class="ph">Пошук артыкулаў і навін</span><kbd>⌘K</kbd></div>
+        <span class="spacer m-only"></span>
+        <div class="lang d-only"><span class="on">BE</span><span>EN</span></div>
+        <button class="icon-btn" data-theme title="Светлая / цёмная тэма"><svg class="icon"><use href="#i-moon"/></svg></button>
+        <a class="btn btn-primary d-only" href="#editor"><svg class="icon"><use href="#i-plus"/></svg>Напісаць</a>
+        <a class="user-btn d-only" href="#profile"><span class="avatar a2">МЛ</span><span class="uname">Марына</span></a>
+    </div>
+</header>
+
+<!-- ============================ ГАЛОЎНАЯ ============================ -->
+<main class="page" id="home">
+    <section class="hero">
+        <div class="aurora"><i></i><i></i><i></i></div>
+        <div class="wrap">
+            <div class="hero-grid">
+                <div>
+                    <span class="eyebrow"><span class="live"></span>Тэхналогіі па-беларуску</span>
+                    <h1>Пішам пра тэхналогіі <span class="grad">на роднай мове</span></h1>
+                </div>
+                <div class="hero-side">
+                    <p>Артыкулы ад супольнасці, свежыя тэх-навіны без палітыкі, бясплатныя курсы і нашы праекты.</p>
+                    <div class="hero-cta">
+                        <a class="btn btn-brand btn-lg" href="#article">Чытаць артыкулы</a>
+                        <a class="btn btn-ghost btn-lg" href="#editor"><svg class="icon"><use href="#i-plus"/></svg>Стаць аўтарам</a>
+                    </div>
+                </div>
+            </div>
+            <div class="stats reveal">
+                <div class="stat"><b data-count="1240">1 240</b><span>артыкулаў</span></div>
+                <div class="stat"><b data-count="186">186</b><span>аўтараў</span></div>
+                <div class="stat"><b data-count="420">420</b><span>навін за тыдзень</span></div>
+                <div class="stat"><b data-count="2400" data-suffix="+">2 400+</b><span>у Telegram</span></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="wrap">
+        <!-- Bento -->
+        <section class="bento reveal">
+            <a class="tile spot feature" href="#article">
+                <div class="cover g-ai"><img src="img/cover-ai.jpg" alt="" onerror="this.remove()"><span class="chip glass"><svg class="icon" style="width:13px;height:13px"><use href="#i-pin"/></svg>Замацаванае</span></div>
+                <div class="feature-body">
+                    <div class="meta"><span class="chip">ШІ</span><span class="chip teal">Праграмаванне</span></div>
+                    <h2>Лакальныя LLM у 2026: як запусціць мадэль на сваім ноўтбуку і не пашкадаваць</h2>
+                    <p>Параўноўваем Ollama, LM Studio і llama.cpp, вымяраем хуткасць на Apple Silicon і RTX, разбіраемся з квантызацыяй.</p>
+                    <div class="meta"><span class="avatar">АК</span>Алесь Каваль<span class="dot"></span>12 хв чытання<span class="dot"></span>16 снежня<span class="dot"></span>♥ 128<span class="dot"></span>💬 24</div>
+                </div>
+            </a>
+
+            <aside class="tile news-tile">
+                <div class="tile-head"><h3><span class="live"></span>Навіны дня</h3><a href="#news">Усе →</a></div>
+                <a class="news-item" href="#news"><b>Apple прадставіла MacBook Pro з чыпам M5 Max <span class="new-badge">NEW</span></b><span>Тэхніка · 12 хвілін таму</span></a>
+                <a class="news-item" href="#news"><b>NVIDIA выпусціла драйвер з падтрымкай DLSS 5</b><span>Гульні · 2 гадзіны таму</span></a>
+                <a class="news-item" href="#news"><b>Linux 6.20: новы планавальнік і хутчэйшы Btrfs</b><span>Софт · 4 гадзіны таму</span></a>
+                <a class="news-item" href="#news"><b>Астраномы знайшлі ваду ў атмасферы экзапланеты</b><span>Навука · 6 гадзін таму</span></a>
+                <a class="news-item" href="#news"><b>Rust 1.95: асінхронныя замыканні стабілізаваныя</b><span>Праграмаванне · учора</span></a>
+                <a class="news-item" href="#news"><b>Samsung паказаў гнуткі экран, які складаецца ўтрая</b><span>Тэхніка · учора</span></a>
+                <a class="btn btn-ghost news-all" href="#news">Уся стужка навін <svg class="icon"><use href="#i-arrow"/></svg></a>
+            </aside>
+
+            <!-- Карусель праектаў (раней — асобны банер над старонкай) -->
+            <section class="tile projects" id="projects" aria-roledescription="carousel" aria-label="Нашы праекты">
+                <div class="proj-head">
+                    <h3>Нашы праекты <span class="muted small">6 праектаў супольнасці</span></h3>
+                    <div class="proj-tabs" role="tablist">
+                        <button class="on" style="--c:#f97316">🎲<b>DnD</b></button>
+                        <button style="--c:#6366f1">✍️<b>Composer</b></button>
+                        <button style="--c:#10b981">🌐<b>Goman</b></button>
+                        <button style="--c:#8b5cf6">📄<b>PassCV</b></button>
+                        <button style="--c:#f59e0b">🍼<b>Zaspa</b></button>
+                        <button style="--c:#5865f2">💬<b>Discord</b></button>
+                    </div>
+                </div>
+                <div class="proj-slides">
+                    <div style="--c:#f97316" class="proj on">
+                        <span class="proj-icon" style="background:linear-gradient(135deg,#f97316,#ef4444)">🎲</span>
+                        <div><h3>DnD <small>dnd.bel-geek.com</small></h3><p>«Шлях прыгод» — платформа для гульні ў Dungeons &amp; Dragons на беларускай мове. Уваходзь і руш у паход разам з камандай.</p><div class="proj-tags"><span class="chip">Гульня</span><span class="chip">Супольнасць</span><span class="chip">Бэта</span></div></div>
+                        <div class="proj-actions"><a class="btn btn-primary" href="#">Наведаць ↗</a></div>
+                    </div>
+                    <div style="--c:#6366f1" class="proj">
+                        <span class="proj-icon" style="background:linear-gradient(135deg,#6366f1,#22d3ee)">✍️</span>
+                        <div><h3>Composer <small>composer.bel-geek.com</small></h3><p>Пішы адзін раз — публікуй паўсюль. Інструмент для тых, хто стварае кантэнт і хоча данесці яго ва ўсе патрэбныя месцы адразу.</p><div class="proj-tags"><span class="chip">Кантэнт</span><span class="chip">Open source</span></div></div>
+                        <div class="proj-actions"><a class="btn btn-primary" href="#">Наведаць ↗</a><a class="btn btn-ghost" href="#">Код</a></div>
+                    </div>
+                    <div style="--c:#10b981" class="proj">
+                        <span class="proj-icon" style="background:linear-gradient(135deg,#10b981,#0ea5e9)">🌐</span>
+                        <div><h3>Goman <small>goman.live</small></h3><p>AI-сэрвіс лакалізацыі для распрацоўшчыкаў: перакладае інтэрфейсы на 150+ моў з разуменнем кантэксту, проста ў IDE.</p><div class="proj-tags"><span class="chip">ШІ</span><span class="chip">Лакалізацыя</span><span class="chip">150+ моў</span></div></div>
+                        <div class="proj-actions"><a class="btn btn-primary" href="#">Наведаць ↗</a></div>
+                    </div>
+                    <div style="--c:#8b5cf6" class="proj">
+                        <span class="proj-icon" style="background:linear-gradient(135deg,#8b5cf6,#ec4899)">📄</span>
+                        <div><h3>PassCV <small>passcv.app</small></h3><p>Штучны інтэлект адаптуе тваё CV пад кожную вакансію і падказвае, як павялічыць шанцы на інтэрв'ю.</p><div class="proj-tags"><span class="chip">ШІ</span><span class="chip">Кар'ера</span></div></div>
+                        <div class="proj-actions"><a class="btn btn-primary" href="#">Наведаць ↗</a></div>
+                    </div>
+                    <div style="--c:#f59e0b" class="proj">
+                        <span class="proj-icon" style="background:linear-gradient(135deg,#f59e0b,#f472b6)">🍼</span>
+                        <div><h3>Zaspa <small>zaspa.online</small></h3><p>Дзённік для бацькоў: сачы за кармленнем, сном і пялюшкамі немаўля ў адной зручнай праграме.</p><div class="proj-tags"><span class="chip">Сям'я</span><span class="chip">PWA</span></div></div>
+                        <div class="proj-actions"><a class="btn btn-primary" href="#">Наведаць ↗</a></div>
+                    </div>
+                    <div style="--c:#5865f2" class="proj">
+                        <span class="proj-icon" style="background:linear-gradient(135deg,#5865f2,#7c3aed)">💬</span>
+                        <div><h3>Discord <small>discord.gg</small></h3><p>Наш Discord-сервер з прымаўкавым ботам — далучайся да супольнасці і атрымлівай беларускія прымаўкі проста ў чаце.</p><div class="proj-tags"><span class="chip">Супольнасць</span><span class="chip">Бот</span><span class="chip">Open source</span></div></div>
+                        <div class="proj-actions"><a class="btn btn-primary" href="#">Далучыцца ↗</a><a class="btn btn-ghost" href="#">Код</a></div>
+                    </div>
+                </div>
+                <div class="proj-bar"><button class="on"><i></i></button><button><i></i></button><button><i></i></button><button><i></i></button><button><i></i></button><button><i></i></button></div>
+            </section>
+
+            <div class="m-rail bento-pair">
+                <a class="tile spot t4 course reveal" href="#lessons">
+                    <span class="chip">Урокі · AWS</span>
+                    <h3>AWS Certified AI Practitioner</h3>
+                    <span class="muted small">Тэорыя, трэнажор і сімуляцыя экзамену AIF-C01</span>
+                    <div class="progress" style="--p:42%"><i></i></div>
+                    <span class="muted small">Ваш прагрэс: 42% · 5 з 12 модуляў</span>
+                </a>
+                <a class="tile spot t4 support" href="#">
+                    <span class="cup">☕</span>
+                    <h3>Падтрымаць праект</h3>
+                    <span class="muted small">Сайт робіцца валанцёрамі. Кава для каманды — новыя артыкулы і праекты.</span>
+                    <span class="btn btn-ghost" style="justify-self:start">Buy me a coffee</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Артыкулы -->
+        <section class="section reveal" id="articles">
+            <div class="section-head">
+                <div><h2>Артыкулы</h2><p>Пішуць распрацоўшчыкі, даследчыкі і энтузіясты</p></div>
+                <a class="btn btn-ghost" href="#editor"><svg class="icon"><use href="#i-plus"/></svg>Напісаць свой</a>
+            </div>
+            <div class="filters">
+                <div class="tag-search"><svg class="icon"><use href="#i-search"/></svg>Пошук тэгаў…</div>
+                <div class="rail">
+                    <span class="pill on">Усе</span>
+                    <span class="pill">#JavaScript <span class="tag-count">212</span></span>
+                    <span class="pill">#ШІ <span class="tag-count">148</span></span>
+                    <span class="pill">#React <span class="tag-count">131</span></span>
+                    <span class="pill">#Python <span class="tag-count">96</span></span>
+                    <span class="pill">#Linux <span class="tag-count">74</span></span>
+                    <span class="pill">#DevOps <span class="tag-count">63</span></span>
+                    <span class="pill">#Кар'ера <span class="tag-count">51</span></span>
+                    <span class="pill">#Гульні <span class="tag-count">44</span></span>
+                    <span class="pill">#Rust <span class="tag-count">29</span></span>
+                </div>
+            </div>
+            <div class="cards m-rail">
+                <a class="tile spot card pinned" href="#article">
+                    <div class="cover g-react"><img src="img/cover-react.jpg" alt="" onerror="this.remove()"><span class="chip amber"><svg class="icon" style="width:13px;height:13px"><use href="#i-pin"/></svg>Замацаванае</span><span class="code-chip">useOptimistic()</span></div>
+                    <div class="card-body">
+                        <div class="meta"><span class="chip">React</span><span class="chip neutral">Frontend</span></div>
+                        <h3>React 20: што змянілася ў серверных кампанентах</h3>
+                        <p>Разбіраем новыя API, кэшаванне і як мігрыраваць існуючы праект без болю.</p>
+                        <div class="card-foot"><div class="meta"><span class="avatar a2">МЛ</span>Марына Л.<span class="dot"></span>8 хв</div><div class="counters"><span>♥ 86</span><span>💬 12</span></div></div>
+                    </div>
+                </a>
+                <a class="tile spot card" href="#article">
+                    <div class="cover g-k8s"><img src="img/cover-k8s.jpg" alt="" onerror="this.remove()"><span class="code-chip">$ kubectl apply -f</span></div>
+                    <div class="card-body">
+                        <div class="meta"><span class="chip teal">DevOps</span></div>
+                        <h3>Kubernetes для frontend-распрацоўшчыка: мінімум, які трэба ведаць</h3>
+                        <p>Pod, Service, Ingress простымі словамі і з прыкладамі для Next.js.</p>
+                        <div class="card-foot"><div class="meta"><span class="avatar a3">ДС</span>Дзяніс С.<span class="dot"></span>14 хв</div><div class="counters"><span>♥ 64</span><span>💬 9</span></div></div>
+                    </div>
+                </a>
+                <a class="tile spot card" href="#article">
+                    <div class="cover g-rust"><img src="img/cover-rust.jpg" alt="" onerror="this.remove()"><span class="code-chip">fn main() {}</span></div>
+                    <div class="card-body">
+                        <div class="meta"><span class="chip">Rust</span></div>
+                        <h3>Першы год з Rust: памылкі, якія я больш не паўтару</h3>
+                        <p>Borrow checker, lifetimes і чаму кампілятар — ваш лепшы рэв'юер.</p>
+                        <div class="card-foot"><div class="meta"><span class="avatar">ЯТ</span>Ян Т.<span class="dot"></span>10 хв</div><div class="counters"><span>♥ 51</span><span>💬 7</span></div></div>
+                    </div>
+                </a>
+            </div>
+            <nav class="pager d-only"><a href="#">←</a><a class="on" href="#">1</a><a href="#">2</a><a href="#">3</a><span class="muted" style="align-self:center">…</span><a href="#">42</a><a href="#">→</a></nav>
+            <div class="m-only" style="margin-top:14px"><a class="btn btn-ghost" style="width:100%" href="#">Паказаць яшчэ артыкулы</a></div>
+        </section>
+
+        <!-- Тэх-навіны -->
+        <section class="section reveal">
+            <div class="section-head">
+                <div><h2>Тэх-навіны</h2><p>Абнаўляецца кожныя 3 гадзіны · без палітыкі</p></div>
+                <a class="btn btn-ghost" href="#news">Уся стужка <svg class="icon"><use href="#i-arrow"/></svg></a>
+            </div>
+            <div class="rail news-rail">
+                <a class="tile spot mini" href="#news"><div class="cover g-react"></div><div class="mini-body"><span class="chip">Тэхніка</span><b>Samsung паказаў гнуткі экран, які складаецца ўтрая</b><span class="muted small">The Verge · 1 гадз.</span></div></a>
+                <a class="tile spot mini" href="#news"><div class="cover g-k8s"></div><div class="mini-body"><span class="chip teal">Навука</span><b>Новы акумулятар зараджаецца да 80% за 6 хвілін</b><span class="muted small">Phys.org · 3 гадз.</span></div></a>
+                <a class="tile spot mini" href="#news"><div class="cover g-rust"></div><div class="mini-body"><span class="chip amber">Гульні</span><b>Valve адкрыла папярэднія заказы на новы Steam Deck</b><span class="muted small">PC Gamer · 5 гадз.</span></div></a>
+                <a class="tile spot mini" href="#news"><div class="cover g-ai"></div><div class="mini-body"><span class="chip teal">Софт</span><b>Firefox атрымаў убудаванага лакальнага ШІ-памочніка</b><span class="muted small">Engadget · 7 гадз.</span></div></a>
+            </div>
+        </section>
+
+        <!-- Супольнасць -->
+        <section class="section reveal">
+            <div class="community">
+                <div class="tile cta-big">
+                    <span class="chip glass">Рассылка</span>
+                    <h2>Лепшае за тыдзень — на пошту</h2>
+                    <p>Адзін ліст у нядзелю: тры артыкулы і пяць навін. Без спаму.</p>
+                    <div class="cta-form"><span>you@example.com</span><b>Падпісацца</b></div>
+                </div>
+                <div class="socials">
+                    <a class="tile spot lift social" href="#"><span class="ic" style="background:#229ed9">TG</span><b>Telegram</b><span class="muted small">Канал з навінамі і новымі артыкуламі</span></a>
+                    <a class="tile spot lift social" href="#"><span class="ic" style="background:#5865f2">DC</span><b>Discord</b><span class="muted small">Чат супольнасці і прымаўкавы бот</span></a>
+                    <a class="tile spot lift social" href="#"><span class="ic" style="background:#0a66c2">in</span><b>LinkedIn</b><span class="muted small">Група для прафесійных кантактаў</span></a>
+                    <a class="tile spot lift social" href="#"><span class="ic" style="background:#1f2328">GH</span><b>GitHub</b><span class="muted small">Код сайта і паведамленні пра памылкі</span></a>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<!-- ============================ НАВІНЫ ============================ -->
+<main class="page" id="news">
+    <div class="wrap">
+        <header class="page-head">
+            <span class="eyebrow"><span class="live"></span>Абноўлена 12 хвілін таму</span>
+            <h1>Навіны тэхналогій</h1>
+            <p>Кароткія навіны са свету тэхнікі, софту і навукі па-беларуску. Без палітыкі. На сайце — апошнія 3 дні.</p>
+        </header>
+        <div class="rail cats">
+            <span class="pill on">Усе</span><span class="pill">Тэхніка</span><span class="pill">Софт</span><span class="pill">Праграмаванне</span><span class="pill">Навука</span><span class="pill">Гульні</span><span class="pill">Кіно</span><span class="pill">Кампаніі</span><span class="pill">Зніжкі</span>
+        </div>
+        <a class="tile spot news-feature reveal" href="#">
+            <div class="cover g-ai"><img src="img/cover-ai.jpg" alt="" onerror="this.remove()"></div>
+            <div class="feature-body">
+                <div class="meta"><span class="chip">Тэхніка</span>Engadget<span class="dot"></span>12 хвілін таму</div>
+                <h2>Apple прадставіла MacBook Pro з чыпам M5 Max і новым дысплэем</h2>
+                <p>Кампанія паказала новую мадэль з больш хуткім працэсарам і павялічаным часам працы ад батарэі. Прадажы пачнуцца ў студзені.</p>
+                <span class="btn btn-ghost" style="justify-self:start">Чытаць <svg class="icon"><use href="#i-arrow"/></svg></span>
+            </div>
+        </a>
+        <div class="cards reveal">
+            <a class="tile spot card" href="#"><div class="cover g-rust"><img src="img/cover-rust.jpg" alt="" onerror="this.remove()"></div><div class="card-body"><div class="meta"><span class="chip amber">Гульні</span>PC Gamer<span class="dot"></span>2 гадзіны таму</div><h3>NVIDIA выпусціла драйвер з падтрымкай DLSS 5</h3><p>Абнаўленне павялічвае FPS у 30+ гульнях і дадае генерацыю кадраў для старых відэакарт.</p></div></a>
+            <a class="tile spot card" href="#"><div class="cover g-k8s"><img src="img/cover-k8s.jpg" alt="" onerror="this.remove()"></div><div class="card-body"><div class="meta"><span class="chip teal">Софт</span>Phoronix<span class="dot"></span>4 гадзіны таму</div><h3>Linux 6.20: новы планавальнік і хутчэйшы Btrfs</h3><p>Новае ядро паскарае кампіляцыю і памяншае затрымкі на ноўтбуках з гібрыднымі працэсарамі.</p></div></a>
+            <a class="tile spot card" href="#"><div class="cover g-react"><img src="img/cover-react.jpg" alt="" onerror="this.remove()"></div><div class="card-body"><div class="meta"><span class="chip">Праграмаванне</span>GitHub Blog<span class="dot"></span>учора</div><h3>Rust 1.95: асінхронныя замыканні стабілізаваныя</h3><p>Новая версія спрашчае асінхронны код і паскарае зборку буйных праектаў.</p></div></a>
+        </div>
+        <nav class="pager"><a class="on" href="#">1</a><a href="#">2</a><a href="#">3</a><a href="#">Старэйшыя →</a></nav>
+    </div>
+</main>
+
+<!-- ============================ АРТЫКУЛ ============================ -->
+<main class="page" id="article">
+    <div class="read-progress"><i></i></div>
+    <div class="wrap">
+        <nav class="crumbs"><a href="#home">Галоўная</a><span>/</span><a href="#home">ШІ</a><span>/</span><span>Лакальныя LLM у 2026</span></nav>
+        <header class="art-head">
+            <div class="meta"><span class="chip">#ШІ</span><span class="chip teal">#Праграмаванне</span><span class="chip neutral">#LLM</span></div>
+            <h1>Лакальныя LLM у 2026: як запусціць мадэль на сваім ноўтбуку</h1>
+            <p class="lead">Параўноўваем Ollama, LM Studio і llama.cpp, вымяраем хуткасць і разбіраемся, якую квантызацыю выбраць.</p>
+            <div class="meta"><span class="avatar">АК</span><b style="color:var(--text)">Алесь Каваль</b><span class="dot"></span>16 снежня 2026<span class="dot"></span>12 хв чытання<span class="dot"></span>3 200 праглядаў</div>
+        </header>
+        <div class="cover g-ai art-cover"><img src="img/cover-ai.jpg" alt="" onerror="this.remove()"></div>
+
+        <div class="art-layout">
+            <nav class="toc">
+                <b>Змест</b>
+                <a href="#s1" class="on">Навошта лакальныя мадэлі</a>
+                <a href="#s2">Выбар інструмента</a>
+                <a href="#s3">Як гэта працуе</a>
+                <a href="#s4">Вынікі тэстаў</a>
+                <a href="#s5">Высновы</a>
+            </nav>
+
+            <article>
+                <div class="prose">
+                    <h2 id="s1">Навошта лакальныя мадэлі</h2>
+                    <p>Яшчэ два гады таму запуск моцнай моўнай мадэлі на ўласным ноўтбуку выглядаў як эксперымент для энтузіястаў. Сёння гэта звычайны працоўны інструмент: прыватнасць, праца без інтэрнэту і нулявы кошт запытаў.</p>
+                    <h2 id="s2">Выбар інструмента</h2>
+                    <p>Мы паспрабавалі тры найбольш папулярныя рашэнні і запусцілі на іх адну і тую ж мадэль. Галоўнае адрозненне — не ў хуткасці, а ў зручнасці: колькі часу ідзе ад усталявання да першага адказу.</p>
+                    <blockquote><p>💡 Калі вам патрэбны проста чат — бярыце LM Studio. Калі API для свайго праекта — Ollama.</p></blockquote>
+                    <div class="codeblock">
+                        <header><span>JavaScript</span><button data-copy>Капіяваць</button></header>
+<pre><span class="k">const</span> res = <span class="k">await</span> <span class="f">fetch</span>(<span class="s">'http://localhost:11434/api/chat'</span>, {
+  method: <span class="s">'POST'</span>,
+  body: JSON.<span class="f">stringify</span>({ model: <span class="s">'qwen4:14b'</span>, messages }),
+}); <span class="c">// ~40 токенаў/с на M5</span></pre>
+                    </div>
+                    <h2 id="s3">Як гэта працуе</h2>
+                    <div class="diagram">
+                        <div class="flow"><span class="node">Ваш код</span><span class="arrow">→</span><span class="node hl">Ollama API</span><span class="arrow">→</span><span class="node">Мадэль GGUF</span><span class="arrow">→</span><span class="node">GPU / Metal</span></div>
+                        <small>Mermaid-дыяграма ў артыкуле</small>
+                    </div>
+                    <details class="spoiler"><summary>Спойлер: якая мадэль перамагла?</summary><div>Qwen4 14B у квантызацыі Q5_K_M — найлепшы баланс якасці і хуткасці на 32 ГБ памяці.</div></details>
+                    <p>На MacBook з 32 ГБ памяці мадэль на 14 мільярдаў параметраў адказвае хутчэй, чым вы паспяваеце чытаць.</p>
+                </div>
+
+                <div class="art-tags"><span class="pill">#ШІ</span><span class="pill">#Праграмаванне</span><span class="pill">#LLM</span><span class="pill">#Ollama</span></div>
+
+                <div class="tile author-box">
+                    <span class="avatar lg">АК</span>
+                    <div><b>Алесь Каваль</b><div class="muted small">ML-інжынер. Піша пра ШІ і інфраструктуру · 23 артыкулы</div></div>
+                    <a class="btn btn-ghost" href="#">Усе артыкулы аўтара</a>
+                </div>
+                <div class="report"><span><svg class="icon" style="vertical-align:-3px"><use href="#i-flag"/></svg> Знайшлі памылку ў тэксце?</span><a class="btn btn-ghost" href="#">Паведаміць</a></div>
+                <section class="art-related">
+                    <h3>Чытайце таксама</h3>
+                    <div class="m-rail rel-rail">
+                        <a class="tile spot rel" href="#article"><div class="cover g-react"><img src="img/cover-react.jpg" alt="" onerror="this.remove()"></div><b>React 20: што змянілася ў серверных кампанентах</b><span class="muted small">Марына Л. · 8 хв</span></a>
+                        <a class="tile spot rel" href="#article"><div class="cover g-k8s"><img src="img/cover-k8s.jpg" alt="" onerror="this.remove()"></div><b>Kubernetes для frontend-распрацоўшчыка</b><span class="muted small">Дзяніс С. · 14 хв</span></a>
+                        <a class="tile spot rel" href="#article"><div class="cover g-rust"><img src="img/cover-rust.jpg" alt="" onerror="this.remove()"></div><b>Першы год з Rust: памылкі, якія я больш не паўтару</b><span class="muted small">Ян Т. · 10 хв</span></a>
+                    </div>
+                </section>
+
+                <!-- Каментары -->
+                <section class="comments" id="comments">
+                    <div class="comments-head"><h2>Каментары <span class="muted">24</span></h2><div class="seg"><span class="on">Лепшыя</span><span>Новыя</span><span>Старыя</span></div></div>
+                    <div class="tile comment-form"><div class="ta">Напішыце каментар… Падтрымліваецца Markdown</div><div class="row"><span class="muted small">Каментуеце як <b style="color:var(--text)">Марына</b></span><span class="btn btn-primary">Адправіць</span></div></div>
+                    <div class="comment">
+                        <span class="avatar a3">ДС</span>
+                        <div class="body">
+                            <div class="who"><b>Дзяніс С.</b><span class="muted small">2 гадзіны таму</span></div>
+                            <p>Дзякуй за тэсты! А ці спрабавалі vLLM на Linux? У мяне на RTX 4090 выходзіць амаль удвая хутчэй, чым у Ollama.</p>
+                            <div class="tools"><span class="vote"><i class="up">▲</i><b>18</b><i>▼</i></span><span>Адказаць</span><span>Падзяліцца</span></div>
+                            <div class="replies">
+                                <div class="comment">
+                                    <span class="avatar">АК</span>
+                                    <div class="body">
+                                        <div class="who"><b>Алесь Каваль</b><span class="chip">Аўтар</span><span class="muted small">1 гадзіну таму</span></div>
+                                        <p>Так, vLLM хутчэйшы на сервернай задачы. Дадам параўнанне ў наступны артыкул 👍</p>
+                                        <div class="tools"><span class="vote"><i>▲</i><b>9</b><i>▼</i></span><span>Адказаць</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="comment">
+                        <span class="avatar a4">ВК</span>
+                        <div class="body">
+                            <div class="who"><b>Вольга К.</b><span class="muted small">учора</span></div>
+                            <p>Нарэшце па-беларуску і з канкрэтнымі лічбамі. Захавала ў закладкі.</p>
+                            <div class="tools"><span class="vote"><i>▲</i><b>7</b><i>▼</i></span><span>Адказаць</span></div>
+                        </div>
+                    </div>
+                </section>
+            </article>
+
+            <aside class="side">
+                <div class="tile side-actions">
+                    <button class="act like" data-like><span class="heart"><svg class="icon"><use href="#i-heart"/></svg></span>Падабаецца<span class="n">128</span></button>
+                    <a class="act" href="#comments"><svg class="icon"><use href="#i-chat"/></svg>Каментары<span class="n">24</span></a>
+                    <button class="act"><svg class="icon"><use href="#i-share"/></svg>Падзяліцца</button>
+                    <button class="act"><svg class="icon"><use href="#i-bookmark"/></svg>У закладкі</button>
+                </div>
+                <div class="tile" style="display:grid;gap:8px">
+                    <b style="font-size:.85rem">Чытайце таксама</b>
+                    <a class="small" href="#">React 20: што змянілася ў серверных кампанентах</a>
+                    <a class="small" href="#">Kubernetes для frontend-распрацоўшчыка</a>
+                </div>
+            </aside>
+        </div>
+    </div>
+    <div class="m-art-bar">
+        <button class="act like" data-like><span class="heart"><svg class="icon"><use href="#i-heart"/></svg></span><span class="n" style="margin:0">128</span></button>
+        <a class="act" href="#comments"><svg class="icon"><use href="#i-chat"/></svg><span class="n" style="margin:0">24</span></a>
+        <button class="act" data-toc><svg class="icon"><use href="#i-list"/></svg>Змест</button>
+        <button class="act" aria-label="У закладкі"><svg class="icon"><use href="#i-bookmark"/></svg></button>
+        <button class="act" aria-label="Падзяліцца"><svg class="icon"><use href="#i-share"/></svg></button>
+    </div>
+</main>
+
+<!-- ============================ УРОКІ ============================ -->
+<main class="page" id="lessons">
+    <div class="wrap">
+        <header class="page-head"><span class="eyebrow">Бясплатна · без рэгістрацыі</span><h1>Урокі</h1><p>Тэорыя і практыка па-беларуску для самастойнага навучання. Прагрэс захоўваецца ў вашым браўзеры.</p></header>
+        <section class="tile course-hero reveal">
+            <div class="info">
+                <span class="chip">AWS · Падрыхтоўка да сертыфікацыі</span>
+                <h2>AWS Certified AI Practitioner</h2>
+                <p class="muted" style="margin:0">Падрыхтоўка да экзамену AIF-C01: асновы штучнага інтэлекту, генератыўныя мадэлі, сэрвісы AWS, бяспека і адказны ШІ.</p>
+                <div class="progress in" style="--p:42%"><i></i></div>
+                <span class="muted small">Ваш прагрэс: 42% · 5 з 12 модуляў</span>
+                <div class="hero-cta"><a class="btn btn-brand btn-lg" href="#">Працягнуць навучанне</a><a class="btn btn-ghost btn-lg" href="#">Сімуляцыя экзамену</a></div>
+            </div>
+            <div class="course-art">AIF-C01</div>
+        </section>
+        <div class="features reveal">
+            <div class="tile feat"><span class="em">📘</span><b>Тэорыя</b><span class="muted small">Са схемамі і гайдам для друку</span></div>
+            <div class="tile feat"><span class="em">🎯</span><b>Трэнажор</b><span class="muted small">Пытанні з разборам адказаў</span></div>
+            <div class="tile feat"><span class="em">⏱️</span><b>Сімуляцыя</b><span class="muted small">Як на сапраўдным экзамене</span></div>
+            <div class="tile feat"><span class="em">🃏</span><b>Карткі</b><span class="muted small">Інтэрвальнае паўтарэнне</span></div>
+            <div class="tile feat"><span class="em">📖</span><b>Слоўнік</b><span class="muted small">Тэрміны EN → BE</span></div>
+        </div>
+        <section class="section reveal">
+            <div class="section-head"><h2>Модулі курса</h2></div>
+            <div class="modules">
+                <div class="tile module done"><span class="num">✓</span><div><b>Асновы ШІ і машыннага навучання</b><div class="muted small">6 урокаў · 40 пытанняў</div></div><span class="chip teal">Пройдзена</span></div>
+                <div class="tile module done"><span class="num">✓</span><div><b>Генератыўны ШІ і вялікія моўныя мадэлі</b><div class="muted small">8 урокаў · 55 пытанняў</div></div><span class="chip teal">Пройдзена</span></div>
+                <div class="tile module"><span class="num">3</span><div><b>Amazon Bedrock і SageMaker</b><div class="muted small">7 урокаў · 48 пытанняў</div></div><span class="chip">У працэсе · 60%</span></div>
+                <div class="tile module"><span class="num">4</span><div><b>Бяспека, адпаведнасць і адказны ШІ</b><div class="muted small">5 урокаў · 36 пытанняў</div></div><span class="chip neutral">Наперадзе</span></div>
+            </div>
+        </section>
+        <section class="section reveal"><div class="tile" style="padding:26px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap"><div><b>Іншыя курсы хутка</b><div class="muted small">Прапануйце тэму наступнага курса — мы робім тое, што патрэбна супольнасці.</div></div><a class="btn btn-ghost" href="#contacts">Прапанаваць</a></div></section>
+    </div>
+</main>
+
+<!-- ============================ КАНТАКТЫ ============================ -->
+<main class="page" id="contacts">
+    <div class="wrap">
+        <header class="page-head"><h1>Кантакты</h1><p>Пішыце нам, далучайцеся да супольнасці або паведамляйце пра памылкі на сайце.</p></header>
+        <div class="contact-grid reveal">
+            <a class="tile spot lift contact" href="#"><span class="ic" style="background:#0081c5">@</span><b>Email</b><span class="muted small">Пытанні, супрацоўніцтва, рэклама</span></a>
+            <a class="tile spot lift contact" href="#"><span class="ic" style="background:#229ed9">TG</span><b>Telegram</b><span class="muted small">@bel_frontend — навіны і артыкулы</span></a>
+            <a class="tile spot lift contact" href="#"><span class="ic" style="background:#fd6600">RSS</span><b>RSS</b><span class="muted small">Падпішыцеся ў любым чытальніку</span></a>
+            <a class="tile spot lift contact" href="#"><span class="ic" style="background:#0a66c2">in</span><b>LinkedIn</b><span class="muted small">Група для прафесійных кантактаў</span></a>
+            <a class="tile spot lift contact" href="#"><span class="ic" style="background:#1f2328">GH</span><b>GitHub</b><span class="muted small">Тэхнічныя памылкі і заўвагі — сюды</span></a>
+            <a class="tile spot lift contact" href="#"><span class="ic" style="background:#5865f2">DC</span><b>Discord</b><span class="muted small">Чат супольнасці</span></a>
+        </div>
+    </div>
+</main>
+
+<!-- ============================ ПРОФІЛЬ ============================ -->
+<main class="page" id="profile">
+    <div class="wrap">
+        <section class="tile profile-head reveal">
+            <span class="avatar a2 lg">МЛ</span>
+            <div><h1>Марына Лапіцкая</h1><div class="muted">marina@example.com · аўтар з 2024 года</div></div>
+            <div class="pstats"><div><b>14</b><span class="muted small">артыкулаў</span></div><div><b>1 120</b><span class="muted small">лайкаў</span></div><div><b>3</b><span class="muted small">чарнавікі</span></div></div>
+        </section>
+        <div class="tile settings-row"><div><b>Падпіска на навіны</b><div class="muted small">Атрымліваць дайджэст тэх-навін на пошту</div></div><span class="switch"></span></div>
+        <div class="tabs-line"><span class="on">Мае артыкулы</span><span>Чарнавікі · 3</span><span>Закладкі</span></div>
+        <div class="row-list">
+            <div class="row-item"><div><b>React 20: што змянілася ў серверных кампанентах</b><div class="muted small">Апублікавана 12 снежня · ♥ 86 · 💬 12</div></div><span class="chip teal d-col">Апублікавана</span><a class="btn btn-ghost" href="#editor">Рэдагаваць</a></div>
+            <div class="row-item"><div><b>TypeScript 6: новыя магчымасці тыпаў</b><div class="muted small">Адпраўлена 17 снежня</div></div><span class="chip amber d-col">На мадэрацыі</span><a class="btn btn-ghost" href="#editor">Рэдагаваць</a></div>
+            <div class="row-item"><div><b>Як я перайшла з Redux на Zustand</b><div class="muted small">Зменена ўчора</div></div><span class="chip neutral d-col">Чарнавік</span><a class="btn btn-ghost" href="#editor">Рэдагаваць</a></div>
+        </div>
+    </div>
+</main>
+
+<!-- ============================ РЭДАКТАР ============================ -->
+<main class="page" id="editor">
+    <div class="wrap">
+        <div class="editor-bar">
+            <span class="title-in">Як я перайшла з Redux на Zustand</span>
+            <span class="saved d-only"><span class="live"></span>Захавана</span>
+            <span class="btn btn-ghost d-only">Метаданыя</span>
+            <span class="btn btn-brand">Апублікаваць</span>
+        </div>
+        <div class="editor-grid">
+            <div class="tile pane">
+                <div class="pane-head">Markdown<div class="toolbar"><i>B</i><i>I</i><i>H</i><i>&lt;/&gt;</i><i>🖼</i><i>⚠︎</i></div></div>
+<div class="md-src"><span class="h">## Чаму я сышла з Redux</span>
+
+Redux выдатны, але для невялікага праекта ў ім **занадта шмат шаблоннага кода**.
+
+<span class="h">```ts</span>
+const useStore = create((set) => ({
+  count: 0,
+  inc: () => set((s) => ({ count: s.count + 1 })),
+}));
+<span class="h">```</span>
+
+:::spoiler Колькі кода я выдаліла?
+Каля 1 200 радкоў.
+:::</div>
+            </div>
+            <div class="tile pane preview-pane">
+                <div class="pane-head">Прэв'ю</div>
+                <div class="md-preview prose" style="font-size:1rem"><h2 style="margin-top:0">Чаму я сышла з Redux</h2><p>Redux выдатны, але для невялікага праекта ў ім <b>занадта шмат шаблоннага кода</b>.</p><div class="codeblock"><header><span>TypeScript</span></header><pre><span class="k">const</span> useStore = <span class="f">create</span>((set) =&gt; ({
+  count: <span class="s">0</span>,
+}));</pre></div><details class="spoiler"><summary>Колькі кода я выдаліла?</summary></details></div>
+            </div>
+            <div class="tile pane ai">
+                <div class="pane-head">ШІ-памочнік<span class="chip teal" style="text-transform:none;letter-spacing:0">beta</span></div>
+                <div class="ai-msgs">
+                    <div class="msg me">Правер беларускую мову ў першым абзацы</div>
+                    <div class="msg bot">Тэкст граматычна правільны 👍 Адна заўвага па стылі: «для невялікага праекта» → «у невялікіх праектах» гучыць натуральней.</div>
+                    <div class="msg me">Прыдумай 3 загалоўкі</div>
+                    <div class="msg bot"><span class="typing"><i></i><i></i><i></i></span></div>
+                </div>
+                <div class="ai-in">Спытайце пра артыкул…</div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- ============================ УВАХОД ============================ -->
+<main class="page" id="login">
+    <div class="auth">
+        <div class="auth-art"><div class="aurora"><i></i><i></i><i></i></div><span class="logo-mark">BG</span><h2>Далучайцеся да супольнасці, якая піша па-беларуску</h2><p style="margin:0;opacity:.85">Пішыце артыкулы, каментуйце, захоўвайце закладкі.</p></div>
+        <div class="auth-form">
+            <div class="form">
+                <h1>Уваход</h1>
+                <span class="muted">Няма акаўнта? <a href="#" style="color:var(--brand);font-weight:600">Зарэгістравацца</a></span>
+                <label class="field">Email<span class="focus">marina@example.com</span></label>
+                <label class="field">Пароль<span>••••••••••</span></label>
+                <span class="btn btn-brand btn-lg">Увайсці</span>
+                <a class="muted small" href="#">Забылі пароль?</a>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- Футэр -->
+<footer class="footer">
+    <div class="wrap">
+        <div class="footer-grid">
+            <div style="display:grid;gap:12px;align-content:start">
+                <a class="logo" href="#home"><span class="logo-mark">BG</span>Bel-Geek</a>
+                <span class="muted small" style="max-width:36ch">Тэхналогіі і навука на беларускай мове. Адкрытая пляцоўка для аўтараў.</span>
+                <div class="lang" style="justify-self:start"><span class="on">BE</span><span>EN</span></div>
+            </div>
+            <div><h4>Раздзелы</h4><ul><li><a href="#home">Артыкулы</a></li><li><a href="#news">Навіны</a></li><li><a href="#lessons">Урокі</a></li><li><a href="#editor">Стаць аўтарам</a></li></ul></div>
+            <div><h4>Праекты</h4><ul><li><a href="#">DnD</a></li><li><a href="#">Composer</a></li><li><a href="#">Goman</a></li><li><a href="#">PassCV</a></li><li><a href="#">Zaspa</a></li></ul></div>
+            <div><h4>Супольнасць</h4><ul><li><a href="#">Telegram</a></li><li><a href="#">Discord</a></li><li><a href="#">LinkedIn</a></li><li><a href="#">GitHub</a></li><li><a href="#">RSS</a></li><li><a href="#contacts">Кантакты</a></li></ul></div>
+        </div>
+        <div class="footer-bottom"><span>© 2026 Bel-Geek. Усе правы абаронены.</span><span>☕ <a href="#" style="color:var(--brand)">Падтрымаць праект</a></span></div>
+    </div>
+</footer>
+
+<!-- Мабільная ніжняя панэль -->
+<nav class="tabbar">
+    <a href="#home" data-nav="home"><svg class="icon"><use href="#i-home"/></svg>Галоўная</a>
+    <a href="#news" data-nav="news"><svg class="icon"><use href="#i-news"/></svg>Навіны<span class="nb">5</span></a>
+    <a href="#editor" data-nav="editor"><svg class="icon"><use href="#i-plus"/></svg>Напісаць</a>
+    <a href="#lessons" data-nav="lessons"><svg class="icon"><use href="#i-learn"/></svg>Урокі</a>
+    <a href="#profile" data-nav="profile"><svg class="icon"><use href="#i-user"/></svg>Я</a>
+</nav>
+
+<!-- Банер cookies -->
+<div class="tile cookies">
+    <span>🍪 Мы выкарыстоўваем cookies, каб сайт працаваў і каб памятаць вашу тэму і мову.</span>
+    <div class="row"><span class="btn btn-ghost">Налады</span><span class="btn btn-primary" data-cookies>Добра</span></div>
+</div>
+
+<!-- Пераключальнік старонак макета -->
+<nav class="proto">
+    <a href="#home">Галоўная</a><a href="#news">Навіны</a><a href="#article">Артыкул</a><a href="#lessons">Урокі</a><a href="#contacts">Кантакты</a><a href="#profile">Профіль</a><a href="#editor">Рэдактар</a><a href="#login">Уваход</a>
+</nav>
+
+<script src="app.js"></script>
+</body>
+</html>
