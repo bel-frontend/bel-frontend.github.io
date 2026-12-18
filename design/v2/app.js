@@ -12,7 +12,7 @@
         const tpl = document.getElementById(`mock-${slot.dataset.mock}`);
         if (tpl) slot.replaceWith(tpl.content.cloneNode(true));
     });
-    if (q.get('theme') === 'dark' || (!q.has('theme') && matchMedia('(prefers-color-scheme: dark)').matches)) body.classList.add('dark');
+    if (q.get('theme') !== 'light') body.classList.add('dark'); // па змаўчанні — цёмная тэма (GEN-4)
 
     // ---------- Старонкі ----------
     const pages = [...document.querySelectorAll('.page')].map((p) => p.id);
