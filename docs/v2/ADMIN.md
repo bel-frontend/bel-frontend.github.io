@@ -1,6 +1,6 @@
 # Bel-Geek v2 — адмінка: як мы кіруем сайтам
 
-> Статус: **чарнавік v0.1** (2026-12-18). Дапаўняе [`REQUIREMENTS.md`](./REQUIREMENTS.md) (§4.9).
+> Статус: **чарнавік v0.2** (2026-12-18). Дапаўняе [`REQUIREMENTS.md`](./REQUIREMENTS.md) (§4.9).
 > Пазнакі: **P0** — патрэбна для запуску v2, **P1** — адразу пасля, **P2** — пазней.
 
 ## Змест
@@ -16,7 +16,7 @@
 9. [API](#9-api)
 10. [Даныя](#10-даныя)
 11. [Этапы](#11-этапы)
-12. [Адкрытыя пытанні](#12-адкрытыя-пытанні)
+12. [Рашэнні і адкрытыя пытанні](#12-рашэнні-і-адкрытыя-пытанні)
 
 ---
 
@@ -31,45 +31,91 @@
 
 ## 2. Што ёсць цяпер
 
+Сабрана па кодзе `bf_backend` (`master`) і фронта (`main`).
+
 | Што | Дзе | Стан |
 |---|---|---|
-| Карыстальнікі: пошук, роля, дата рэгістрацыі і апошняга ўваходу, бан / разбан з прычынай | `/admin` → укладка «Карыстальнікі»; `GET /admin/users`, `PUT/DELETE /admin/users/:id/ban` | працуе |
-| Мадэрацыя артыкулаў: ШІ правярае тэкст (`moderation.by: 'ai'`), заблакаваныя трапляюць у спіс; ухваліць / адхіліць з прычынай | укладка «Мадэрацыя»; `GET /admin/moderation/articles`, `PUT /admin/articles/:id/moderation` | працуе |
+| Ролі `USER`, `ADMIN`, `SUPERADMIN` у полі `users.user_role` | `src/constants/users.ts`, `utils/permissions` | працуе; роля чытаецца з БД на кожны запыт (не з токена), таму змена ролі дзейнічае адразу |
+| Доступ да `/admin/*` | `checkIsAdminHandler` (`ADMIN_ROLES = ADMIN + SUPERADMIN`) | працуе; правы толькі «адмін / не адмін», спіс роляў захардкоджаны ў 3 месцах |
+| Карыстальнікі: пошук, роля, даты, бан / разбан з прычынай (`banned`, `ban_reason`, `banned_at`, `banned_by`) | укладка «Карыстальнікі»; `GET /admin/users`, `PUT/DELETE /admin/users/:id/ban` | працуе; бан бестэрміновы, забанены атрымлівае адмысловую памылку |
+| ШІ-мадэрацыя артыкулаў: катэгорыі `politics, insults, obscene, sexual, hate, violence, other`; правяраюцца тэкст, спасылкі (тэкст старонак) і выявы (OpenAI moderation + LLM) | `modules/moderation`; укладка «Мадэрацыя»; `GET /admin/moderation/articles`, `PUT /admin/articles/:id/moderation` | працуе; нязменены тэкст не правяраецца паўторна (`hash`); калі ШІ недаступны — артыкул чакае адміна |
+| ШІ-перадмадэрацыя каментароў | `comments/controllers/set.ts` | працуе: адхілены → `422` з прычынай аўтару; калі ШІ недаступны — каментар публікуецца з `moderation_status: 'unchecked'` |
+| Апавяшчэнні адмінам | `modules/mails` | ліст **усім SUPERADMIN** пра новы / абноўлены артыкул (з вынікам мадэрацыі) |
+| Апавяшчэнні аўтарам | `comments/controllers/mail.ts` | ліст аўтару пра новы каментар і пра адказ |
+| Рассылка | калекцыя `subscribers`, `/subsribe-news`, `sendEmailWithNews` | падпіска / адпіска; ліст з навінамі падпісчыкам; пошта праз nodemailer |
 | Навіны: статыстыка, спіс, схаваць, выдаліць адну / усе, ачысціць `sentArticlesWithNews` (+ `fetchedArticles`) | укладка «Навіны»; `/admin/news*`, `PATCH /news/:id/hide` | працуе |
-| Замацаванне артыкула | поле `isPinned` пры захаванні артыкула (толькі адмін) | працуе, асобнага інтэрфейсу няма |
-| «Знайшлі памылку ў тэксце» | `POST /error-artickle` → ліст на пошту | працуе, чаргі ў адмінцы няма |
+| Навіны ў Discord | `news_bot/controller/discord_bot.ts` | працуе (канал навін) |
+| Промпты навін | goman-live (`PromptSDK`) | працуе; рэдагуюцца ў goman |
+| Замацаванне артыкула | `isPinned` пры захаванні (толькі адмін) | працуе, асобнага інтэрфейсу няма |
+| «Знайшлі памылку ў тэксце» | `POST /error-artickle` → ліст | працуе, чаргі ў адмінцы няма |
 | Ручны запуск пайплайна навін | `GET /get-rss-news`, `GET /get-rss-news-by-gemini` | працуе, GET замест POST, без UI |
-| Падпісчыкі рассылкі | `/subsribe-news` | ёсць API, UI у адмінцы няма |
-| Крыніцы RSS | `RSS_FEED_URLS` у кодзе | **толькі праз дэплой** |
-| Стоп-спіс палітыкі | `politicsGuard.ts` | **толькі праз дэплой** |
-| Промпты | goman-live | паза адмінкай |
-| Крон навін | env `NEWS_CRON_ENABLED`, `NEWS_CRON_INTERVAL_MIN`, `NEWS_TTL_DAYS` | **толькі праз дэплой** |
+| Крыніцы RSS, стоп-спіс, крон | `RSS_FEED_URLS`, `politicsGuard.ts`, env `NEWS_CRON_*` | **толькі праз дэплой** |
 
-Ролі ў кодзе: `USER`, `ADMIN`, `SUPERADMIN` (`src/constants/users.ts`). Доступ да `/admin/*` правяраецца `checkIsAdminHandler` (`ADMIN_ROLES`).
+Што трэба дарабіць у першую чаргу:
+
+- ролі і правы — наладжвальныя з адмінкі (§3);
+- чарга каментароў са статусам `unchecked` (ШІ быў недаступны);
+- журнал апрацоўкі навін і крыніцы RSS у базе (§5.5).
 
 ## 3. Ролі і правы
 
-Новая роля — **MODERATOR**: разбірае чаргу, але не мяняе налады і ролі. Стрымер — гэта не роля, а флаг карыстальніка (`isStreamer`) пасля ўхваленай заяўкі.
+Ролі **наладжваюцца з адмінкі**: можна ствараць ролі, мяняць іх правы і прызначаць карыстальнікам без змены кода.
+Код ведае толькі **правы** (permissions) і правярае іх; **ролі — гэта даныя** ў БД (набор правоў).
 
-| Дзеянне | MODERATOR | ADMIN | SUPERADMIN |
-|---|:-:|:-:|:-:|
-| Чарга, артыкулы, каментары, скаргі: ухваліць / адхіліць / схаваць | ✅ | ✅ | ✅ |
-| Бан карыстальніка | на 7 дзён | ✅ | ✅ |
-| Навіны: схаваць / выдаліць адну | ✅ | ✅ | ✅ |
-| Навіны: ачысціць гісторыю, выдаліць усе, запусціць пайплайн | — | ✅ | ✅ |
-| Крыніцы RSS, стоп-спіс, парог фільтра | — | ✅ | ✅ |
-| Стрымеры: ухваліць заяўку | ✅ | ✅ | ✅ |
-| Відэа, праекты, курацыя галоўнай | — | ✅ | ✅ |
-| Рассылка: адправіць | — | ✅ | ✅ |
-| Змяніць ролю карыстальніка | — | — | ✅ |
-| Налады, флагі, інтэграцыі | — | — | ✅ |
-| Журнал аўдыту | свае дзеянні | ✅ | ✅ |
+### 3.1 Мадэль
 
-Правілы:
+- **Права** — радок `модуль.дзеянне`, напрыклад `news.run`, `comments.moderate`. Спіс правоў задаецца ў кодзе (`src/constants/permissions.ts`), бо кожнае права адпавядае праверцы ў эндпоінце. Новае права з'яўляецца разам з новай функцыяй.
+- **Роля** — дакумент у калекцыі `roles`: ключ, назва, апісанне, колер значка, спіс правоў.
+- **Карыстальнік** мае адну ролю — поле `users.user_role` (як цяпер), значэнне — ключ ролі. Існуючыя `USER`, `ADMIN`, `SUPERADMIN` становяцца першымі ролямі ў `roles` (міграцыя), таму даныя не мяняюцца.
+- **Сістэмныя ролі** (`system: true`) нельга выдаліць:
+  - `SUPERADMIN` — заўсёды мае ўсе правы (`*`), правы не рэдагуюцца;
+  - `USER` — роля па змаўчанні для новых карыстальнікаў.
+  `ADMIN` — звычайная роля з поўным наборам правоў, акрамя `roles.manage` і `settings.manage`; яе правы можна мяняць.
 
-- **ADM-R1 (P0)** Правы правяраюцца на бэкэндзе на ўзроўні дзеяння (`requireRole('ADMIN')`), а не толькі «адмін / не адмін». Фронт хавае недаступныя кнопкі, але не замяняе праверку.
-- **ADM-R2 (P0)** SUPERADMIN не можа зняць ролю з самога сябе, калі ён апошні SUPERADMIN.
-- **ADM-R3 (P1)** Роля MODERATOR.
+### 3.2 Каталог правоў
+
+| Модуль | Правы |
+|---|---|
+| Адмінка | `admin.access` (бачыць адмінку і Чаргу) |
+| Артыкулы | `articles.moderate`, `articles.pin`, `articles.hide`, `articles.edit_any`, `tags.manage` |
+| Каментары | `comments.moderate`, `comments.delete` |
+| Скаргі | `reports.resolve` |
+| Тэх-дайджэст | `news.hide`, `news.delete`, `news.run`, `news.history.clear`, `news.sources.manage`, `news.filter.manage` |
+| Медыя | `media.videos.manage`, `media.streamers.review`, `media.schedule.manage` |
+| Сайт | `home.curate`, `projects.manage`, `lessons.manage` |
+| Карыстальнікі | `users.view`, `users.ban`, `users.ban.permanent`, `users.roles.assign` |
+| Рассылка | `newsletter.manage`, `newsletter.send` |
+| Сістэма | `jobs.run`, `integrations.view`, `audit.view`, `roles.manage`, `settings.manage` |
+
+### 3.3 Прапанаваныя ролі па змаўчанні
+
+| Роля | Правы |
+|---|---|
+| `SUPERADMIN` (сістэмная) | усе (`*`) |
+| `ADMIN` | усе, акрамя `roles.manage`, `settings.manage` |
+| `MODERATOR` (новая, па жаданні) | `admin.access`, `articles.moderate`, `articles.hide`, `comments.*`, `reports.resolve`, `news.hide`, `media.streamers.review`, `users.view`, `users.ban` (тэрміновы), `audit.view` (свае дзеянні) |
+| `USER` (сістэмная) | — (толькі публічныя дзеянні сайта) |
+
+Ролі можна дадаваць па патрэбе: напрыклад, «Куратар медыя» з `media.*` і `home.curate`.
+
+### 3.4 Правілы
+
+- **ADM-R1 (P0)** Бэкэнд правярае **права** на кожнае дзеянне: `requirePermission('news.run')`. `checkIsAdminHandler` замяняецца на `requirePermission('admin.access')`, а захардкоджаныя `ADMIN_ROLES` (3 месцы) — на праверкі правоў.
+- **ADM-R2 (P0)** Правы ролі кэшуюцца ў памяці на 60 с і скідаюцца пры змене ролі. Роля карыстальніка па-ранейшаму чытаецца з БД на кожны запыт.
+- **ADM-R3 (P0)** Фронт атрымлівае спіс правоў карыстальніка ў `GET /check-auth` (`permissions: string[]`) і хавае недаступныя раздзелы і кнопкі. Гэта толькі зручнасць: правяраецца на бэкэндзе.
+- **ADM-R4 (P0)** **Без эскалацыі правоў:** нельга прызначыць ролю або дадаць у ролю права, якога няма ў цябе самога.
+- **ADM-R5 (P0)** Заўсёды застаецца хаця б адзін карыстальнік з `roles.manage`: нельга зняць апошняга SUPERADMIN або забраць у яго правы.
+- **ADM-R6 (P0)** Ролю, якая прызначаная карыстальнікам, нельга выдаліць, пакуль іх не перавялі на іншую.
+- **ADM-R7 (P0)** Кожная змена ролі і прызначэнне — у журнале аўдыту (хто, каму, з якой ролі на якую, прычына).
+- **ADM-R8 (P0)** Апавяшчэнні, якія цяпер ідуць «усім SUPERADMIN», ідуць усім, у каго ёсць адпаведнае права (напрыклад, ліст пра новы артыкул — тым, хто мае `articles.moderate`), з магчымасцю адпісацца ў профілі.
+
+### 3.5 Экран «Ролі і правы» — P0
+
+- Спіс роляў: назва, колькасць карыстальнікаў, сістэмная ці не.
+- Рэдагаванне ролі: назва, апісанне, колер; **матрыца правоў** па модулях (чэкбоксы, «выбраць усе ў модулі»), з тлумачэннем кожнага права.
+- «Стварыць ролю» — з нуля або капіяй існуючай.
+- Прызначэнне ролі — з картачкі карыстальніка і масава са спіса карыстальнікаў (права `users.roles.assign`).
+- Прагляд «што бачыць гэтая роля» — адмінка ў рэжыме прагляду з правамі ролі.
 
 ## 4. Структура адмінкі
 
@@ -131,11 +177,14 @@
 - **ART-A4** Схаваць / вярнуць (з undo), рэдагаваць тэгі, змяніць аўтара (толькі ADMIN).
 - **ART-A5 (P1)** Тэгі: аб'яднаць дублі (`#JS` → `#JavaScript`), перайменаваць, схаваць з воблака.
 
-### 5.3 Каментары — P1
+### 5.3 Каментары — P0 / P1
 
-- **COM-A1** Стужка ўсіх каментароў, новыя зверху; фільтры: са скаргамі, са сцяжком ШІ, па артыкуле, па аўтары.
+Цяпер каментары правярае ШІ **да публікацыі** (адхілены — аўтар бачыць прычыну). Калі ШІ быў недаступны, каментар публікуецца з `moderation_status: 'unchecked'`.
+
+- **COM-A0 (P0)** Чарга `unchecked`: каментары, якія ШІ не праверыў. Кнопкі «Праверыць ШІ зараз», «Пакінуць», «Схаваць».
+- **COM-A1** Стужка ўсіх каментароў, новыя зверху; фільтры: `unchecked`, са скаргамі, па артыкуле, па аўтары.
 - **COM-A2** Дзеянні: схаваць (з undo), выдаліць, забаніць аўтара (з прычынай), адказаць ад імя адміна.
-- **COM-A3 (P1)** ШІ-праверка новых каментароў на палітыку і абразы: не блакуе, а ставіць сцяжок `flagged` з прычынай.
+- **COM-A3 (P1)** Гісторыя адхіленых ШІ каментароў (прычына, катэгорыі) — каб бачыць ілжывыя спрацоўванні і правіць промпт мадэрацыі.
 
 ### 5.4 Скаргі — P1
 
@@ -189,12 +238,14 @@
 
 Ёсць: пошук, роля, даты, бан / разбан з прычынай.
 
-- **USR-A1 (P0)** Змена ролі (толькі SUPERADMIN, з пацвярджэннем і запісам у аўдыт).
+- **USR-A1 (P0)** Змена ролі (права `users.roles.assign`, правілы ADM-R4…R7).
 - **USR-A2 (P1)** Картка карыстальніка: артыкулы, каментары, скаргі на яго, баны, флаг стрымера, псеўданім.
-- **USR-A3 (P1)** Тэрміновы бан (7 / 30 дзён / назаўжды) з аўтаматычным зняццем.
+- **USR-A3 (P1)** Тэрміновы бан (7 / 30 дзён) з аўтаматычным зняццем — поле `banned_until` дадаецца да існуючых `banned`, `ban_reason`, `banned_at`, `banned_by`. Бестэрміновы бан — права `users.ban.permanent`.
 - **USR-A4 (P1)** Выдаленне даных карыстальніка па запыце: акаўнт, каментары ананімізуюцца, артыкулы — на выбар.
 
 ### 5.12 Рассылка — P1
+
+Ёсць: калекцыя `subscribers`, падпіска / адпіска, ліст з навінамі падпісчыкам (nodemailer).
 
 - **NL-A1** Падпісчыкі: колькасць, прырост, адпіскі; пошук, выдаленне.
 - **NL-A2** Тыднёвы ліст «Лепшае за тыдзень»: аўтаматычны падбор (3 артыкулы + 5 навін), рэдагаванне, прагляд, тэставы ліст сабе, расклад адпраўкі.
@@ -220,21 +271,24 @@
 
 ## 7. Апавяшчэнні адмінам
 
-Канал — адмінскі канал у Discord (бот ужо ёсць) або Telegram-бот (гл. адкрытыя пытанні).
+Цяпер: **ліст на пошту ўсім SUPERADMIN** пра новы або абноўлены артыкул (з вынікам ШІ-мадэрацыі). Гэта застаецца асноўным каналам; атрымальнікі выбіраюцца па правах (ADM-R8).
 
-| Падзея | Тэрміновасць |
-|---|---|
-| Новы артыкул на мадэрацыі | звычайная |
-| Новая скарга / заяўка стрымера | звычайная |
-| Пайплайн навін: памылка або адхілена > 90 % | **тэрміновая** |
-| Інтэграцыя не адказвае / токен скончыцца праз < 7 дзён | **тэрміновая** |
-| Крон не запускаўся даўжэй за 2 інтэрвалы | **тэрміновая** |
+Дадаем:
 
-Звычайныя падзеі — дайджэстам раз на гадзіну, тэрміновыя — адразу.
+| Падзея | Права атрымальніка | Тэрміновасць |
+|---|---|---|
+| Новы / абноўлены артыкул (ужо ёсць) | `articles.moderate` | звычайная |
+| Каментар `unchecked`, новая скарга | `comments.moderate`, `reports.resolve` | звычайная |
+| Заяўка стрымера | `media.streamers.review` | звычайная |
+| Пайплайн навін: памылка або адхілена > 90 % | `news.run` | **тэрміновая** |
+| Інтэграцыя не адказвае / токен скончыцца праз < 7 дзён | `integrations.view` | **тэрміновая** |
+| Крон не запускаўся даўжэй за 2 інтэрвалы | `jobs.run` | **тэрміновая** |
+
+Звычайныя — адным лістом раз на гадзіну, тэрміновыя — адразу. Апавяшчэнні ў адмінскі Discord-канал — P2 (бот ужо ёсць).
 
 ## 8. Бяспека
 
-- **SEC-A1 (P0)** Усе `/admin/*` — праз `checkIsAdminHandler` + праверку ролі на дзеянне (ADM-R1). Ручны запуск пайплайна — `POST`, не `GET`.
+- **SEC-A1 (P0)** Усе `/admin/*` — праз `requirePermission(...)` на дзеянне (ADM-R1). Ручны запуск пайплайна — `POST`, не `GET`.
 - **SEC-A2 (P0)** Журнал аўдыту для ўсіх змяняльных адмінскіх запытаў (middleware).
 - **SEC-A3 (P1)** 2FA (TOTP) для ADMIN і SUPERADMIN.
 - **SEC-A4 (P1)** Ліміт запытаў на адмінскія эндпоінты; сесія адміна — карацейшая (напрыклад, 12 г).
@@ -245,35 +299,39 @@
 
 ## 9. API
 
-Існуючыя эндпоінты застаюцца. Новыя (`requireRole` — мінімальная роля):
+Існуючыя эндпоінты застаюцца (з праверкай правоў замест `checkIsAdminHandler`). Новыя; у слупку — патрэбнае права:
 
-| Метад | URL | Роля | Модуль |
+| Метад | URL | Права | Модуль |
 |---|---|---|---|
-| GET | `/admin/queue` | MODERATOR | Чарга |
-| GET | `/admin/articles?status&author&tag&page` | MODERATOR | Артыкулы |
-| PATCH | `/admin/articles/:id` (`hidden`, `isPinned`, `pinOrder`, `tags`) | ADMIN | Артыкулы |
-| GET / PATCH / DELETE | `/admin/comments`, `/admin/comments/:id` | MODERATOR | Каментары |
-| POST | `/reports` | USER | Скаргі |
-| GET / PATCH | `/admin/reports`, `/admin/reports/:id` | MODERATOR | Скаргі |
-| POST | `/admin/news/run` (`{ dryRun }`) | ADMIN | Дайджэст |
-| GET / POST / PATCH / DELETE | `/admin/news/sources[/:id]` | ADMIN | Крыніцы RSS |
-| POST | `/admin/news/sources/:id/check` | ADMIN | Крыніцы RSS |
-| GET / PUT | `/admin/news/politics-filter` | ADMIN | Фільтр |
-| POST | `/admin/news/politics-filter/test` | MODERATOR | Фільтр |
-| GET | `/admin/news/log?stage&result&from` | MODERATOR | Журнал апрацоўкі |
-| POST | `/admin/news/log/:id/publish` | ADMIN | Журнал апрацоўкі |
-| POST | `/admin/media/videos/sync` | ADMIN | Відэа |
-| PATCH | `/admin/media/videos/:id` | ADMIN | Відэа |
-| GET / PATCH | `/admin/media/streamers[/:id]` | MODERATOR | Стрымеры |
-| GET / POST / PATCH / DELETE | `/admin/media/schedule[/:id]` | ADMIN | Расклад |
-| GET / PUT | `/admin/home` | ADMIN | Курацыя |
-| GET / POST / PATCH / DELETE | `/admin/projects[/:id]` | ADMIN | Праекты |
-| PUT | `/admin/users/:id/role` | SUPERADMIN | Карыстальнікі |
-| GET | `/admin/subscribers`, POST `/admin/newsletter/send` | ADMIN | Рассылка |
-| GET / POST | `/admin/jobs`, `/admin/jobs/:name/run` | ADMIN | Задачы |
-| GET / PUT | `/admin/settings` | SUPERADMIN | Налады |
-| GET | `/admin/integrations` | ADMIN | Інтэграцыі |
-| GET | `/admin/audit?actor&type&from` | ADMIN | Аўдыт |
+| GET | `/admin/permissions` | `roles.manage` | Ролі |
+| GET / POST | `/admin/roles` | `roles.manage` | Ролі |
+| PATCH / DELETE | `/admin/roles/:key` | `roles.manage` | Ролі |
+| GET | `/check-auth` (+ `permissions[]`) | — | Ролі |
+| GET | `/admin/queue` | `admin.access` | Чарга |
+| GET | `/admin/articles?status&author&tag&page` | `articles.moderate` | Артыкулы |
+| PATCH | `/admin/articles/:id` (`hidden`, `isPinned`, `pinOrder`, `tags`) | `articles.pin` / `articles.hide` | Артыкулы |
+| GET / PATCH / DELETE | `/admin/comments`, `/admin/comments/:id` | `comments.moderate` | Каментары |
+| POST | `/reports` | зарэгістраваны | Скаргі |
+| GET / PATCH | `/admin/reports`, `/admin/reports/:id` | `reports.resolve` | Скаргі |
+| POST | `/admin/news/run` (`{ dryRun }`) | `news.run` | Дайджэст |
+| GET / POST / PATCH / DELETE | `/admin/news/sources[/:id]` | `news.sources.manage` | Крыніцы RSS |
+| POST | `/admin/news/sources/:id/check` | `news.sources.manage` | Крыніцы RSS |
+| GET / PUT | `/admin/news/politics-filter` | `news.filter.manage` | Фільтр |
+| POST | `/admin/news/politics-filter/test` | `news.hide` | Фільтр |
+| GET | `/admin/news/log?stage&result&from` | `news.hide` | Журнал апрацоўкі |
+| POST | `/admin/news/log/:id/publish` | `news.run` | Журнал апрацоўкі |
+| POST | `/admin/media/videos/sync` | `media.videos.manage` | Відэа |
+| PATCH | `/admin/media/videos/:id` | `media.videos.manage` | Відэа |
+| GET / PATCH | `/admin/media/streamers[/:id]` | `media.streamers.review` | Стрымеры |
+| GET / POST / PATCH / DELETE | `/admin/media/schedule[/:id]` | `media.schedule.manage` | Расклад |
+| GET / PUT | `/admin/home` | `home.curate` | Курацыя |
+| GET / POST / PATCH / DELETE | `/admin/projects[/:id]` | `projects.manage` | Праекты |
+| PUT | `/admin/users/:id/role` | `users.roles.assign` | Карыстальнікі |
+| GET | `/admin/subscribers`, POST `/admin/newsletter/send` | `newsletter.send` | Рассылка |
+| GET / POST | `/admin/jobs`, `/admin/jobs/:name/run` | `jobs.run` | Задачы |
+| GET / PUT | `/admin/settings` | `settings.manage` | Налады |
+| GET | `/admin/integrations` | `integrations.view` | Інтэграцыі |
+| GET | `/admin/audit?actor&type&from` | `audit.view` | Аўдыт |
 
 ## 10. Даныя
 
@@ -281,6 +339,7 @@
 
 | Калекцыя | Асноўныя палі | Заўвагі |
 |---|---|---|
+| `roles` | `key`, `name`, `description`, `color`, `permissions[]`, `system`, `createdAt`, `updatedBy` | міграцыя: `USER`, `ADMIN`, `SUPERADMIN` (+ `MODERATOR` па жаданні) |
 | `rssSources` | `url`, `title`, `descriptionField`, `fullText`, `enabled`, `lastRun { at, status, items, error }` | замяняе `RSS_FEED_URLS`; пры першым запуску — міграцыя з кода |
 | `newsProcessingLog` | `articleId`, `feedUrl`, `title`, `stage`, `result`, `reason`, `politicalScore`, `topic`, `runId`, `createdAt` | TTL 14 дзён |
 | `politicsFilter` | `patterns[]`, `threshold`, `updatedBy`, `updatedAt` | адзін дакумент |
@@ -291,28 +350,38 @@
 | `jobs` | `name`, `lastRun { at, durationMs, result, error }`, `lockedBy` | дапаўняе `locks` |
 | `auditLog` | `actorId`, `actorRole`, `action`, `targetType`, `targetId`, `before`, `after`, `reason`, `at`, `ip` | TTL 180 дзён |
 
-Існуючыя калекцыі атрымліваюць палі: `artickles.pinOrder`, `artickles.hidden`, `comments.flagged`, `comments.hidden`, `users.isStreamer`, `users.pseudonym`, `users.bannedUntil`.
+Існуючыя калекцыі атрымліваюць палі: `artickles.pinOrder`, `artickles.hidden`, `comments.flagged`, `comments.hidden`, `users.isStreamer`, `users.pseudonym`, `users.banned_until`, `users.notify` (адпіскі ад адмінскіх лістоў). `users.user_role` застаецца і спасылаецца на `roles.key`.
 
 ## 11. Этапы
 
 | Этап | Што | Залежыць ад |
 |---|---|---|
-| A1 | Layout адмінкі, Чарга (на існуючых даных), аўдыт, `requireRole` | — |
+| A1 | Ролі і правы (калекцыя `roles`, `requirePermission`, экран «Ролі і правы»), layout адмінкі, Чарга, аўдыт | — |
 | A2 | Тэх-дайджэст: журнал апрацоўкі, запуск з dry run, крыніцы RSS у базе, задачы і крон | A1 |
 | A3 | Артыкулы (замацаванне, хаванне, тэгі), карыстальнікі (роля, картка) | A1 |
-| A4 | Каментары, скаргі, «Памылкі ў тэксце» ў чарзе, апавяшчэнні адмінам | A1 |
+| A4 | Каментары (`unchecked` — першым), скаргі, «Памылкі ў тэксце» ў чарзе, апавяшчэнні па правах | A1 |
 | A5 | Праекты і курацыя галоўнай | A1, этап 3 сайта |
 | A6 | Відэа, стрымеры, расклад | A1, этап 6 сайта |
-| A7 | Фільтр палітыкі ў базе, рассылка, налады і флагі, 2FA, роля MODERATOR | A2 |
+| A7 | Фільтр палітыкі ў базе, рассылка, налады і флагі, 2FA | A2 |
 
 Этап A2 ідзе першым пасля layout: менавіта журнал апрацоўкі навін дапамог бы хутчэй знайсці праблему «амаль усе навіны адхіляюцца».
 
-## 12. Адкрытыя пытанні
+## 12. Рашэнні і адкрытыя пытанні
 
-1. Ці патрэбная роля **MODERATOR** адразу, ці пакуль адміны робяць усё самі?
-2. Хто адміны і хто SUPERADMIN?
-3. Канал апавяшчэнняў адмінам: адмінскі канал у Discord ці Telegram-бот?
-4. Ці пераносім крыніцы RSS і стоп-спіс у базу ў першай версіі (A2), ці пакідаем у кодзе да A7?
-5. Промпты: застаюцца ў goman-live (наш варыянт) ці трэба рэдагаванне з адмінкі?
-6. Праз што адпраўляем рассылку (бягучы паштовы модуль ці знешні сэрвіс)?
-7. Мадэрацыя каментароў: да публікацыі (premoderation) ці пасля (post-moderation са сцяжкамі ШІ)?
+### Вырашана (ёсць у кодзе або ўзгоднена)
+
+| Пытанне | Адказ |
+|---|---|
+| Хто адміны | Пазначаныя ў БД праз `users.user_role` (`ADMIN`, `SUPERADMIN`). Імёны і пошты адмінаў у дакументацыю не пішам: рэпазітар публічны |
+| Ролі | Наладжвальныя з адмінкі (§3); `MODERATOR` — адна з роляў, ствараецца па патрэбе |
+| Мадэрацыя каментароў | ШІ-перадмадэрацыя ўжо працуе; адмінка дадае чаргу `unchecked` і гісторыю адхіленых |
+| Мадэрацыя артыкулаў | ШІ (тэкст, спасылкі, выявы) + рашэнне адміна; ужо працуе |
+| Апавяшчэнні адмінам | Пошта (ужо ёсць для артыкулаў); атрымальнікі — па правах |
+| Рассылка | Уласны модуль: `subscribers` + nodemailer |
+| Промпты | Застаюцца ў goman-live; адмінка толькі паказвае ID і спасылку |
+
+### Адкрыта
+
+1. Крыніцы RSS і стоп-спіс пераносім у базу ў першай версіі адмінкі (A2) ці пакідаем у кодзе да A7?
+2. Ці патрэбныя апавяшчэнні ў адмінскі Discord-канал, акрамя пошты?
+3. Ці патрэбна некалькі роляў на аднаго карыстальніка, ці хапае адной (`user_role`)?
