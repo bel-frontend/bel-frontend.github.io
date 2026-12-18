@@ -61,7 +61,7 @@
             <a href="#home" data-nav="home">Артыкулы</a>
             <a href="#news" data-nav="news">Навіны<span class="badge"></span></a>
             <a href="#lessons" data-nav="lessons">Урокі</a>
-            <a href="#home" data-scroll="projects">Праекты</a>
+            <a href="#projects" data-nav="projects">Праекты</a>
             <a href="#contacts" data-nav="contacts">Кантакты</a>
         </nav>
         <div class="search"><svg class="icon"><use href="#i-search"/></svg><span class="ph">Пошук артыкулаў і навін</span><kbd>⌘K</kbd></div>
@@ -88,6 +88,13 @@
                     <div class="hero-cta">
                         <a class="btn btn-brand btn-lg" href="#article">Чытаць артыкулы</a>
                         <a class="btn btn-ghost btn-lg" href="#editor"><svg class="icon"><use href="#i-plus"/></svg>Стаць аўтарам</a>
+                    </div>
+                    <div class="hero-projects">
+                        <span class="muted small">Нашы праекты</span>
+                        <a href="#projects" style="--c:#10b981"><span>🌐</span>Goman</a>
+                        <a href="#projects" style="--c:#f97316"><span>🎲</span>DnD</a>
+                        <a href="#projects" style="--c:#f59e0b"><span>🍼</span>Zaspa</a>
+                        <a href="#projects" class="more">+3</a>
                     </div>
                 </div>
             </div>
@@ -124,54 +131,6 @@
                 <a class="btn btn-ghost news-all" href="#news">Уся стужка навін <svg class="icon"><use href="#i-arrow"/></svg></a>
             </aside>
 
-            <!-- Карусель праектаў (раней — асобны банер над старонкай) -->
-            <section class="tile projects" id="projects" aria-roledescription="carousel" aria-label="Нашы праекты">
-                <div class="proj-head">
-                    <h3>Нашы праекты <span class="muted small">6 праектаў супольнасці</span></h3>
-                    <div class="proj-tabs" role="tablist">
-                        <button class="on" style="--c:#f97316">🎲<b>DnD</b></button>
-                        <button style="--c:#6366f1">✍️<b>Composer</b></button>
-                        <button style="--c:#10b981">🌐<b>Goman</b></button>
-                        <button style="--c:#8b5cf6">📄<b>PassCV</b></button>
-                        <button style="--c:#f59e0b">🍼<b>Zaspa</b></button>
-                        <button style="--c:#5865f2">💬<b>Discord</b></button>
-                    </div>
-                </div>
-                <div class="proj-slides">
-                    <div style="--c:#f97316" class="proj on">
-                        <span class="proj-icon" style="background:linear-gradient(135deg,#f97316,#ef4444)">🎲</span>
-                        <div><h3>DnD <small>dnd.bel-geek.com</small></h3><p>«Шлях прыгод» — платформа для гульні ў Dungeons &amp; Dragons на беларускай мове. Уваходзь і руш у паход разам з камандай.</p><div class="proj-tags"><span class="chip">Гульня</span><span class="chip">Супольнасць</span><span class="chip">Бэта</span></div></div>
-                        <div class="proj-actions"><a class="btn btn-primary" href="#">Наведаць ↗</a></div>
-                    </div>
-                    <div style="--c:#6366f1" class="proj">
-                        <span class="proj-icon" style="background:linear-gradient(135deg,#6366f1,#22d3ee)">✍️</span>
-                        <div><h3>Composer <small>composer.bel-geek.com</small></h3><p>Пішы адзін раз — публікуй паўсюль. Інструмент для тых, хто стварае кантэнт і хоча данесці яго ва ўсе патрэбныя месцы адразу.</p><div class="proj-tags"><span class="chip">Кантэнт</span><span class="chip">Open source</span></div></div>
-                        <div class="proj-actions"><a class="btn btn-primary" href="#">Наведаць ↗</a><a class="btn btn-ghost" href="#">Код</a></div>
-                    </div>
-                    <div style="--c:#10b981" class="proj">
-                        <span class="proj-icon" style="background:linear-gradient(135deg,#10b981,#0ea5e9)">🌐</span>
-                        <div><h3>Goman <small>goman.live</small></h3><p>AI-сэрвіс лакалізацыі для распрацоўшчыкаў: перакладае інтэрфейсы на 150+ моў з разуменнем кантэксту, проста ў IDE.</p><div class="proj-tags"><span class="chip">ШІ</span><span class="chip">Лакалізацыя</span><span class="chip">150+ моў</span></div></div>
-                        <div class="proj-actions"><a class="btn btn-primary" href="#">Наведаць ↗</a></div>
-                    </div>
-                    <div style="--c:#8b5cf6" class="proj">
-                        <span class="proj-icon" style="background:linear-gradient(135deg,#8b5cf6,#ec4899)">📄</span>
-                        <div><h3>PassCV <small>passcv.app</small></h3><p>Штучны інтэлект адаптуе тваё CV пад кожную вакансію і падказвае, як павялічыць шанцы на інтэрв'ю.</p><div class="proj-tags"><span class="chip">ШІ</span><span class="chip">Кар'ера</span></div></div>
-                        <div class="proj-actions"><a class="btn btn-primary" href="#">Наведаць ↗</a></div>
-                    </div>
-                    <div style="--c:#f59e0b" class="proj">
-                        <span class="proj-icon" style="background:linear-gradient(135deg,#f59e0b,#f472b6)">🍼</span>
-                        <div><h3>Zaspa <small>zaspa.online</small></h3><p>Дзённік для бацькоў: сачы за кармленнем, сном і пялюшкамі немаўля ў адной зручнай праграме.</p><div class="proj-tags"><span class="chip">Сям'я</span><span class="chip">PWA</span></div></div>
-                        <div class="proj-actions"><a class="btn btn-primary" href="#">Наведаць ↗</a></div>
-                    </div>
-                    <div style="--c:#5865f2" class="proj">
-                        <span class="proj-icon" style="background:linear-gradient(135deg,#5865f2,#7c3aed)">💬</span>
-                        <div><h3>Discord <small>discord.gg</small></h3><p>Наш Discord-сервер з прымаўкавым ботам — далучайся да супольнасці і атрымлівай беларускія прымаўкі проста ў чаце.</p><div class="proj-tags"><span class="chip">Супольнасць</span><span class="chip">Бот</span><span class="chip">Open source</span></div></div>
-                        <div class="proj-actions"><a class="btn btn-primary" href="#">Далучыцца ↗</a><a class="btn btn-ghost" href="#">Код</a></div>
-                    </div>
-                </div>
-                <div class="proj-bar"><button class="on"><i></i></button><button><i></i></button><button><i></i></button><button><i></i></button><button><i></i></button><button><i></i></button></div>
-            </section>
-
             <div class="m-rail bento-pair">
                 <a class="tile spot t4 course reveal" href="#lessons">
                     <span class="chip">Урокі · AWS</span>
@@ -179,6 +138,7 @@
                     <span class="muted small">Тэорыя, трэнажор і сімуляцыя экзамену AIF-C01</span>
                     <div class="progress" style="--p:42%"><i></i></div>
                     <span class="muted small">Ваш прагрэс: 42% · 5 з 12 модуляў</span>
+                    <span class="btn btn-ghost" style="justify-self:start">Працягнуць <svg class="icon"><use href="#i-arrow"/></svg></span>
                 </a>
                 <a class="tile spot t4 support" href="#">
                     <span class="cup">☕</span>
@@ -186,6 +146,51 @@
                     <span class="muted small">Сайт робіцца валанцёрамі. Кава для каманды — новыя артыкулы і праекты.</span>
                     <span class="btn btn-ghost" style="justify-self:start">Buy me a coffee</span>
                 </a>
+            </div>
+        </section>
+
+        <!-- Нашы праекты: вітрына -->
+        <section class="section reveal" id="home-projects">
+            <div class="section-head">
+                <div><span class="eyebrow">Зроблена супольнасцю</span><h2>Нашы праекты</h2><p>Сэрвісы, якія мы робім самі. Карыстайцеся, падключайцеся, дапамагайце.</p></div>
+                <a class="btn btn-ghost" href="#projects">Усе праекты <svg class="icon"><use href="#i-arrow"/></svg></a>
+            </div>
+            <div class="showcase m-rail">
+                <article class="tile pcard" style="--c1:#10b981;--c2:#0ea5e9">
+                    <div class="pc-visual"><div data-mock="goman"></div></div>
+                    <div class="pc-body">
+                        <div class="pc-title"><span class="pc-logo">🌐</span><div><h3>Goman</h3><span class="muted small">goman.live</span></div></div>
+                        <span class="chip pc-tag">ШІ · Лакалізацыя</span>
+                        <p>AI-лакалізацыя для распрацоўшчыкаў: перакладае інтэрфейсы на 150+ моў з разуменнем кантэксту проста ў IDE.</p>
+                        <div class="pc-feats"><span>150+ моў</span><span>Разумее кантэкст</span><span>Плагін для IDE</span></div>
+                        <div class="pc-cta"><a class="btn btn-brand" href="#">Паспрабаваць ↗</a><a class="btn btn-ghost" href="#projects">Падрабязней</a></div>
+                    </div>
+                </article>
+                <article class="tile pcard" style="--c1:#f97316;--c2:#ef4444">
+                    <div class="pc-visual"><div data-mock="dnd"></div></div>
+                    <div class="pc-body">
+                        <div class="pc-title"><span class="pc-logo">🎲</span><div><h3>DnD · Шлях прыгод</h3><span class="muted small">dnd.bel-geek.com</span></div></div>
+                        <span class="chip pc-tag">Гульня · Супольнасць</span>
+                        <p>Платформа для гульні ў Dungeons &amp; Dragons на беларускай мове: персанажы, кідкі і сесіі з атрадам онлайн.</p>
+                        <div class="pc-feats"><span>Па-беларуску</span><span>Кідкі онлайн</span><span>Лісты персанажаў</span></div>
+                        <div class="pc-cta"><a class="btn btn-brand" href="#">Пачаць прыгоду ↗</a><a class="btn btn-ghost" href="#projects">Падрабязней</a></div>
+                    </div>
+                </article>
+                <article class="tile pcard" style="--c1:#f59e0b;--c2:#ec4899">
+                    <div class="pc-visual"><div data-mock="zaspa"></div></div>
+                    <div class="pc-body">
+                        <div class="pc-title"><span class="pc-logo">🍼</span><div><h3>Zaspa</h3><span class="muted small">zaspa.online</span></div></div>
+                        <span class="chip pc-tag">Сям'я · PWA</span>
+                        <p>Дзённік для бацькоў: кармленне, сон і пялюшкі немаўля ў адной праграме, з напамінамі і статыстыкай.</p>
+                        <div class="pc-feats"><span>Кармленне і сон</span><span>Статыстыка</span><span>Працуе афлайн</span></div>
+                        <div class="pc-cta"><a class="btn btn-brand" href="#">Адкрыць ↗</a><a class="btn btn-ghost" href="#projects">Падрабязней</a></div>
+                    </div>
+                </article>
+            </div>
+            <div class="more-projects m-rail">
+                <a class="tile spot mp" href="#projects" style="--c:#6366f1"><span class="mp-ic">✍️</span><span><b>Composer</b><span class="muted small">Пішы адзін раз — публікуй паўсюль</span></span><svg class="icon"><use href="#i-arrow"/></svg></a>
+                <a class="tile spot mp" href="#projects" style="--c:#8b5cf6"><span class="mp-ic">📄</span><span><b>PassCV</b><span class="muted small">ШІ адаптуе CV пад вакансію</span></span><svg class="icon"><use href="#i-arrow"/></svg></a>
+                <a class="tile spot mp" href="#projects" style="--c:#5865f2"><span class="mp-ic">💬</span><span><b>Discord-бот</b><span class="muted small">Беларускія прымаўкі ў чаце</span></span><svg class="icon"><use href="#i-arrow"/></svg></a>
             </div>
         </section>
 
@@ -426,6 +431,70 @@
     </div>
 </main>
 
+<!-- ============================ ПРАЕКТЫ ============================ -->
+<main class="page" id="projects">
+    <section class="hero proj-hero">
+        <div class="aurora"><i></i><i></i><i></i></div>
+        <div class="wrap">
+            <span class="eyebrow"><span class="live"></span>Зроблена супольнасцю Bel-Geek</span>
+            <h1>Нашы <span class="grad">праекты</span></h1>
+            <p class="lead">Мы не толькі пішам пра тэхналогіі — мы іх робім. Усе праекты развіваюць валанцёры супольнасці, а частка кода адкрытая.</p>
+            <div class="jump">
+                <button data-jump="p-goman" style="--c:#10b981"><span>🌐</span>Goman</button>
+                <button data-jump="p-dnd" style="--c:#f97316"><span>🎲</span>DnD</button>
+                <button data-jump="p-zaspa" style="--c:#f59e0b"><span>🍼</span>Zaspa</button>
+                <button data-jump="p-more"><span>✨</span>Іншыя</button>
+            </div>
+        </div>
+    </section>
+    <div class="wrap">
+        <section class="pfeature reveal" id="p-goman" style="--c1:#10b981;--c2:#0ea5e9">
+            <div class="pf-text">
+                <div class="pc-title"><span class="pc-logo">🌐</span><div><h2>Goman</h2><span class="muted">goman.live</span></div></div>
+                <span class="chip pc-tag">ШІ · Лакалізацыя</span>
+                <p class="lead">AI-лакалізацыя для распрацоўшчыкаў: перакладае інтэрфейсы на 150+ моў з разуменнем кантэксту проста ў IDE.</p>
+                <ul class="pf-list"><li>Перакладае JSON, YAML, PO і ARB-файлы лакалізацыі</li><li>Улічвае кантэкст: кнопка, памылка ці загаловак</li><li>Плагін для IDE: пераклад без выхаду з рэдактара</li><li>Захоўвае глосарый і стыль вашага прадукту</li></ul>
+                <div class="pc-cta"><a class="btn btn-brand btn-lg" href="#">Паспрабаваць ↗</a><a class="btn btn-ghost btn-lg" href="#">Код на GitHub</a></div>
+            </div>
+            <div class="pf-visual"><div data-mock="goman"></div></div>
+        </section>
+        <section class="pfeature reveal rev" id="p-dnd" style="--c1:#f97316;--c2:#ef4444">
+            <div class="pf-text">
+                <div class="pc-title"><span class="pc-logo">🎲</span><div><h2>DnD · Шлях прыгод</h2><span class="muted">dnd.bel-geek.com</span></div></div>
+                <span class="chip pc-tag">Гульня · Супольнасць</span>
+                <p class="lead">Платформа для гульні ў Dungeons &amp; Dragons на беларускай мове: персанажы, кідкі і сесіі з атрадам онлайн.</p>
+                <ul class="pf-list"><li>Лісты персанажаў з аўтаматычнымі разлікамі</li><li>Кідкі касцей, якія бачыць увесь атрад</li><li>Сесіі і нататкі майстра ў адным месцы</li><li>Увесь інтэрфейс і правілы па-беларуску</li></ul>
+                <div class="pc-cta"><a class="btn btn-brand btn-lg" href="#">Пачаць прыгоду ↗</a><a class="btn btn-ghost btn-lg" href="#">Код на GitHub</a></div>
+            </div>
+            <div class="pf-visual"><div data-mock="dnd"></div></div>
+        </section>
+        <section class="pfeature reveal" id="p-zaspa" style="--c1:#f59e0b;--c2:#ec4899">
+            <div class="pf-text">
+                <div class="pc-title"><span class="pc-logo">🍼</span><div><h2>Zaspa</h2><span class="muted">zaspa.online</span></div></div>
+                <span class="chip pc-tag">Сям'я · PWA</span>
+                <p class="lead">Дзённік для бацькоў: кармленне, сон і пялюшкі немаўля ў адной праграме, з напамінамі і статыстыкай.</p>
+                <ul class="pf-list"><li>Кармленне, сон і пялюшкі ў адзін дотык</li><li>Напаміны пра наступнае кармленне</li><li>Графікі сну і харчавання за тыдзень</li><li>Сумесны доступ для абодвух бацькоў</li></ul>
+                <div class="pc-cta"><a class="btn btn-brand btn-lg" href="#">Адкрыць ↗</a><a class="btn btn-ghost btn-lg" href="#">Код на GitHub</a></div>
+            </div>
+            <div class="pf-visual"><div data-mock="zaspa"></div></div>
+        </section>
+
+        <section class="section reveal" id="p-more">
+            <div class="section-head"><div><h2>Іншыя праекты</h2><p>Меншыя, але карысныя</p></div></div>
+            <div class="other-grid">
+                <div class="tile spot op" style="--c:#6366f1"><span class="pc-logo" style="--c1:#6366f1;--c2:#22d3ee">✍️</span><h3>Composer</h3><p class="muted">Пішы адзін раз — публікуй паўсюль. Для тых, хто стварае кантэнт і хоча данесці яго ва ўсе патрэбныя месцы адразу.</p><div class="pc-cta"><a class="btn btn-primary" href="#">Наведаць ↗</a><a class="btn btn-ghost" href="#">Код</a></div></div>
+                <div class="tile spot op" style="--c:#8b5cf6"><span class="pc-logo" style="--c1:#8b5cf6;--c2:#ec4899">📄</span><h3>PassCV</h3><p class="muted">Штучны інтэлект адаптуе тваё CV пад кожную вакансію і падказвае, як павялічыць шанцы на інтэрв'ю.</p><div class="pc-cta"><a class="btn btn-primary" href="#">Наведаць ↗</a></div></div>
+                <div class="tile spot op" style="--c:#5865f2"><span class="pc-logo" style="--c1:#5865f2;--c2:#7c3aed">💬</span><h3>Discord-бот</h3><p class="muted">Прымаўкавы бот на нашым Discord-серверы: беларускія прымаўкі і прыказкі проста ў чаце.</p><div class="pc-cta"><a class="btn btn-primary" href="#">Далучыцца ↗</a><a class="btn btn-ghost" href="#">Код</a></div></div>
+            </div>
+        </section>
+
+        <section class="tile join-cta reveal">
+            <div><h2>Ёсць ідэя праекта?</h2><p>Шукаем распрацоўшчыкаў, дызайнераў і тэсціроўшчыкаў. Далучайцеся да каманды ў Discord або прапануйце свой праект.</p></div>
+            <div class="pc-cta"><a class="btn btn-lg" style="background:#fff;color:#111" href="#">Далучыцца ў Discord</a><a class="btn btn-lg glass-btn" href="#">GitHub</a></div>
+        </section>
+    </div>
+</main>
+
 <!-- ============================ УРОКІ ============================ -->
 <main class="page" id="lessons">
     <div class="wrap">
@@ -558,6 +627,48 @@ const useStore = create((set) => ({
     </div>
 </main>
 
+<!-- Шаблоны жывых мініінтэрфейсаў праектаў (устаўляюцца ў [data-mock]) -->
+<template id="mock-goman">
+    <div class="mock gm">
+        <div class="mk-bar"><i></i><i></i><i></i><span class="gm-file">locales/be.json</span><span class="gm-ai">✦ ШІ</span></div>
+        <div class="gm-code">
+            <div><span class="p">{</span></div>
+            <div class="ln"><span class="k">"checkout.pay"</span><span class="p">: </span><span class="v">"Аплаціць"</span></div>
+            <div class="ln"><span class="k">"cart.empty"</span><span class="p">: </span><span class="v">"Кошык пусты"</span></div>
+            <div class="ln"><span class="k">"profile.save"</span><span class="p">: </span><span class="v">"Захаваць"</span></div>
+            <div><span class="p">}</span></div>
+        </div>
+        <div class="gm-langs"><span class="on">BE</span><span>EN</span><span>PL</span><span>DE</span><span>UK</span><span class="more">+145</span></div>
+    </div>
+</template>
+<template id="mock-dnd">
+    <div class="mock dd">
+        <span class="dd-scene">Сесія 12 · Пячоры пад Навагрудкам</span>
+        <div class="dd-row">
+            <div class="d20"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,3 94,27 94,73 50,97 6,73 6,27"/><polygon class="f" points="50,22 80,70 20,70"/></svg><b>17</b></div>
+            <div class="dd-roll"><span>Кідок на спрыт</span><b class="dd-res">17 + 4 = 21</b><em class="dd-ok">Поспех!</em></div>
+        </div>
+        <div class="dd-hero"><span class="av">🏹</span><div><b>Ялінка</b><span>Лучніца · 5 узровень</span><div class="hp"><i></i></div></div><span class="hp-n">34/42</span></div>
+        <div class="dd-party"><span>🧙</span><span>🛡️</span><span>🗡️</span><em>Атрад з 4 гульцоў · онлайн</em></div>
+    </div>
+</template>
+<template id="mock-zaspa">
+    <div class="mock zs">
+        <div class="zs-head"><span class="av">👶</span><div><b>Ясь</b><span>4 месяцы · сёння</span></div><span class="zs-add">+</span></div>
+        <div class="zs-rings">
+            <div class="ring" style="--p:72;--c:#8b5cf6"><b>11 г</b><span>сон</span></div>
+            <div class="ring" style="--p:60;--c:#f59e0b"><b>6</b><span>кармленняў</span></div>
+            <div class="ring" style="--p:45;--c:#ec4899"><b>5</b><span>пялюшак</span></div>
+        </div>
+        <ul class="zs-feed">
+            <li><i style="--c:#f59e0b">🍼</i><span>Кармленне · 120 мл</span><time>11:40</time></li>
+            <li><i style="--c:#8b5cf6">😴</i><span>Сон · 1 г 30 хв</span><time>09:10</time></li>
+            <li><i style="--c:#ec4899">🧷</i><span>Пялюшка</span><time>08:55</time></li>
+        </ul>
+        <div class="zs-next">Наступнае кармленне праз <b data-countdown="4325">1:12:05</b></div>
+    </div>
+</template>
+
 <!-- Футэр -->
 <footer class="footer">
     <div class="wrap">
@@ -568,7 +679,7 @@ const useStore = create((set) => ({
                 <div class="lang" style="justify-self:start"><span class="on">BE</span><span>EN</span></div>
             </div>
             <div><h4>Раздзелы</h4><ul><li><a href="#home">Артыкулы</a></li><li><a href="#news">Навіны</a></li><li><a href="#lessons">Урокі</a></li><li><a href="#editor">Стаць аўтарам</a></li></ul></div>
-            <div><h4>Праекты</h4><ul><li><a href="#">DnD</a></li><li><a href="#">Composer</a></li><li><a href="#">Goman</a></li><li><a href="#">PassCV</a></li><li><a href="#">Zaspa</a></li></ul></div>
+            <div><h4>Праекты</h4><ul><li><a href="#projects">Goman</a></li><li><a href="#projects">DnD</a></li><li><a href="#projects">Zaspa</a></li><li><a href="#projects">Composer</a></li><li><a href="#projects">PassCV</a></li></ul></div>
             <div><h4>Супольнасць</h4><ul><li><a href="#">Telegram</a></li><li><a href="#">Discord</a></li><li><a href="#">LinkedIn</a></li><li><a href="#">GitHub</a></li><li><a href="#">RSS</a></li><li><a href="#contacts">Кантакты</a></li></ul></div>
         </div>
         <div class="footer-bottom"><span>© 2026 Bel-Geek. Усе правы абаронены.</span><span>☕ <a href="#" style="color:var(--brand)">Падтрымаць праект</a></span></div>
@@ -592,7 +703,7 @@ const useStore = create((set) => ({
 
 <!-- Пераключальнік старонак макета -->
 <nav class="proto">
-    <a href="#home">Галоўная</a><a href="#news">Навіны</a><a href="#article">Артыкул</a><a href="#lessons">Урокі</a><a href="#contacts">Кантакты</a><a href="#profile">Профіль</a><a href="#editor">Рэдактар</a><a href="#login">Уваход</a>
+    <a href="#home">Галоўная</a><a href="#news">Навіны</a><a href="#article">Артыкул</a><a href="#projects">Праекты</a><a href="#lessons">Урокі</a><a href="#contacts">Кантакты</a><a href="#profile">Профіль</a><a href="#editor">Рэдактар</a><a href="#login">Уваход</a>
 </nav>
 
 <script src="app.js"></script>

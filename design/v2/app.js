@@ -6,6 +6,12 @@
     const body = document.body;
 
     if (isStatic) body.classList.add('static');
+
+    // Мініінтэрфейсы праектаў з <template id="mock-…">
+    document.querySelectorAll('[data-mock]').forEach((slot) => {
+        const tpl = document.getElementById(`mock-${slot.dataset.mock}`);
+        if (tpl) slot.replaceWith(tpl.content.cloneNode(true));
+    });
     if (q.get('theme') === 'dark' || (!q.has('theme') && matchMedia('(prefers-color-scheme: dark)').matches)) body.classList.add('dark');
 
     // ---------- Старонкі ----------
@@ -21,12 +27,6 @@
     };
     const route = () => show((location.hash || `#${q.get('page') || 'home'}`).slice(1).split('?')[0]);
     addEventListener('hashchange', route);
-
-    document.querySelector('[data-scroll="projects"]')?.addEventListener('click', (e) => {
-        e.preventDefault();
-        location.hash = '#home';
-        setTimeout(() => document.getElementById('projects').scrollIntoView({ behavior: 'smooth', block: 'center' }), 50);
-    });
 
     // ---------- Тэма з View Transitions ----------
     document.querySelector('[data-theme]').addEventListener('click', (e) => {
@@ -82,31 +82,67 @@
         tile.style.setProperty('--my', `${e.clientY - r.top}px`);
     });
 
-    // ---------- Карусель праектаў ----------
-    const slides = [...document.querySelectorAll('.proj')];
-    const bars = [...document.querySelectorAll('.proj-bar button')];
-    const tabs = [...document.querySelectorAll('.proj-tabs button')];
-    let current = 0;
-    let timer;
-    const go = (i) => {
-        current = (i + slides.length) % slides.length;
-        slides.forEach((s, k) => s.classList.toggle('on', k === current));
-        tabs.forEach((t, k) => t.classList.toggle('on', k === current));
-        bars.forEach((b, k) => {
-            b.classList.remove('on');
-            b.classList.toggle('done', k < current);
-        });
-        void bars[current].offsetWidth; // перазапуск анімацыі запаўнення
-        bars[current].classList.add('on');
-        clearTimeout(timer);
-        if (!reduced) timer = setTimeout(() => go(current + 1), 5000);
+    // ---------- Праекты: жывыя мініінтэрфейсы ----------
+    const every = (ms, fn) => { if (!reduced) setInterval(fn, ms); };
+
+    // Goman: пераключаем мовы лакалізацыі
+    const GM = {
+        BE: ['Аплаціць', 'Кошык пусты', 'Захаваць'],
+        EN: ['Pay now', 'Your cart is empty', 'Save'],
+        PL: ['Zapłać', 'Koszyk jest pusty', 'Zapisz'],
+        DE: ['Bezahlen', 'Warenkorb ist leer', 'Speichern'],
+        UK: ['Оплатити', 'Кошик порожній', 'Зберегти'],
     };
-    bars.forEach((b, i) => b.addEventListener('click', () => go(i)));
-    tabs.forEach((t, i) => t.addEventListener('click', () => go(i)));
-    const projects = document.getElementById('projects');
-    projects.addEventListener('mouseenter', () => clearTimeout(timer));
-    projects.addEventListener('mouseleave', () => go(current));
-    go(0);
+    const gmLangs = Object.keys(GM);
+    let gmIdx = 0;
+    every(2200, () => {
+        gmIdx = (gmIdx + 1) % gmLangs.length;
+        const lang = gmLangs[gmIdx];
+        document.querySelectorAll('.gm').forEach((m) => {
+            m.querySelector('.gm-file').textContent = `locales/${lang.toLowerCase()}.json`;
+            m.querySelectorAll('.gm-langs span').forEach((c) => c.classList.toggle('on', c.textContent === lang));
+            m.querySelectorAll('.ln .v').forEach((v, i) => {
+                v.classList.remove('typed');
+                void v.offsetWidth;
+                v.textContent = `"${GM[lang][i]}"`;
+                v.style.setProperty('--d', `${i * 120}ms`);
+                v.classList.add('typed');
+            });
+        });
+    });
+
+    // DnD: кідаем d20
+    every(3200, () => {
+        const n = 1 + Math.floor(Math.random() * 20);
+        const total = n + 4;
+        const verdict = n === 20 ? 'Крытычны поспех!' : n === 1 ? 'Крытычны правал' : total >= 15 ? 'Поспех!' : 'Не атрымалася';
+        document.querySelectorAll('.dd').forEach((m) => {
+            const die = m.querySelector('.d20');
+            die.classList.remove('rolling');
+            void die.offsetWidth;
+            die.classList.add('rolling');
+            setTimeout(() => {
+                die.querySelector('b').textContent = n;
+                m.querySelector('.dd-res').textContent = `${n} + 4 = ${total}`;
+                const ok = m.querySelector('.dd-ok');
+                ok.textContent = verdict;
+                ok.className = `dd-ok${total < 15 || n === 1 ? ' fail' : ''}${n === 20 ? ' crit' : ''}`;
+            }, 550);
+        });
+    });
+
+    // Zaspa: зваротны адлік да кармлення
+    let left = 4325;
+    const fmt = (t) => `${Math.floor(t / 3600)}:${String(Math.floor((t % 3600) / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`;
+    every(1000, () => {
+        left = left > 0 ? left - 1 : 10800;
+        document.querySelectorAll('[data-countdown]').forEach((el) => (el.textContent = fmt(left)));
+    });
+
+    // Пераход да праекта на старонцы «Праекты»
+    document.querySelectorAll('[data-jump]').forEach((b) =>
+        b.addEventListener('click', () => document.getElementById(b.dataset.jump)?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })),
+    );
 
     // ---------- Змест на мабільных (bottom sheet) ----------
     const backdrop = document.createElement('div');
