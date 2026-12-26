@@ -253,6 +253,10 @@
         flex: 0 1 auto;
     }
 
+    .tasks > .app span {
+        display: none;
+    }
+
     .tray .lang {
         display: none;
     }

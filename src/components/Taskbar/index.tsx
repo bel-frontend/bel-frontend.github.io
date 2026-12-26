@@ -11,6 +11,8 @@ import { LanguageToggle } from '@/components/LanguageSwitcher';
 import { PixelIcon, retro as r } from '@/components/Retro';
 import { themeModeSelector, setThemeModeAction, getEffectiveThemeMode } from '@/modules/theme';
 
+import { guardLinkClick } from '@/modules/leaveGuard';
+import { toggleApp, useApps } from '@/modules/apps';
 import { StartMenu } from './StartMenu';
 import style from './style.module.scss';
 
@@ -69,6 +71,7 @@ export const Taskbar = ({ userIsAuth }: { userIsAuth: boolean }) => {
     }, [pathname]);
 
     const contextTask = findPageWindow(pathname);
+    const apps = useApps();
 
     return (
         <>
@@ -103,6 +106,7 @@ export const Taskbar = ({ userIsAuth }: { userIsAuth: boolean }) => {
                                 className={r.btn}
                                 aria-current={active ? 'page' : undefined}
                                 title={t(item.labelKey)}
+                                onClick={guardLinkClick}
                             >
                                 <PixelIcon name={item.icon} />
                                 <span>{t(item.labelKey)}</span>
@@ -114,6 +118,18 @@ export const Taskbar = ({ userIsAuth }: { userIsAuth: boolean }) => {
                             <PixelIcon name={contextTask.icon} />
                             <span>{t(contextTask.labelKey)}</span>
                         </span>
+                    ) : null}
+                    {apps.saper ? (
+                        <button
+                            type="button"
+                            className={`${r.btn} ${style.app}`}
+                            aria-pressed={apps.saper === 'open'}
+                            title={t('retro.saper_title')}
+                            onClick={() => toggleApp('saper')}
+                        >
+                            <PixelIcon name="mine" />
+                            <span>{t('retro.saper_title')}</span>
+                        </button>
                     ) : null}
                 </nav>
 

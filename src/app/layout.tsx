@@ -29,6 +29,10 @@ const themeInitScript = `
             mode = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         }
         document.body.classList.add(mode + '-mode');
+        // стужка падтрымкі схаваная карыстальнікам (src/components/SupportBar)
+        if (Number(localStorage.getItem('support-bar-hidden-until')) > Date.now()) {
+            document.documentElement.classList.add('support-bar-hidden');
+        }
         // Add theme-loaded class after a small delay to enable transitions
         requestAnimationFrame(function() {
             document.body.classList.add('theme-loaded');

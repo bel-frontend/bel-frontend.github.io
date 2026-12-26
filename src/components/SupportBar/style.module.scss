@@ -1,0 +1,52 @@
+// Інфа-стужка, як у старых браўзерах: жоўтая, з рамкай, над вокнамі
+.bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: var(--content-width);
+    margin: 10px auto 0;
+    padding: 5px 6px 5px 10px;
+    background: var(--r-note);
+    border: 1px solid var(--r-dk);
+    color: var(--r-ink);
+    font: 13px/1.35 var(--font-ui);
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.25);
+
+    p {
+        flex: 1;
+        min-width: 0;
+        margin: 0;
+    }
+
+    > a,
+    > button {
+        flex-shrink: 0;
+    }
+}
+
+// Шырыня і адступы — як у вокнаў стала
+:global(.support-bar-hidden) .bar {
+    display: none;
+}
+
+@media (min-width: 760px) {
+    .bar {
+        width: calc(100% - 36px);
+    }
+}
+
+@media (max-width: 759.98px) {
+    .bar {
+        flex-wrap: wrap;
+        margin: 8px 8px 0;
+        font-size: 12px;
+
+        p {
+            flex-basis: calc(100% - 30px);
+        }
+
+        > a {
+            margin-left: 26px;
+        }
+    }
+}

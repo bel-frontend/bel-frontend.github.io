@@ -42,3 +42,22 @@
         outline-offset: -4px;
     }
 }
+
+// Панэль выхаду з рэдактара
+.exitBar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: -8px 0 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--r-lo);
+    box-shadow: 0 1px var(--r-hi);
+    font: 13px/1.3 var(--font-ui);
+}
+
+.exitHint {
+    margin-left: auto;
+    color: var(--r-muted);
+    font-size: 12px;
+}

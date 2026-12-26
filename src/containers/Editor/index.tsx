@@ -23,7 +23,10 @@ import { IconButton, Tooltip, Alert } from '@mui/material';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import ChatIcon from '@mui/icons-material/Chat';
 
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { retro as r } from '@/components/Retro';
+import { guardLinkClick, setLeaveGuard } from '@/modules/leaveGuard';
 
 import { USER_ROLES } from '@/constants/users';
 import { checkPermission } from '@/utils/permissions';
@@ -67,7 +70,26 @@ const Editor = ({ params: { id } }: { params: { id: number | string } }) => {
         dismissConflict,
         loadServerVersion,
         moderation,
+        hasUnsavedChanges,
     } = useHooks({ history, id });
+
+    // Папярэджанне пры выхадзе з незахаванымі зменамі: кнопкі сайта і закрыццё ўкладкі
+    useEffect(() => {
+        const removeGuard = setLeaveGuard(
+            () => !hasUnsavedChanges() || window.confirm(t('retro.leave_confirm')),
+        );
+        const onBeforeUnload = (event: BeforeUnloadEvent) => {
+            if (hasUnsavedChanges()) {
+                event.preventDefault();
+                event.returnValue = '';
+            }
+        };
+        window.addEventListener('beforeunload', onBeforeUnload);
+        return () => {
+            removeGuard();
+            window.removeEventListener('beforeunload', onBeforeUnload);
+        };
+    }, [hasUnsavedChanges, t]);
 
     const [mode, setMode] = React.useState('0');
     const [isChatOpen, setIsChatOpen] = React.useState(false);
@@ -146,6 +168,21 @@ const Editor = ({ params: { id } }: { params: { id: number | string } }) => {
 
     return (
         <Box>
+            {/* Выхад з рэдактара: на галоўную, у профіль ці да артыкула */}
+            <nav className={style.exitBar} aria-label={t('retro.editor_nav')}>
+                <Link className={`${r.btn} ${r.btnSmall}`} href="/" onClick={guardLinkClick}>
+                    ← {t('retro.to_home')}
+                </Link>
+                <Link className={`${r.btn} ${r.btnSmall}`} href="/profile" onClick={guardLinkClick}>
+                    {t('retro.my_articles')}
+                </Link>
+                {!isAdd ? (
+                    <Link className={`${r.btn} ${r.btnSmall}`} href={`/article/${id}`} onClick={guardLinkClick}>
+                        {t('retro.open_article')}
+                    </Link>
+                ) : null}
+                <span className={style.exitHint}>{t('retro.save_hint')}</span>
+            </nav>
             {moderation ? (
                 <Alert
                     severity={

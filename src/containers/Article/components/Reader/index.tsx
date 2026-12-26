@@ -1,6 +1,7 @@
 'use client';
 import React from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 import { useTranslation } from '@/modules/i18next';
 import { PixelIcon, Win, retro as r } from '@/components/Retro';
@@ -102,6 +103,7 @@ interface ReaderProps {
 /** Акно «Чытанка»: змест злева, тэкст на «паперцы», прагрэс у радку стану */
 export const Reader = ({ title, minutes, contentKey, toolbarExtra, children, after }: ReaderProps) => {
     const { t } = useTranslation();
+    const router = useRouter();
     const docRef = React.useRef<HTMLDivElement>(null);
     const toc = useToc(docRef, contentKey);
     const progress = useReadProgress(docRef);
@@ -127,6 +129,8 @@ export const Reader = ({ title, minutes, contentKey, toolbarExtra, children, aft
             className={style.reader}
             icon="doc"
             title={`${title} — ${t('retro.reader')}`}
+            closeLabel={t('retro.close_to_home')}
+            onClose={() => router.push('/#articles')}
             toolbar={
                 <>
                     <Link className={`${r.btn} ${r.btnSmall}`} href="/#articles">

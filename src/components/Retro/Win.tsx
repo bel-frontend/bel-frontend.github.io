@@ -18,6 +18,11 @@ export interface WinProps {
     active?: boolean;
     /** Кнопка «_» згортвае акно да загалоўка */
     collapsible?: boolean;
+    /** Кнопка «_» хавае акно на панэль задач (замест згортвання) */
+    onMinimize?: () => void;
+    /** Кнопка «×» */
+    onClose?: () => void;
+    closeLabel?: string;
     menubar?: React.ReactNode;
     toolbar?: React.ReactNode;
     status?: React.ReactNode[];
@@ -35,6 +40,9 @@ export const Win = ({
     body = 'sunken',
     active = true,
     collapsible = false,
+    onClose,
+    onMinimize,
+    closeLabel,
     menubar,
     toolbar,
     status,
@@ -52,22 +60,40 @@ export const Win = ({
             className={`${r.win} ${active ? r.active : ''} ${className}`}
             aria-labelledby={Tag === 'div' ? undefined : titleId}
         >
-            <div className={r.title}>
+            <div className={r.title} data-win-title>
                 {icon ? <PixelIcon name={icon} /> : null}
                 <TitleTag id={titleId} className={r.titleText}>
                     {title}
                 </TitleTag>
-                {collapsible ? (
+                {collapsible || onClose || onMinimize ? (
                     <div className={r.titleBtns}>
-                        <button
-                            type="button"
-                            aria-label={t(collapsed ? 'retro.expand' : 'retro.collapse')}
-                            aria-expanded={!collapsed}
-                            aria-controls={bodyId}
-                            onClick={() => setCollapsed((value) => !value)}
-                        >
-                            {collapsed ? '□' : '_'}
-                        </button>
+                        {onMinimize ? (
+                            <button type="button" aria-label={t('retro.minimize')} title={t('retro.minimize')} onClick={onMinimize}>
+                                _
+                            </button>
+                        ) : null}
+                        {collapsible && !onMinimize ? (
+                            <button
+                                type="button"
+                                aria-label={t(collapsed ? 'retro.expand' : 'retro.collapse')}
+                                aria-expanded={!collapsed}
+                                aria-controls={bodyId}
+                                onClick={() => setCollapsed((value) => !value)}
+                            >
+                                {collapsed ? '□' : '_'}
+                            </button>
+                        ) : null}
+                        {onClose ? (
+                            <button
+                                type="button"
+                                className={r.closeBtn}
+                                aria-label={closeLabel || t('retro.close')}
+                                title={closeLabel || t('retro.close')}
+                                onClick={onClose}
+                            >
+                                ×
+                            </button>
+                        ) : null}
                     </div>
                 ) : null}
             </div>

@@ -272,6 +272,33 @@ export const PIXEL_ICONS = {
         '   kcccccccck',
         '  kkkkkkkkkkkk',
     ],
+    mine: [
+        '       k',
+        '       k',
+        '   k kkkkk k',
+        '    kkkkkkk',
+        '   kkwwkkkkk',
+        '   kkwwkkkkk',
+        ' kkkkkkkkkkkkk',
+        '   kkkkkkkkk',
+        '   kkkkkkkkk',
+        '    kkkkkkk',
+        '   k kkkkk k',
+        '       k',
+        '       k',
+    ],
+    flag: [
+        '',
+        '      rrk',
+        '    rrrrk',
+        '  rrrrrrk',
+        '    rrrrk',
+        '      rrk',
+        '        k',
+        '        k',
+        '      kkkk',
+        '    kkkkkkkk',
+    ],
 } satisfies Record<string, string[]>;
 
 export type PixelIconName = keyof typeof PIXEL_ICONS;

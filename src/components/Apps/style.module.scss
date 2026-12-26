@@ -1,0 +1,25 @@
+.floating {
+    position: fixed;
+    top: 72px;
+    left: 50%;
+    z-index: 1150;
+    max-width: calc(100vw - 16px);
+    transform: translateX(-50%);
+
+    &[hidden] {
+        display: none;
+    }
+}
+
+.moved {
+    transform: none;
+}
+
+@media (max-width: 759.98px) {
+    .floating,
+    .moved {
+        top: 8px !important;
+        left: 50% !important;
+        transform: translateX(-50%);
+    }
+}

@@ -43,6 +43,9 @@ $a: 'a:not(.MuiButtonBase-root)';
     line-height: 1.2;
     text-align: center;
     text-decoration: none;
+    background: none;
+    font-family: inherit;
+    cursor: pointer;
 
     span {
         padding: 1px 3px;

@@ -1,16 +1,22 @@
 'use client';
 import React from 'react';
 import Link from 'next/link';
+import { openApp } from '@/modules/apps';
 import { useRouter } from 'next/navigation';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { SECTION_LINKS, SUPPORT_URL, isNavItemActive } from '@/constants/navigation';
+import {
+    SECTION_LINKS,
+    SUPPORT_URL,
+    isNavItemActive,
+} from '@/constants/navigation';
 import { logoutAction, getCurrentUserSelector } from '@/modules/auth';
 import { checkPermission } from '@/utils/permissions';
 import { USER_ROLES } from '@/constants/users';
 import { useTranslation } from '@/modules/i18next';
 import { LanguageToggle } from '@/components/LanguageSwitcher';
 import { PixelIcon, retro as r } from '@/components/Retro';
+import { confirmLeave } from '@/modules/leaveGuard';
 
 import style from './style.module.scss';
 
@@ -23,7 +29,13 @@ interface StartMenuProps {
 }
 
 /** Меню «Пуск»: усе раздзелы, пошук, акаўнт */
-export const StartMenu = ({ open, userIsAuth, pathname, anchorRef, onClose }: StartMenuProps) => {
+export const StartMenu = ({
+    open,
+    userIsAuth,
+    pathname,
+    anchorRef,
+    onClose,
+}: StartMenuProps) => {
     const { t } = useTranslation();
     const router = useRouter();
     const dispatch = useDispatch();
@@ -31,7 +43,9 @@ export const StartMenu = ({ open, userIsAuth, pathname, anchorRef, onClose }: St
     const [search, setSearch] = React.useState('');
 
     const currentUser: any = useSelector(getCurrentUserSelector);
-    const isAdmin = userIsAuth && checkPermission(currentUser, [USER_ROLES.ADMIN, USER_ROLES.SUPERADMIN]);
+    const isAdmin =
+        userIsAuth &&
+        checkPermission(currentUser, [USER_ROLES.ADMIN, USER_ROLES.SUPERADMIN]);
 
     // Закрыць па Escape і па кліку па-за меню
     React.useEffect(() => {
@@ -46,7 +60,10 @@ export const StartMenu = ({ open, userIsAuth, pathname, anchorRef, onClose }: St
         };
         const onPointerDown = (event: PointerEvent) => {
             const target = event.target as Node;
-            if (!menuRef.current?.contains(target) && !anchorRef.current?.contains(target)) {
+            if (
+                !menuRef.current?.contains(target) &&
+                !anchorRef.current?.contains(target)
+            ) {
                 onClose();
             }
         };
@@ -62,8 +79,13 @@ export const StartMenu = ({ open, userIsAuth, pathname, anchorRef, onClose }: St
     const submitSearch = (event: React.FormEvent) => {
         event.preventDefault();
         const query = search.trim();
+        if (!confirmLeave()) {
+            return;
+        }
         onClose();
-        router.push(query ? `/?searchText=${encodeURIComponent(query)}#articles` : '/');
+        router.push(
+            query ? `/?searchText=${encodeURIComponent(query)}#articles` : '/',
+        );
     };
 
     return (
@@ -79,7 +101,11 @@ export const StartMenu = ({ open, userIsAuth, pathname, anchorRef, onClose }: St
                 Bel<b>-Geek</b>
             </div>
             <div className={style.menuBody}>
-                <form className={style.menuSearch} role="search" onSubmit={submitSearch}>
+                <form
+                    className={style.menuSearch}
+                    role="search"
+                    onSubmit={submitSearch}
+                >
                     <input
                         className={r.input}
                         type="search"
@@ -99,8 +125,18 @@ export const StartMenu = ({ open, userIsAuth, pathname, anchorRef, onClose }: St
                             key={item.href}
                             href={item.href}
                             className={style.item}
-                            aria-current={isNavItemActive(item, pathname) ? 'page' : undefined}
-                            onClick={onClose}
+                            aria-current={
+                                isNavItemActive(item, pathname)
+                                    ? 'page'
+                                    : undefined
+                            }
+                            onClick={(event) => {
+                                if (!confirmLeave()) {
+                                    event.preventDefault();
+                                    return;
+                                }
+                                onClose();
+                            }}
                         >
                             <PixelIcon name={item.icon} size={24} />
                             {t(item.labelKey)}
@@ -110,30 +146,86 @@ export const StartMenu = ({ open, userIsAuth, pathname, anchorRef, onClose }: St
 
                 <hr />
 
-                <Link className={style.item} href={userIsAuth ? '/editor/add' : '/login'} onClick={onClose}>
+                <Link
+                    className={style.item}
+                    href={userIsAuth ? '/editor/add' : '/login'}
+                    onClick={(event) => {
+                        if (!confirmLeave()) {
+                            event.preventDefault();
+                            return;
+                        }
+                        onClose();
+                    }}
+                >
                     <PixelIcon name="pencil" size={24} />
                     {t('nav.write_article')}
                 </Link>
                 {userIsAuth ? (
                     <>
-                        <Link className={style.item} href="/profile" onClick={onClose}>
+                        <Link
+                            className={style.item}
+                            href="/profile"
+                            onClick={(event) => {
+                                if (!confirmLeave()) {
+                                    event.preventDefault();
+                                    return;
+                                }
+                                onClose();
+                            }}
+                        >
                             <PixelIcon name="user" size={24} />
                             {t('retro.profile')}
                         </Link>
                         {isAdmin ? (
-                            <Link className={style.item} href="/admin" onClick={onClose}>
+                            <Link
+                                className={style.item}
+                                href="/admin"
+                                onClick={(event) => {
+                                    if (!confirmLeave()) {
+                                        event.preventDefault();
+                                        return;
+                                    }
+                                    onClose();
+                                }}
+                            >
                                 <PixelIcon name="computer" size={24} />
                                 {t('retro.admin')}
                             </Link>
                         ) : null}
                     </>
                 ) : (
-                    <Link className={style.item} href="/login" onClick={onClose}>
+                    <Link
+                        className={style.item}
+                        href="/login"
+                        onClick={(event) => {
+                            if (!confirmLeave()) {
+                                event.preventDefault();
+                                return;
+                            }
+                            onClose();
+                        }}
+                    >
                         <PixelIcon name="user" size={24} />
                         {t('header.menu.login')}
                     </Link>
                 )}
-                <a className={style.item} href={SUPPORT_URL} target="_blank" rel="noopener noreferrer">
+                <button
+                    type="button"
+                    className={style.item}
+                    onClick={() => {
+                        onClose();
+                        openApp('saper');
+                    }}
+                >
+                    <PixelIcon name="mine" size={24} />
+                    {t('retro.saper_title')}
+                </button>
+                <a
+                    className={style.item}
+                    href={SUPPORT_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
                     <PixelIcon name="coffee" size={24} />
                     {t('footer.support')}
                 </a>

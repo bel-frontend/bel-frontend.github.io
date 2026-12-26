@@ -198,6 +198,17 @@ export const useHooks = ({ history, id }: { history: any; id: any }) => {
     const weJustSaved = useRef<number>(0);
     const dirtyRef = useRef(false);
     dirtyRef.current = dirty;
+    // Апошняя захаваная версія: formik `dirty` пасля захавання застаецца true
+    const valuesRef = useRef(values);
+    valuesRef.current = values;
+    const savedSnapshot = useRef<string | null>(null);
+    const markSaved = () => {
+        savedSnapshot.current = JSON.stringify(valuesRef.current);
+    };
+    const hasUnsavedChanges = useCallback(
+        () => dirtyRef.current && JSON.stringify(valuesRef.current) !== savedSnapshot.current,
+        [],
+    );
     const [conflictDetected, setConflictDetected] = React.useState(false);
 
     // Initialise the version reference when the article first loads
@@ -218,6 +229,7 @@ export const useHooks = ({ history, id }: { history: any; id: any }) => {
                         {
                             onSuccess: ({ data }: any) => {
                                 applyModerationResponse(data);
+                                markSaved();
                                 history.push(`/editor/${data.artickle_id}  `);
                                 dispatch(
                                     showSuccess({
@@ -235,6 +247,7 @@ export const useHooks = ({ history, id }: { history: any; id: any }) => {
                         {
                             onSuccess: ({ data }: any) => {
                                 applyModerationResponse(data);
+                                markSaved();
                                 weJustSaved.current = Date.now();
                                 setConflictDetected(false);
                                 // Notify other tabs in the same browser
@@ -474,5 +487,6 @@ export const useHooks = ({ history, id }: { history: any; id: any }) => {
         dismissConflict,
         loadServerVersion,
         moderation,
+        hasUnsavedChanges,
     };
 };
