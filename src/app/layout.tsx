@@ -30,9 +30,9 @@ const interFont = Inter({
 const themeInitScript = `
 (function() {
     try {
-        // па змаўчанні — цёмная тэма; 'system' — толькі калі карыстальнік выбраў сам
+        // па змаўчанні — светлая тэма; 'system' — толькі калі карыстальнік выбраў сам
         var stored = localStorage.getItem('theme-mode');
-        var mode = stored === 'light' ? 'light' : 'dark';
+        var mode = stored === 'dark' ? 'dark' : 'light';
         if (stored === 'system') {
             mode = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         }

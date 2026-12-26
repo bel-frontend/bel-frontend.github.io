@@ -9,7 +9,7 @@ interface ThemeState {
 const THEME_STORAGE_KEY = 'theme-mode';
 
 // Цёмная тэма — па змаўчанні (REQUIREMENTS.md, GEN-4)
-export const DEFAULT_THEME_MODE: ThemeMode = 'dark';
+export const DEFAULT_THEME_MODE: ThemeMode = 'light';
 
 const getInitialThemeMode = (): ThemeMode => {
     if (typeof window === 'undefined') {
