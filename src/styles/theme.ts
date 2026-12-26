@@ -1,3 +1,4 @@
+import { createElement } from 'react';
 import { createTheme, Shadows, ThemeOptions } from '@mui/material/styles';
 import {
     designBreakpoints,
@@ -10,6 +11,21 @@ import {
 } from './tokens';
 
 type Mode = 'light' | 'dark';
+
+// Рэтра-сцяжок: утоплены квадрат 15×15 з піксельнай галачкай 7×7 (стылі — .r-check у index.scss)
+const CHECK_PATH = 'M6 0h1v1h-1zM5 1h2v1h-2zM0 2h1v1h-1zM4 2h3v1h-3zM0 3h2v1h-2zM3 3h3v1h-3zM0 4h5v1h-5zM1 5h3v1h-3zM2 6h1v1h-1z';
+const retroCheck = (checked: boolean) =>
+    createElement(
+        'span',
+        { className: 'r-check', 'aria-hidden': true },
+        checked
+            ? createElement(
+                  'svg',
+                  { viewBox: '0 0 7 7', width: 7, height: 7, shapeRendering: 'crispEdges' },
+                  createElement('path', { d: CHECK_PATH, fill: 'currentColor' }),
+              )
+            : null,
+    );
 
 const makeShadows = (card: string, cardLg: string): Shadows =>
     [
@@ -372,10 +388,17 @@ const buildTheme = (mode: Mode) => {
                 },
             },
             MuiCheckbox: {
+                defaultProps: {
+                    disableRipple: true,
+                    icon: retroCheck(false),
+                    checkedIcon: retroCheck(true),
+                },
                 styleOverrides: {
                     root: {
+                        padding: 6,
                         color: 'var(--r-ink)',
                         '&.Mui-checked': { color: 'var(--r-ink)' },
+                        '&:hover': { background: 'none' },
                     },
                 },
             },
@@ -391,7 +414,7 @@ const buildTheme = (mode: Mode) => {
             MuiInputAdornment: { styleOverrides: { root: { marginRight: 0 } } },
             MuiFormControlLabel: {
                 styleOverrides: {
-                    root: { marginRight: 4, alignItems: 'baseline' },
+                    root: { marginRight: 4, marginLeft: -6, alignItems: 'center' },
                     label: { color: p.textPrimary },
                 },
             },

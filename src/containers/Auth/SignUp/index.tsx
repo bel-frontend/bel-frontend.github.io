@@ -10,7 +10,7 @@ import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import Switch from '@mui/material/Switch';
+import Checkbox from '@mui/material/Checkbox';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import Dialog from '@mui/material/Dialog';
 
@@ -151,7 +151,7 @@ const SignUp = () => {
                 >
                     <FormControlLabel
                         control={
-                            <Switch
+                            <Checkbox
                                 checked={values.privacy_policy}
                                 onChange={handleChange('privacy_policy')}
                             />

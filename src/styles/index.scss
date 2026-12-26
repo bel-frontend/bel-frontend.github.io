@@ -403,3 +403,32 @@ span {
 .articlePage {
     font-size: 1.1rem;
 }
+
+// Рэтра-сцяжок для MUI Checkbox (іконкі задаюцца ў theme.ts)
+.r-check {
+    display: inline-grid;
+    place-items: center;
+    width: 15px;
+    height: 15px;
+    background: var(--r-pane);
+    color: var(--r-ink);
+    box-shadow:
+        inset -1px -1px var(--r-hi),
+        inset 1px 1px var(--r-lo),
+        inset -2px -2px var(--r-shade),
+        inset 2px 2px var(--r-dk);
+
+    svg {
+        display: block;
+    }
+}
+
+.Mui-disabled .r-check {
+    background: var(--r-face);
+    color: var(--r-faint);
+}
+
+.Mui-focusVisible .r-check {
+    outline: 1px dotted var(--r-ink);
+    outline-offset: 2px;
+}

@@ -9,7 +9,7 @@ import MdEditor from 'react-markdown-editor-lite';
 import TextField from '@mui/material/TextField';
 import TextareaAutosize from '@mui/material/TextareaAutosize';
 import FormControlLabel from '@mui/material/FormControlLabel';
-import Switch from '@mui/material/Switch';
+import Checkbox from '@mui/material/Checkbox';
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import Button from '@mui/material/Button';
@@ -350,7 +350,7 @@ const Editor = ({ params: { id } }: { params: { id: number | string } }) => {
                     <Grid item md={6}>
                         <FormControlLabel
                             control={
-                                <Switch
+                                <Checkbox
                                     checked={values.isActive}
                                     onChange={handleChange('isActive')}
                                 />
@@ -360,7 +360,7 @@ const Editor = ({ params: { id } }: { params: { id: number | string } }) => {
                         {isAdmin ? (
                             <FormControlLabel
                                 control={
-                                    <Switch
+                                    <Checkbox
                                         checked={values.isPinned}
                                         onChange={handleChange('isPinned')}
                                     />
@@ -434,7 +434,7 @@ const Editor = ({ params: { id } }: { params: { id: number | string } }) => {
                     >
                         <FormControlLabel
                             control={
-                                <Switch
+                                <Checkbox
                                     checked={autosave}
                                     onChange={(ev) => {
                                         setAutoSave(ev.target.checked);
