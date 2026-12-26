@@ -267,37 +267,126 @@
     }
 }
 
-// «Класічны» выгляд: плоская панэль з мяжой зверху, сінія лагатып і загаловак меню
+// «Класічны» выгляд: панэль задач становіцца шапкай зверху, як на першай версіі сайта
+// (--header-h і адступ зверху для <body> — у src/styles/index.scss)
 :global(body.design-classic) {
     .taskbar {
-        border-top: 1px solid var(--color-border);
-        box-shadow: 0 -4px 16px rgba(2, 6, 23, 0.08);
+        top: 0;
+        bottom: auto;
+        gap: 6px;
+        height: var(--header-h);
+        padding: 0 max(12px, calc((100vw - 1200px) / 2));
+        border: 0;
+        background: var(--c-header);
+        color: #fff;
+        box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
+        font-size: 14px;
     }
 
-    .band {
-        background: var(--gradient-brand);
-        font-family: var(--font-ui);
-        font-weight: 700;
+    // «Пуск» — лагатып BG, які адкрывае меню
+    .start {
+        height: 40px;
+        padding: 0 8px 0 4px;
+        border-radius: var(--radius-sm);
+        background: none;
+        box-shadow: none;
+        color: #fff;
+        font-size: 0;
+
+        &:hover,
+        &[aria-pressed='true'] {
+            background: rgba(255, 255, 255, 0.14);
+            color: #fff;
+        }
     }
 
     .logo {
-        border-radius: 6px;
-        background: var(--gradient-brand);
-        font: 800 9px/1 var(--font-ui);
+        width: auto;
+        height: auto;
+        background: none;
+        font: 800 22px/1 var(--font-ui);
+        letter-spacing: -1px;
     }
 
-    .tasks > * {
+    .tasks {
+        height: 40px;
+
+        // :is(a, span, button) — мацней за агульныя правілы .btn з retro.module.scss
+        > :is(a, span, button) {
+            flex: 0 0 auto;
+            padding: 0 12px;
+            border-radius: var(--radius-sm);
+            background: none;
+            box-shadow: none;
+            color: #fff;
+            font-weight: 500;
+
+            &:hover {
+                background: rgba(255, 255, 255, 0.14);
+                color: #fff;
+            }
+
+            &[aria-current='page'],
+            &[aria-pressed='true'] {
+                padding: 0 12px;
+                background: rgba(255, 255, 255, 0.2);
+                color: #fff;
+            }
+        }
+    }
+
+    .tray {
+        gap: 12px;
+        padding: 0;
         box-shadow: none;
-        background: none;
+        color: #fff;
+
+        button,
+        a {
+            color: #fff;
+        }
+    }
+
+    .trayBtn {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        font-size: 18px;
 
         &:hover {
-            background: var(--color-bg-elevated);
+            background: rgba(255, 255, 255, 0.14);
+        }
+    }
+
+    .clock {
+        display: none;
+    }
+
+    .startmenu {
+        top: calc(var(--header-h) - 4px);
+        bottom: auto;
+        left: max(12px, calc((100vw - 1200px) / 2));
+        max-height: calc(100svh - var(--header-h) - 12px);
+        padding: 6px;
+        border-radius: var(--radius);
+    }
+
+    .band {
+        display: none;
+    }
+}
+
+@media (max-width: 759.98px) {
+    :global(body.design-classic) {
+        .tasks > :is(a, span, button) {
+            flex: 0 0 44px;
+            min-width: 0;
+            padding: 0;
+            justify-content: center;
         }
 
-        &[aria-current='page'],
-        &[aria-pressed='true'] {
-            background: var(--color-brand-soft);
-            color: var(--color-primary);
+        .tasks > .current {
+            flex: 0 0 44px;
         }
     }
 }

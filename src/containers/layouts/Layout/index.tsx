@@ -71,6 +71,7 @@ export const Layout = ({ children, style: sx = {}, ...props }: any) => {
                     style={{ maxWidth: WINDOW_WIDTH[maxWidth] || WINDOW_WIDTH.md }}
                 >
                     <Win
+                        page
                         as="div"
                         titleAs="div"
                         title={path}

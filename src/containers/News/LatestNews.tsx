@@ -1,6 +1,10 @@
 import Link from 'next/link';
 import { Win } from '@/components/Retro';
-import { fetchNewsList, formatNewsDate, getCategoryLabel } from '@/modules/news/api';
+import {
+    fetchNewsList,
+    formatNewsDate,
+    getCategoryLabel,
+} from '@/modules/news/api';
 import styles from './latest.module.scss';
 
 /** Бакавое акно «Коратка» на галоўнай: апошнія навіны ў выглядзе нататніка */
@@ -30,14 +34,22 @@ export const LatestNews = async ({ limit = 5 }: { limit?: number }) => {
             }
         >
             <div className={styles.paper}>
-                <p className={styles.comment}>; кароткія пераказы тэх-навін з крыніцамі</p>
+                <p className={styles.comment}>
+                    ; кароткія пераказы тэх-навін з крыніцамі
+                </p>
                 <ul>
                     {items.map((item) => (
                         <li key={item._id}>
-                            <Link href={`/news/${item._id}`}>&gt; {item.title}</Link>
+                            <Link href={`/news/${item._id}`}>
+                                <span className={styles.prompt}>&gt; </span>
+                                {item.title}
+                            </Link>
                             <span className={styles.meta}>
-                                {getCategoryLabel(item.category)} · {item.source ? `${item.source} · ` : ''}
-                                <time dateTime={item.publishedAt}>{formatNewsDate(item.publishedAt)}</time>
+                                {getCategoryLabel(item.category)} ·{' '}
+                                {item.source ? `${item.source} · ` : ''}
+                                <time dateTime={item.publishedAt}>
+                                    {formatNewsDate(item.publishedAt)}
+                                </time>
                             </span>
                         </li>
                     ))}

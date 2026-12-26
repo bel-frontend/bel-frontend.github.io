@@ -661,6 +661,115 @@ $a: 'a:not(.MuiButtonBase-root)';
 
 // ---------- «Класічны» выгляд (src/modules/design) ----------
 :global(body.design-classic) {
+    // без «стала»: дзве калонкі па цэнтры, як на першай версіі сайта
+    .desktop {
+        grid-template-columns: minmax(0, 1fr) 340px;
+        gap: 24px;
+        max-width: 1200px;
+        padding-top: 24px;
+        font-size: 14px;
+    }
+
+    .icons,
+    .retroOnly {
+        display: none;
+    }
+
+    .explorerBody {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .search {
+        flex: 1;
+
+        input {
+            flex: 1;
+            height: 40px;
+            font-size: 15px;
+        }
+
+        button {
+            height: 40px;
+            padding-inline: 18px;
+        }
+    }
+
+    .hero {
+        padding: 28px 28px 24px;
+    }
+
+    // карткі артыкулаў: загаловак колерам спасылкі, як раней
+    .featuredText h2 {
+        color: var(--r-link);
+        font-size: 26px;
+    }
+
+    .grid {
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 16px;
+        padding: 16px;
+    }
+
+    .file {
+        gap: 8px;
+        padding: 0 0 12px;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius);
+        overflow: hidden;
+        background: var(--r-pane);
+        transition: box-shadow 0.15s ease, transform 0.15s ease;
+
+        .thumb {
+            border: 0;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        b,
+        small {
+            padding-inline: 12px;
+        }
+
+        b {
+            color: var(--r-link);
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        small {
+            font-size: 12px;
+        }
+
+        &:hover {
+            box-shadow: var(--shadow-card);
+            transform: translateY(-2px);
+
+            b {
+                background: none;
+                color: var(--r-link);
+                text-decoration: underline;
+            }
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--color-primary);
+        }
+    }
+
+    .toneA,
+    .toneB,
+    .toneC,
+    .toneD {
+        background: var(--color-bg-elevated);
+    }
+
+    .featured {
+        border-bottom-color: var(--color-border);
+
+        .thumb {
+            border-radius: var(--radius) 0 0 0;
+        }
+    }
+
     .dicon {
         border-radius: var(--radius-sm);
         color: var(--r-ink);
@@ -706,5 +815,24 @@ $a: 'a:not(.MuiButtonBase-root)';
         img {
             filter: none;
         }
+    }
+}
+
+@media (max-width: 1279.98px) {
+    :global(body.design-classic) {
+        .desktop {
+            grid-template-columns: minmax(0, 1fr);
+            max-width: 900px;
+        }
+
+        .side {
+            grid-column: 1;
+        }
+    }
+}
+
+@media (max-width: 759.98px) {
+    :global(body.design-classic) .desktop {
+        padding: 12px 10px 0;
     }
 }

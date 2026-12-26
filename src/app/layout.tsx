@@ -1,7 +1,7 @@
 'use client';
 import '@/styles/index.scss';
 import React from 'react';
-import { Press_Start_2P } from 'next/font/google';
+import { Inter, Press_Start_2P } from 'next/font/google';
 import { ReduxProvider, ThemeRegistry, InitProvider } from '@/providers';
 import Popups from '@/containers/Popups';
 import '@/modules/i18next';
@@ -16,6 +16,14 @@ const pixelFont = Press_Start_2P({
     subsets: ['latin', 'cyrillic'],
     display: 'swap',
     variable: '--font-press-start',
+});
+
+// Шрыфт «класічнага» выгляду (src/modules/design). Без preload: рэтра-выгляд яго не выкарыстоўвае
+const interFont = Inter({
+    subsets: ['latin', 'cyrillic'],
+    display: 'swap',
+    preload: false,
+    variable: '--font-inter',
 });
 
 // Script to prevent theme flash - runs before React hydration
@@ -75,7 +83,7 @@ function RootLayout({
     };
 }) {
     return (
-        <html lang="be" className={pixelFont.variable} suppressHydrationWarning>
+        <html lang="be" className={`${pixelFont.variable} ${interFont.variable}`} suppressHydrationWarning>
             <head />
             <body suppressHydrationWarning>
                 <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />

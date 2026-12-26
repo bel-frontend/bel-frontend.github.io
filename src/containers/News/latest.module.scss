@@ -45,3 +45,35 @@
     color: var(--r-faint);
     font-size: 12px;
 }
+
+// «Класічны» выгляд: звычайны спіс навін замест нататніка
+:global(body.design-classic) {
+    .paper {
+        padding: 4px 16px 12px;
+        font: 14px/1.4 var(--font-ui);
+
+        ul {
+            margin-top: 0;
+        }
+
+        a {
+            font-weight: 600;
+
+            &:hover,
+            &:focus-visible {
+                background: none;
+                color: var(--r-link);
+                text-decoration: underline;
+            }
+        }
+    }
+
+    .comment,
+    .prompt {
+        display: none;
+    }
+
+    .meta {
+        padding-left: 0;
+    }
+}

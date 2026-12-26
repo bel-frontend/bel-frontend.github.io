@@ -124,6 +124,7 @@ export const Reader = ({ title, minutes, contentKey, toolbarExtra, children, aft
 
     return (
         <Win
+            page
             as="article"
             titleAs="div"
             className={style.reader}

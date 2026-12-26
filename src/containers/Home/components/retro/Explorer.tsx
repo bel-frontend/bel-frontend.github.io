@@ -46,6 +46,7 @@ export const Explorer = ({ tags, total, shown, lastDate, searchText, tagFilter, 
 
     return (
         <Win
+            page
             id="articles"
             className={style.explorer}
             icon="computer"
@@ -61,14 +62,14 @@ export const Explorer = ({ tags, total, shown, lastDate, searchText, tagFilter, 
             }
             toolbar={
                 <>
-                    <button type="button" className={`${r.btn} ${r.btnSmall}`} onClick={() => router.back()}>
+                    <button type="button" className={`${r.btn} ${r.btnSmall} ${style.retroOnly}`} onClick={() => router.back()}>
                         ← {t('retro.back')}
                     </button>
-                    <Link className={`${r.btn} ${r.btnSmall}`} href="/">
+                    <Link className={`${r.btn} ${r.btnSmall} ${style.retroOnly}`} href="/">
                         ↑ {t('retro.up')}
                     </Link>
-                    <span className={`${r.sep} ${style.hideM}`} aria-hidden="true" />
-                    <div className={style.address}>
+                    <span className={`${r.sep} ${style.hideM} ${style.retroOnly}`} aria-hidden="true" />
+                    <div className={`${style.address} ${style.retroOnly}`}>
                         <span className={style.hideM}>{t('retro.address')}</span>
                         <div className={`${r.sunken} ${style.addressField}`}>
                             <PixelIcon name="folder" />
@@ -100,7 +101,7 @@ export const Explorer = ({ tags, total, shown, lastDate, searchText, tagFilter, 
                 `🌐 ${t('retro.internet')}`,
             ].filter(Boolean)}
         >
-            <nav className={`${r.sunken} ${style.tree}`} aria-label={t('retro.tree')}>
+            <nav className={`${r.sunken} ${style.tree} ${style.retroOnly}`} aria-label={t('retro.tree')}>
                 <ul>
                     <li>
                         <Link href="/">

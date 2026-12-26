@@ -265,6 +265,31 @@
 
 // ---------- «Класічны» выгляд (src/modules/design): плоскія карткі замест вокнаў ----------
 :global(body.design-classic) {
+    // акно ўсёй старонкі (Win page) — проста калонка, як на першай версіі сайта
+    .pageWin {
+        padding: 0;
+        overflow: visible;
+        border-radius: 0;
+        background: none;
+        box-shadow: none;
+
+        > .title,
+        > .content > .menubar,
+        > .content > .status {
+            display: none;
+        }
+
+        > .content > .toolbar,
+        > .content > .body {
+            margin-inline: 0;
+        }
+
+        > .content > .body.sunken {
+            background: none;
+            box-shadow: none;
+        }
+    }
+
     .win {
         padding: 0;
         overflow: clip;
@@ -337,6 +362,12 @@
             box-shadow: none;
             padding-inline: 0 8px;
         }
+    }
+
+    // унутры картак (не акна старонкі) «паперка» без асобнай рамкі
+    .win:not(.pageWin) .sunken {
+        background: none;
+        box-shadow: none;
     }
 
     .btn {

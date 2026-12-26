@@ -28,6 +28,8 @@ export interface WinProps {
     status?: React.ReactNode[];
     as?: 'section' | 'aside' | 'div' | 'article';
     titleAs?: 'h1' | 'h2' | 'div';
+    /** Акно ўсёй старонкі: у «класічным» выглядзе — без рамкі, загалоўка і радка стану */
+    page?: boolean;
 }
 
 export const Win = ({
@@ -48,6 +50,7 @@ export const Win = ({
     status,
     as: Tag = 'section',
     titleAs: TitleTag = 'h2',
+    page = false,
 }: WinProps) => {
     const { t } = useTranslation();
     const titleId = React.useId();
@@ -57,7 +60,7 @@ export const Win = ({
     return (
         <Tag
             id={id}
-            className={`${r.win} ${active ? r.active : ''} ${className}`}
+            className={`${r.win} ${active ? r.active : ''} ${page ? r.pageWin : ''} ${className}`}
             aria-labelledby={Tag === 'div' ? undefined : titleId}
         >
             <div className={r.title} data-win-title>
