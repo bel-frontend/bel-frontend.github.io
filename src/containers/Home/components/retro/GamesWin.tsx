@@ -82,6 +82,7 @@ export const GamesWin = async () => {
             <div className={`${style.more} ${style.moreRow}`}>
                 {videos.length ? <Link href="/media">Усе відэа →</Link> : null}
                 <Link href="/news?category=games">Навіны пра гульні →</Link>
+                <Link href="/games">Гуляць →</Link>
             </div>
         </Win>
     );

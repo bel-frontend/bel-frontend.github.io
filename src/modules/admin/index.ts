@@ -195,3 +195,24 @@ apiRoutes.add(SYNC_MEDIA_REQUEST, (data: any = { what: 'all' }) => ({ url: `/adm
 export const getMediaStatusSelector = apiSelector(GET_MEDIA_STATUS_REQUEST);
 export const getMediaChannelsSelector = apiSelector(GET_MEDIA_CHANNELS_REQUEST);
 export const getMediaVideosSelector = apiSelector(GET_MEDIA_VIDEOS_REQUEST);
+
+// ---------- Гульні (каталог) ----------
+export const GET_GAMES_ADMIN_REQUEST = `${modules}/GET_GAMES_ADMIN_REQUEST`;
+export const CHECK_GAME_URL_REQUEST = `${modules}/CHECK_GAME_URL_REQUEST`;
+export const ADD_GAME_REQUEST = `${modules}/ADD_GAME_REQUEST`;
+export const UPDATE_GAME_REQUEST = `${modules}/UPDATE_GAME_REQUEST`;
+export const DELETE_GAME_REQUEST = `${modules}/DELETE_GAME_REQUEST`;
+
+export const getGamesAdminRequest = actionCreator(GET_GAMES_ADMIN_REQUEST);
+export const checkGameUrlRequest = actionCreator(CHECK_GAME_URL_REQUEST);
+export const addGameRequest = actionCreator(ADD_GAME_REQUEST);
+export const updateGameRequest = actionCreator(UPDATE_GAME_REQUEST);
+export const deleteGameRequest = actionCreator(DELETE_GAME_REQUEST);
+
+apiRoutes.add(GET_GAMES_ADMIN_REQUEST, () => ({ url: `/admin/games`, method: 'get' }));
+apiRoutes.add(CHECK_GAME_URL_REQUEST, (data: any = {}) => ({ url: `/admin/games/check`, method: 'post', data }));
+apiRoutes.add(ADD_GAME_REQUEST, (data: any = {}) => ({ url: `/admin/games`, method: 'post', data }));
+apiRoutes.add(UPDATE_GAME_REQUEST, ({ id, ...data }: any = {}) => ({ url: `/admin/games/${id}`, method: 'patch', data }));
+apiRoutes.add(DELETE_GAME_REQUEST, ({ id }: any = {}) => ({ url: `/admin/games/${id}`, method: 'delete' }));
+
+export const getGamesAdminSelector = apiSelector(GET_GAMES_ADMIN_REQUEST);

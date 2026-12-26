@@ -32,6 +32,7 @@ export const SECTION_LINKS: NavItem[] = [
     { href: '/#projects', labelKey: 'nav.projects', icon: 'folder', isActive: () => false },
     { href: '/news', labelKey: 'nav.news', icon: 'news', isActive: startsWith('/news') },
     { href: '/media', labelKey: 'nav.media', icon: 'video', isActive: startsWith('/media') },
+    { href: '/games', labelKey: 'nav.games', icon: 'gamepad', isActive: startsWith('/games') },
     { href: '/contacts', labelKey: 'nav.contacts', icon: 'mail', isActive: startsWith('/contacts') },
 ];
 
@@ -49,6 +50,7 @@ export const PAGE_WINDOWS: PageWindow[] = [
     { prefix: '/article', labelKey: 'retro.reader', icon: 'doc', ownWindow: true },
     { prefix: '/news', labelKey: 'nav.news', icon: 'news' },
     { prefix: '/media', labelKey: 'nav.media', icon: 'video' },
+    { prefix: '/games', labelKey: 'nav.games', icon: 'gamepad' },
     { prefix: '/contacts', labelKey: 'nav.contacts', icon: 'mail' },
     { prefix: '/profile', labelKey: 'retro.profile', icon: 'user' },
     { prefix: '/editor', labelKey: 'retro.editor', icon: 'pencil' },

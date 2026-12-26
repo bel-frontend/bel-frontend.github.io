@@ -152,6 +152,12 @@ export const Explorer = ({ tags, total, shown, lastDate, searchText, tagFilter, 
                                     {t('nav.media')}
                                 </Link>
                             </li>
+                            <li>
+                                <Link href="/games">
+                                    <PixelIcon name="gamepad" />
+                                    {t('nav.games')}
+                                </Link>
+                            </li>
                         </ul>
                     </li>
                 </ul>

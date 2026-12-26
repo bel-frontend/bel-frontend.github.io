@@ -277,8 +277,10 @@
         }
     }
 
+    // як і астатнія кнопкі — толькі значок, інакш ён хаваецца пад трэем
     .tasks > .current {
-        flex: 0 1 auto;
+        flex: 0 1 44px;
+        min-width: 0;
     }
 
     .tasks > .app span {
