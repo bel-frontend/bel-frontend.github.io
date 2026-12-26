@@ -50,7 +50,7 @@ const Auth = () => {
     );
 
     return (
-        <Box sx={{ mb: 0, mt: 30 }}>
+        <Box sx={{ mb: 0, mt: 1 }}>
             <Typography textAlign={'center'} variant="h4">
                 {t('auth.login.title')}
             </Typography>

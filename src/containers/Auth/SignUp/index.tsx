@@ -80,7 +80,7 @@ const SignUp = () => {
     const onCloseDialog = () => setIsOpenDialog(false);
 
     return (
-        <Box sx={{ mb: 0, mt: 30 }}>
+        <Box sx={{ mb: 0, mt: 1 }}>
             <Typography textAlign={'center'} variant="h4">
                 {t('auth.signup.title')}
             </Typography>

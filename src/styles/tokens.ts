@@ -1,7 +1,7 @@
 /**
- * Дызайн-токены v2 (крыніца — design/v2/styles.css).
+ * Дызайн-токены рэтра-дызайну (крыніца — design/retro/retro.css).
  * Тыя ж значэнні ёсць як CSS-зменныя ў src/styles/index.scss — мяняць разам.
- * Цёмная тэма — асноўная (па змаўчанні), светлая — дадатковая.
+ * Цёмная («начная») схема — па змаўчанні, светлая — класічная.
  */
 
 export const designBreakpoints = Object.freeze({
@@ -22,8 +22,9 @@ export const designSpacing = Object.freeze({
 });
 
 export const designFont = Object.freeze({
-    sans: 'var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif',
-    mono: 'ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace',
+    sans: 'Tahoma, Verdana, "Segoe UI", "DejaVu Sans", sans-serif',
+    mono: '"Courier New", ui-monospace, "SF Mono", Menlo, monospace',
+    pixel: 'var(--font-press-start), "Courier New", monospace',
 });
 
 export const designTypography = Object.freeze({
@@ -33,9 +34,9 @@ export const designTypography = Object.freeze({
     fontWeightSemibold: 600,
     fontWeightBold: 700,
     fontWeightHeavy: 800,
-    h1: { fontSize: 'clamp(2rem, 1.4rem + 2.6vw, 3.4rem)', fontWeight: 800, lineHeight: 1.08, letterSpacing: '-0.035em' },
-    h2: { fontSize: 'clamp(1.5rem, 1.2rem + 1.2vw, 2rem)', fontWeight: 700, lineHeight: 1.2, letterSpacing: '-0.025em' },
-    h3: { fontSize: '1.25rem', fontWeight: 700, lineHeight: 1.3, letterSpacing: '-0.015em' },
+    h1: { fontSize: 'clamp(1.8rem, 1.3rem + 2vw, 2.6rem)', fontWeight: 700, lineHeight: 1.12, letterSpacing: '-0.01em' },
+    h2: { fontSize: 'clamp(1.4rem, 1.2rem + 1vw, 1.8rem)', fontWeight: 700, lineHeight: 1.2, letterSpacing: 0 },
+    h3: { fontSize: '1.2rem', fontWeight: 700, lineHeight: 1.3, letterSpacing: 0 },
     h4: { fontSize: '1.0625rem', fontWeight: 600, lineHeight: 1.35 },
     body: { fontSize: '1rem', lineHeight: 1.6 },
     small: { fontSize: '0.84rem', lineHeight: 1.5 },
@@ -47,11 +48,12 @@ export const designViewport = Object.freeze({
 });
 
 export const designShape = Object.freeze({
-    borderRadius: 14,
-    borderRadiusSm: 10,
-    borderRadiusLg: 22,
-    borderRadiusXl: 28,
-    pill: 999,
+    // рэтра: прамыя вуглы паўсюль
+    borderRadius: 0,
+    borderRadiusSm: 0,
+    borderRadiusLg: 0,
+    borderRadiusXl: 0,
+    pill: 0,
 });
 
 export const designMotion = Object.freeze({
@@ -62,10 +64,10 @@ export const designMotion = Object.freeze({
 });
 
 export const designShadows = Object.freeze({
-    card: '0 1px 2px rgba(13, 19, 36, .04), 0 8px 28px rgba(13, 19, 36, .06)',
-    cardLg: '0 2px 4px rgba(13, 19, 36, .05), 0 22px 50px rgba(13, 19, 36, .12)',
-    cardDark: '0 1px 2px rgba(0, 0, 0, .3), 0 12px 32px rgba(0, 0, 0, .35)',
-    cardDarkLg: '0 2px 6px rgba(0, 0, 0, .35), 0 26px 60px rgba(0, 0, 0, .5)',
+    card: '4px 4px 0 rgba(0, 0, 0, .25)',
+    cardLg: '6px 6px 0 rgba(0, 0, 0, .3)',
+    cardDark: '4px 4px 0 rgba(0, 0, 0, .35)',
+    cardDarkLg: '6px 6px 0 rgba(0, 0, 0, .45)',
 });
 
 /** Брэнд-колеры праектаў і платформаў (REQUIREMENTS.md, DS-4) */
@@ -78,38 +80,52 @@ export const designBrandColors = Object.freeze({
 });
 
 export const designPalette = Object.freeze({
+    // начная схема (па змаўчанні)
     dark: {
-        primary: '#7b9cff',
-        primaryHover: '#9cb4ff',
-        secondary: '#2dd4bf',
+        primary: '#8cb6ff',
+        primaryHover: '#b0ccff',
+        secondary: '#39d0c0',
         accent: '#f59e0b',
-        link: '#7b9cff',
-        linkHover: '#a9bfff',
-        error: '#fb7185',
-        backgroundDefault: '#070b16',
-        backgroundPaper: '#0e1424',
-        backgroundElevated: '#161e32',
-        textPrimary: '#e8ecf5',
-        textSecondary: '#97a1b6',
-        border: 'rgba(160, 175, 210, 0.13)',
-        selection: '#2dd4bf',
-        header: 'rgba(7, 11, 22, 0.72)',
+        link: '#8cb6ff',
+        linkHover: '#b0ccff',
+        error: '#ff7b8a',
+        backgroundDefault: '#0d1f2a',
+        backgroundPaper: '#1b1d23',
+        backgroundElevated: '#262830',
+        textPrimary: '#e7e8ec',
+        textSecondary: '#b4b7c0',
+        border: 'rgba(160, 170, 190, 0.22)',
+        selection: '#2c5fd6',
+        header: '#3a3d46',
     },
+    // класічная схема
     light: {
-        primary: '#2f5bea',
-        primaryHover: '#2449c8',
-        secondary: '#0d9488',
-        accent: '#f59e0b',
-        link: '#2f5bea',
-        linkHover: '#2449c8',
-        error: '#dc3d62',
-        backgroundDefault: '#f6f7fb',
+        primary: '#000080',
+        primaryHover: '#1084d0',
+        secondary: '#008080',
+        accent: '#c89b00',
+        link: '#0000ee',
+        linkHover: '#551a8b',
+        error: '#c00000',
+        backgroundDefault: '#008080',
         backgroundPaper: '#ffffff',
-        backgroundElevated: '#eef1f7',
-        textPrimary: '#0d1324',
-        textSecondary: '#5b6478',
-        border: 'rgba(13, 19, 36, 0.09)',
-        selection: '#2f5bea',
-        header: 'rgba(246, 247, 251, 0.75)',
+        backgroundElevated: '#f3f3f3',
+        textPrimary: '#000000',
+        textSecondary: '#444444',
+        border: 'rgba(0, 0, 0, 0.25)',
+        selection: '#000080',
+        header: '#c0c0c0',
     },
+});
+
+/** Рэльеф рэтра-вокнаў і кнопак (колеры — CSS-зменныя --r-*, яны мяняюцца з тэмай) */
+export const designBevel = Object.freeze({
+    raised:
+        'inset -1px -1px var(--r-dk), inset 1px 1px var(--r-hi), inset -2px -2px var(--r-lo), inset 2px 2px var(--r-shade)',
+    pressed:
+        'inset -1px -1px var(--r-hi), inset 1px 1px var(--r-dk), inset -2px -2px var(--r-shade), inset 2px 2px var(--r-lo)',
+    window:
+        'inset -1px -1px var(--r-dk), inset 1px 1px var(--r-shade), inset -2px -2px var(--r-lo), inset 2px 2px var(--r-hi), 4px 4px 0 rgba(0, 0, 0, .25)',
+    sunken:
+        'inset -1px -1px var(--r-hi), inset 1px 1px var(--r-lo), inset -2px -2px var(--r-shade), inset 2px 2px var(--r-dk)',
 });

@@ -1,0 +1,269 @@
+// Панэль задач унізе і меню «Пуск» (замест шапкі, tabbar і мабільнага меню)
+@use '../../styles/retro' as *;
+
+.skip {
+    position: fixed;
+    left: 8px;
+    top: -60px;
+    z-index: 200;
+    padding: 6px 12px;
+    background: var(--r-note);
+    border: 1px solid var(--r-dk);
+    color: var(--r-ink);
+
+    &:focus {
+        top: 8px;
+    }
+}
+
+.taskbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1100;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    box-sizing: border-box;
+    height: calc(var(--taskbar) + env(safe-area-inset-bottom));
+    padding: 4px 4px max(3px, env(safe-area-inset-bottom));
+    background: var(--r-face);
+    color: var(--r-ink);
+    font: 13px/1.2 var(--font-ui);
+    box-shadow:
+        inset 0 1px var(--r-shade),
+        inset 0 2px var(--r-hi);
+}
+
+.start {
+    min-width: 0;
+    height: 100%;
+    padding: 3px 8px;
+    gap: 6px;
+    font-weight: 700;
+}
+
+.logo {
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 18px;
+    background: linear-gradient(135deg, #000080, #008080);
+    color: #fff;
+    font: 400 7px/1 var(--font-pix);
+}
+
+.tasks {
+    display: flex;
+    flex: 1;
+    gap: 4px;
+    min-width: 0;
+    height: 100%;
+    overflow: hidden;
+
+    > * {
+        flex: 0 1 170px;
+        justify-content: flex-start;
+        min-width: 40px;
+        height: 100%;
+        overflow: hidden;
+    }
+
+    span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+}
+
+.current {
+    cursor: default;
+}
+
+.tray {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 100%;
+    padding: 0 8px;
+    font-size: 12px;
+    white-space: nowrap;
+    @include hairline-sunken;
+}
+
+.lang {
+    display: flex;
+    gap: 2px;
+
+    button {
+        padding: 0 4px;
+        border: 1px solid transparent;
+        background: none;
+        color: var(--r-ink);
+        font: inherit;
+        line-height: 16px;
+        cursor: pointer;
+
+        &[aria-pressed='true'] {
+            border-color: var(--r-lo);
+            font-weight: 700;
+        }
+    }
+}
+
+.trayBtn {
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--r-ink);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.clock {
+    min-width: 34px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+// ---------- «Пуск» ----------
+.startmenu {
+    position: fixed;
+    left: 4px;
+    bottom: calc(var(--taskbar) - 2px + env(safe-area-inset-bottom));
+    z-index: 1200;
+    display: flex;
+    width: 280px;
+    max-height: calc(100svh - var(--taskbar) - 8px);
+    padding: 3px;
+    overflow: auto;
+    background: var(--r-face);
+    color: var(--r-ink);
+    font: 13px/1.3 var(--font-ui);
+    box-shadow:
+        inset -1px -1px var(--r-dk),
+        inset 1px 1px var(--r-shade),
+        inset -2px -2px var(--r-lo),
+        inset 2px 2px var(--r-hi),
+        4px 4px 0 rgba(0, 0, 0, 0.3);
+
+    &[hidden] {
+        display: none;
+    }
+
+    hr {
+        width: 100%;
+        margin: 3px 0;
+        border: 0;
+        border-top: 1px solid var(--r-lo);
+        border-bottom: 1px solid var(--r-hi);
+        opacity: 1;
+    }
+}
+
+.band {
+    flex-shrink: 0;
+    width: 26px;
+    padding: 10px 0;
+    background: linear-gradient(0deg, #000080, #1084d0);
+    color: #fff;
+    font: 400 12px/26px var(--font-pix);
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    white-space: nowrap;
+
+    b {
+        color: #9ff;
+        font-weight: 400;
+    }
+}
+
+.menuBody {
+    display: grid;
+    flex: 1;
+    align-content: start;
+    min-width: 0;
+
+    nav {
+        display: grid;
+    }
+}
+
+.menuSearch {
+    display: flex;
+    gap: 4px;
+    padding: 6px 6px 4px;
+
+    input {
+        flex: 1;
+    }
+}
+
+.item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 5px 10px;
+    border: 0;
+    background: none;
+    color: var(--r-ink);
+    font: inherit;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible,
+    &[aria-current='page'] {
+        background: var(--r-sel);
+        color: var(--r-sel-ink);
+        outline: none;
+    }
+}
+
+.menuFoot {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 0 2px 10px;
+
+    .item {
+        flex: 1;
+    }
+}
+
+// --taskbar на мабільных — 46px (src/styles/index.scss)
+@media (max-width: 759.98px) {
+    .tasks > * {
+        flex: 0 0 44px;
+        justify-content: center;
+        padding: 3px;
+
+        span {
+            display: none;
+        }
+    }
+
+    .tasks > .current {
+        flex: 0 1 auto;
+    }
+
+    .tray .lang {
+        display: none;
+    }
+
+    .startmenu {
+        left: 0;
+        right: 0;
+        width: auto;
+    }
+
+    .item {
+        padding: 9px 12px;
+    }
+}

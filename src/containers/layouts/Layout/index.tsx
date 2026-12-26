@@ -1,54 +1,64 @@
 'use client';
-import React, { createElement, Suspense } from 'react';
-import { Container, Box } from '@mui/material';
-
-import { Header, Footer } from '@/components';
-import { ScrollToTop } from './components/ScrollToTop';
+import React from 'react';
+import { Container } from '@mui/material';
 import { useSelector } from 'react-redux';
+import { usePathname } from 'next/navigation';
+
+import { Footer } from '@/components';
+import { Taskbar } from '@/components/Taskbar';
+import { Win } from '@/components/Retro';
 import { currentUserIsAuth } from '@/modules/auth';
-import { getViewport } from '@/modules/viewport';
-import { useRouter, usePathname } from 'next/navigation';
-import BuyMeACofee from './components/BuyMeACoffe';
+import { useTranslation } from '@/modules/i18next';
+import { MAIN_NAV, findPageWindow, isNavItemActive } from '@/constants/navigation';
 
-export const Layout = ({ children, style = {}, ...props }: any) => {
+import style from './style.module.scss';
+
+/** Шырыня акна старонкі пад шырыню старога кантэйнера MUI */
+const WINDOW_WIDTH: Record<string, number> = { sm: 720, md: 980, lg: 1240, xl: 1440 };
+
+const getPageWindow = (pathname: string) => {
+    const page = findPageWindow(pathname);
+    if (page) {
+        return page;
+    }
+    const section = MAIN_NAV.find((item) => item.href !== '/' && isNavItemActive(item, pathname));
+    return section ? { labelKey: section.labelKey, icon: section.icon } : { labelKey: '', icon: 'computer' as const };
+};
+
+/**
+ * Рэтра-раскладка: «працоўны стол» з панэллю задач унізе.
+ * Галоўная малюе свае вокны сама; іншыя старонкі жывуць у адным акне «C:\BEL-GEEK\…».
+ */
+export const Layout = ({ children, style: sx = {}, ...props }: any) => {
     const { showHeader = true, showFooter = true, maxWidth = 'md' } = props;
-
+    const { t } = useTranslation();
     const userIsAuth = useSelector(currentUserIsAuth);
-    const viewPort = useSelector(getViewport);
-    const history = useRouter();
-    const pathname = usePathname();
-    const { isMobile } = viewPort;
+    const pathname = usePathname() || '/';
     const isHome = pathname === '/';
+    const page = getPageWindow(pathname);
+    const path = ['C:\\BEL-GEEK', page.labelKey ? t(page.labelKey) : null].filter(Boolean).join('\\');
 
     return (
         <>
-            {showHeader !== false ? (
-                <Suspense>
-                    <Header
-                        isMobile={isMobile}
-                        history={history}
-                        userIsAuth={userIsAuth}
-                    />
-                </Suspense>
-            ) : null}
-            <ScrollToTop viewPort={viewPort} />
-            {isHome ? null : (
-                <Container maxWidth={maxWidth} sx={{ mt: -1, mb: 2, ...style }}>
-                    <Box display={'flex'} justifyContent={'center'}>
-                        <BuyMeACofee isMobile={isMobile} />
-                    </Box>
-                </Container>
+            {showHeader !== false ? <Taskbar userIsAuth={Boolean(userIsAuth)} /> : null}
+            {isHome ? (
+                <main id="main" tabIndex={-1} className={style.main}>
+                    {children}
+                </main>
+            ) : (
+                <main
+                    id="main"
+                    tabIndex={-1}
+                    className={`${style.main} ${style.page}`}
+                    style={{ maxWidth: WINDOW_WIDTH[maxWidth] || WINDOW_WIDTH.md }}
+                >
+                    <Win as="div" titleAs="div" title={path} icon={page.icon} bodyClassName={style.paper}>
+                        <Container maxWidth={maxWidth} sx={{ py: { xs: 2, md: 3 }, ...sx }}>
+                            {children}
+                        </Container>
+                    </Win>
+                </main>
             )}
-            {/* Галоўная (v2) мае ўласную сетку на ўсю шырыню */}
-            <Container
-                id="main"
-                tabIndex={-1}
-                maxWidth={isHome ? false : maxWidth}
-                disableGutters={isHome}
-                sx={{ minHeight: '80vh', outline: 'none', ...style }}
-            >
-                {children}
-            </Container>
             {showFooter ? <Footer /> : null}
         </>
     );

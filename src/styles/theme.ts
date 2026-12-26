@@ -6,6 +6,7 @@ import {
     designShape,
     designShadows,
     designTypography,
+    designBevel,
 } from './tokens';
 
 type Mode = 'light' | 'dark';
@@ -16,9 +17,27 @@ const makeShadows = (card: string, cardLg: string): Shadows =>
 const buildTheme = (mode: Mode) => {
     const p = designPalette[mode];
     const isDark = mode === 'dark';
-    const brandSoft = isDark ? 'rgba(123, 156, 255, 0.14)' : 'rgba(47, 91, 234, 0.10)';
-    const brandSoftStrong = isDark ? 'rgba(123, 156, 255, 0.24)' : 'rgba(47, 91, 234, 0.16)';
-    const hover = isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(13, 19, 36, 0.04)';
+    const brandSoft = isDark ? 'rgba(44, 95, 214, 0.25)' : 'rgba(0, 0, 128, 0.1)';
+    const brandSoftStrong = isDark ? 'rgba(44, 95, 214, 0.4)' : 'rgba(0, 0, 128, 0.18)';
+    const hover = isDark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(0, 0, 0, 0.05)';
+    // Рэтра-кнопка: шэры рэльеф, пры націсканні — «упалы»
+    const retroButton = {
+        borderRadius: 0,
+        color: 'var(--r-ink)',
+        backgroundColor: 'var(--r-face)',
+        boxShadow: designBevel.raised,
+        border: 0,
+        '&:hover': { backgroundColor: 'var(--r-face)', boxShadow: designBevel.raised, border: 0 },
+        '&:active': { boxShadow: designBevel.pressed },
+        '&.Mui-disabled': { color: 'var(--r-faint)', backgroundColor: 'var(--r-face)', boxShadow: designBevel.raised, border: 0 },
+    };
+    const retroWindow = {
+        borderRadius: 0,
+        border: 0,
+        backgroundColor: 'var(--r-face)',
+        color: 'var(--r-ink)',
+        boxShadow: designBevel.window,
+    };
 
     const options: ThemeOptions = {
         breakpoints: { values: { ...designBreakpoints } },
@@ -62,23 +81,21 @@ const buildTheme = (mode: Mode) => {
             MuiButton: {
                 defaultProps: { disableRipple: true, disableElevation: true, color: 'secondary' },
                 styleOverrides: {
-                    root: {
-                        borderRadius: 12,
-                        transition: `transform ${designMotion.fast} ${designMotion.ease}, background-color ${designMotion.base}, box-shadow ${designMotion.base}, border-color ${designMotion.base}`,
-                        '&:active': { transform: 'scale(0.97)' },
-                    },
-                    sizeLarge: { borderRadius: 14, padding: '10px 22px', fontSize: '1rem' },
-                    outlined: { borderColor: p.border, color: p.textPrimary, '&:hover': { borderColor: p.primary, backgroundColor: hover } },
+                    root: { borderRadius: 0, minHeight: 28, transition: 'none' },
+                    sizeLarge: { padding: '8px 22px', fontSize: '1rem' },
+                    contained: retroButton,
+                    outlined: retroButton,
+                    text: { color: 'var(--r-ink)', '&:hover': { backgroundColor: hover } },
                 },
             },
             MuiIconButton: {
-                styleOverrides: { root: { borderRadius: 12, '&:hover': { backgroundColor: hover } } },
+                styleOverrides: { root: { borderRadius: 0, color: 'inherit', '&:hover': { backgroundColor: hover } } },
             },
             MuiChip: {
                 styleOverrides: {
-                    root: { borderRadius: designShape.pill, fontWeight: 600 },
-                    filled: { backgroundColor: brandSoft, color: p.primary },
-                    outlined: { borderColor: p.border },
+                    root: { borderRadius: 0, fontWeight: 400 },
+                    filled: { backgroundColor: 'var(--r-face)', color: 'var(--r-ink)', boxShadow: designBevel.raised },
+                    outlined: { borderColor: 'var(--r-lo)' },
                 },
             },
             MuiPaper: {
@@ -88,45 +105,25 @@ const buildTheme = (mode: Mode) => {
                 },
             },
             MuiCard: {
-                styleOverrides: {
-                    root: {
-                        backgroundColor: p.backgroundPaper,
-                        border: `1px solid ${p.border}`,
-                        borderRadius: designShape.borderRadiusLg,
-                    },
-                },
+                styleOverrides: { root: { ...retroWindow, backgroundColor: p.backgroundPaper } },
             },
-            // Светлая шапка застаецца сіняй да рэдызайну шапкі (этап 2): лагатып белы
-            MuiAppBar: isDark
-                ? {
-                      styleOverrides: {
-                          colorPrimary: {
-                              // шкляная шапка: напаўпразрысты фон + blur
-                              backgroundColor: p.header,
-                              backdropFilter: 'saturate(160%) blur(16px)',
-                              color: p.textPrimary,
-                              borderBottom: `1px solid ${p.border}`,
-                          },
-                      },
-                  }
-                : {},
             MuiMenu: {
                 styleOverrides: {
-                    paper: { backgroundColor: isDark ? p.backgroundElevated : p.backgroundPaper, border: `1px solid ${p.border}` },
+                    paper: retroWindow,
                 },
             },
             MuiMenuItem: {
                 styleOverrides: {
                     root: {
-                        borderRadius: designShape.borderRadiusSm,
-                        margin: '0 6px',
-                        '&:hover': { backgroundColor: brandSoft },
+                        borderRadius: 0,
+                        fontSize: 13,
+                        '&:hover': { backgroundColor: 'var(--r-sel)', color: 'var(--r-sel-ink)' },
                         '&.Mui-selected': { backgroundColor: brandSoftStrong },
                     },
                 },
             },
             MuiTabs: {
-                styleOverrides: { root: { borderColor: p.border }, indicator: { height: 2, borderRadius: 2 } },
+                styleOverrides: { root: { borderColor: p.border }, indicator: { height: 2, borderRadius: 0 } },
             },
             MuiTab: {
                 styleOverrides: { root: { textTransform: 'none', fontWeight: 600 } },
@@ -134,17 +131,24 @@ const buildTheme = (mode: Mode) => {
             MuiTableCell: { styleOverrides: { root: { borderColor: p.border } } },
             MuiTableRow: { styleOverrides: { root: { '&:hover': { backgroundColor: hover } } } },
             MuiTooltip: {
-                styleOverrides: { tooltip: { borderRadius: designShape.borderRadiusSm, fontSize: '0.8rem' } },
+                styleOverrides: { tooltip: {
+                        borderRadius: 0,
+                        fontSize: '0.75rem',
+                        backgroundColor: 'var(--r-note)',
+                        color: 'var(--r-ink)',
+                        border: '1px solid var(--r-dk)',
+                    }, },
             },
             MuiDialog: {
-                styleOverrides: { paper: { borderRadius: designShape.borderRadiusLg, border: `1px solid ${p.border}` } },
+                styleOverrides: { paper: retroWindow },
             },
             MuiOutlinedInput: {
                 styleOverrides: {
                     root: {
-                        borderRadius: 12,
-                        backgroundColor: isDark ? p.backgroundElevated : p.backgroundPaper,
-                        '& fieldset': { borderColor: p.border },
+                        borderRadius: 0,
+                        backgroundColor: p.backgroundPaper,
+                        boxShadow: designBevel.sunken,
+                        '& fieldset': { borderColor: 'transparent' },
                         '&:hover fieldset': { borderColor: p.textSecondary },
                         '&.Mui-focused fieldset': { borderColor: p.primary },
                     },

@@ -14,16 +14,23 @@ import {
 import { getDataWrapper } from '@/modules/apiRoutes';
 import { DEFAULT_LANG } from '@/modules/i18next';
 
-import Pagination from './components/Pagination';
+import moment from 'moment';
 import { LatestNews } from '@/containers/News/LatestNews';
-import { Hero } from './components/v2/Hero';
-import { Bento } from './components/v2/Bento';
-import { Showcase, SHOWCASE_PROJECTS_TOTAL } from './components/v2/Showcase';
-import { ArticleCard } from './components/v2/ArticleCard';
-import { ArticlesSection } from './components/v2/ArticlesSection';
-import { Community } from './components/v2/Community';
+import { SHOWCASE_PROJECTS } from '@/constants/navigation';
+import { DesktopIcons } from './components/retro/DesktopIcons';
+import { EmptyNote, Explorer, ViewHead } from './components/retro/Explorer';
+import { Hero } from './components/retro/Hero';
+import { ArticleFile, FeaturedFile } from './components/retro/ArticleFile';
+import { Pager } from './components/retro/Pager';
+import {
+    CommunityWin,
+    CourseWin,
+    ProjectsWin,
+    SupportWin,
+    TopicsWin,
+} from './components/retro/SideWindows';
 
-import style from './style.module.scss';
+import style from './components/retro/home.module.scss';
 
 const ARTICLES_PER_PAGE = 10;
 const DEFAULT_PAGE_NUM = 1;
@@ -114,48 +121,66 @@ const Home = async ({
 
     const isFiltered = Boolean(searchText || tagsFilter) || Number(page) !== DEFAULT_PAGE_NUM;
 
-    // Галоўны артыкул у bento: першы замацаваны, інакш апошні
+    // Галоўны артыкул: першы замацаваны, інакш апошні
     const allArticles: ArticleInterface[] = [...(pinnedArticles || []), ...(articles || [])];
     const featured = isFiltered ? undefined : allArticles[0];
     const gridArticles = allArticles.filter((article) => article !== featured);
+    const lastDate = articles[0]?.meta?.dateArticle;
 
     return (
-        <div className={style.home}>
-            {isFiltered ? null : (
-                <Hero
-                    articlesTotal={total}
-                    tagsTotal={tags.length}
-                    projectsTotal={SHOWCASE_PROJECTS_TOTAL}
-                />
-            )}
-            <div className={style.wrap}>
-                {isFiltered ? null : <Bento featured={featured} tags={tags} />}
-                {isFiltered ? null : <Showcase />}
+        <div className={style.desktop}>
+            <DesktopIcons />
 
-                <ArticlesSection
-                    searchText={searchText}
-                    showTags={Boolean(tagsFilter || searchText)}
-                    empty={!allArticles.length}
+            <div className={style.col}>
+                <Explorer
                     tags={tags}
+                    total={total}
+                    shown={allArticles.length}
+                    lastDate={lastDate ? moment(lastDate).format('DD.MM.YYYY') : null}
+                    searchText={searchText}
+                    tagFilter={tagsFilter}
                 >
-                    <div className={style.withSide}>
-                        <div className={style.articles}>
-                            <div className={style.cards}>
-                                {gridArticles.map((article) => (
-                                    <ArticleCard key={article.id} article={article} />
-                                ))}
-                            </div>
-                            <div className={style.pager}>
-                                <Pagination total={total} size={size} />
-                            </div>
+                    {isFiltered ? null : (
+                        <Hero
+                            stats={[
+                                { value: total, labelKey: 'home.stat_articles' },
+                                { value: tags.length, labelKey: 'home.stat_tags' },
+                                { value: SHOWCASE_PROJECTS.length, labelKey: 'home.stat_projects' },
+                            ]}
+                        />
+                    )}
+                    {featured ? (
+                        <>
+                            <ViewHead title={featured.meta?.isPinned ? 'home.pinned_label' : 'retro.fresh'} />
+                            <FeaturedFile article={featured} />
+                        </>
+                    ) : null}
+                    <ViewHead
+                        id="all-articles"
+                        title={searchText ? 'home.search_results' : 'retro.all_articles'}
+                        titleOptions={{ query: searchText }}
+                        aside="retro.sort_by_date"
+                    />
+                    {gridArticles.length ? (
+                        <div className={style.grid}>
+                            {gridArticles.map((article) => (
+                                <ArticleFile key={article.id} article={article} />
+                            ))}
                         </div>
-                        <aside className={style.side}>
-                            <LatestNews />
-                        </aside>
-                    </div>
-                </ArticlesSection>
+                    ) : featured ? null : (
+                        <EmptyNote text="home.no_articles" />
+                    )}
+                    <Pager total={total} size={Number(size)} page={Number(page) || DEFAULT_PAGE_NUM} />
+                </Explorer>
+            </div>
 
-                {isFiltered ? null : <Community />}
+            <div className={`${style.col} ${style.side}`}>
+                <LatestNews />
+                <ProjectsWin />
+                <TopicsWin tags={tags} />
+                <CourseWin />
+                <SupportWin />
+                <CommunityWin />
             </div>
         </div>
     );

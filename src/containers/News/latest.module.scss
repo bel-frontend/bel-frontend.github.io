@@ -1,0 +1,47 @@
+// «Коратка.txt» — нататнік з апошнімі навінамі на галоўнай
+.notepad {
+    font-size: 13px;
+}
+
+.paper {
+    max-height: 420px;
+    padding: 8px 10px;
+    overflow: auto;
+    font: 13px/1.5 var(--font-mono);
+
+    ul {
+        display: grid;
+        gap: 12px;
+        margin: 10px 0 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    li {
+        display: grid;
+        gap: 2px;
+    }
+
+    a {
+        color: var(--r-ink);
+        text-decoration: none;
+
+        &:hover,
+        &:focus-visible {
+            background: var(--r-sel);
+            color: var(--r-sel-ink);
+            outline: none;
+        }
+    }
+}
+
+.comment {
+    margin: 0;
+    color: var(--r-faint);
+}
+
+.meta {
+    padding-left: 2ch;
+    color: var(--r-faint);
+    font-size: 12px;
+}

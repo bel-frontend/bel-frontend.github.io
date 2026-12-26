@@ -2,8 +2,8 @@
 // Селектары спасылак маюць прэфікс `:root .page a…`, бо глабальнае `body.dark-mode a:not(.MuiButtonBase-root)`
 // у index.scss інакш перабівае колеры.
 
-$radius: 16px;
-$radius-sm: 999px;
+$radius: 0;
+$radius-sm: 0;
 
 .page {
     container-type: inline-size;
@@ -270,7 +270,7 @@ $radius-sm: 999px;
     a {
         min-width: 40px;
         padding: 8px 12px;
-        border-radius: 10px;
+        border-radius: 0;
         text-align: center;
         text-decoration: none;
         color: var(--color-text);
@@ -353,7 +353,7 @@ $radius-sm: 999px;
 :root .page a.sourceLink {
     justify-self: start;
     padding: 10px 18px;
-    border-radius: 10px;
+    border-radius: 0;
     font-weight: 600;
     text-decoration: none;
     color: var(--color-bg);
@@ -374,7 +374,7 @@ $radius-sm: 999px;
 .adminButton {
     justify-self: start;
     padding: 8px 14px;
-    border-radius: 10px;
+    border-radius: 0;
     border: 1px solid var(--color-error);
     color: var(--color-error);
     background: transparent;
@@ -397,83 +397,5 @@ $radius-sm: 999px;
     h2 {
         margin: 0;
         font-size: 1.25rem;
-    }
-}
-
-// ---------- Блок на галоўнай ----------
-:root .latest {
-    margin-bottom: 24px;
-    padding: 20px 22px;
-    border: 1px solid var(--color-border);
-    border-radius: $radius;
-    background: var(--color-bg-paper);
-
-    ul {
-        margin: 0;
-        padding: 0;
-        list-style: none;
-        display: grid;
-        gap: 12px;
-    }
-
-    li {
-        display: grid;
-        gap: 2px;
-    }
-
-    ul li a {
-        color: var(--color-text);
-        font-weight: 600;
-        text-decoration: none;
-        line-height: 1.35;
-
-        &:hover {
-            color: var(--color-link);
-        }
-    }
-}
-
-:root .latest .latestHeader {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 14px;
-
-    h2 {
-        margin: 0;
-        font-size: 1.125rem;
-    }
-
-    a {
-        font-size: 0.875rem;
-        color: var(--color-link);
-        text-decoration: none;
-        white-space: nowrap;
-    }
-}
-
-:root .latest .latestLead {
-    margin: -8px 0 14px;
-    font-size: 0.8125rem;
-    color: var(--color-text-secondary);
-}
-
-:root .latest .latestMeta {
-    font-size: 0.8125rem;
-    color: var(--color-text-secondary);
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .card,
-    .cardMedia img,
-    :root .page a.chip,
-    :root .page a.chipLarge {
-        transition: none;
-    }
-
-    .card:hover,
-    .card:hover .cardMedia img {
-        transform: none;
     }
 }

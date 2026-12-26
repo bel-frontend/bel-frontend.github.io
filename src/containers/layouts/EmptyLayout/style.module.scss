@@ -1,0 +1,31 @@
+.screen {
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 14px;
+    min-height: 100svh;
+    padding: 16px 8px;
+}
+
+.dialog {
+    width: min(460px, 100%);
+}
+
+.paper {
+    font: 16px/1.6 var(--font-sans);
+}
+
+.home {
+    padding: 1px 4px;
+    color: #fff;
+    font-size: 13px;
+    text-decoration: none;
+    text-shadow: 1px 1px 0 #000;
+
+    &:hover,
+    &:focus-visible {
+        background: var(--r-sel);
+        color: #fff;
+        text-shadow: none;
+    }
+}

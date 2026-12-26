@@ -1,12 +1,15 @@
 /**
- * Навігацыя і спасылкі сайта (шапка, меню раздзелаў, tabbar, футэр).
- * Навіны («Коратка») — дадатак да блога: іх няма ў галоўнай навігацыі і tabbar.
+ * Навігацыя і спасылкі сайта (панэль задач, «Пуск», значкі стала, футэр).
+ * Навіны («Коратка») — дадатак да блога, а не асноўны раздзел.
  */
+import type { PixelIconName } from '@/components/Retro/icons';
 
 export interface NavItem {
     href: string;
     /** ключ i18n */
     labelKey: string;
+    /** піксельны значок */
+    icon: PixelIconName;
     /** Ці актыўны пункт для бягучага шляху */
     isActive?: (pathname: string) => boolean;
 }
@@ -17,18 +20,40 @@ const startsWith = (prefix: string) => (pathname: string) =>
 const isArticles = (pathname: string) =>
     pathname === '/' || pathname.startsWith('/article');
 
-/** Галоўная навігацыя ў шапцы */
+/** Галоўныя раздзелы: кнопкі на панэлі задач */
 export const MAIN_NAV: NavItem[] = [
-    { href: '/', labelKey: 'nav.articles', isActive: isArticles },
-    { href: '/lessons', labelKey: 'nav.lessons', isActive: startsWith('/lessons') },
+    { href: '/', labelKey: 'nav.articles', icon: 'computer', isActive: isArticles },
+    { href: '/lessons', labelKey: 'nav.lessons', icon: 'cap', isActive: startsWith('/lessons') },
 ];
 
-/** Усе раздзелы: мабільнае меню і футэр */
+/** Усе раздзелы: меню «Пуск» і футэр */
 export const SECTION_LINKS: NavItem[] = [
     ...MAIN_NAV,
-    { href: '/news', labelKey: 'nav.news', isActive: startsWith('/news') },
-    { href: '/contacts', labelKey: 'nav.contacts', isActive: startsWith('/contacts') },
+    { href: '/#projects', labelKey: 'nav.projects', icon: 'folder', isActive: () => false },
+    { href: '/news', labelKey: 'nav.news', icon: 'news', isActive: startsWith('/news') },
+    { href: '/contacts', labelKey: 'nav.contacts', icon: 'mail', isActive: startsWith('/contacts') },
 ];
+
+/** Акно старонкі: загаловак «C:\\BEL-GEEK\\…» і кнопка на панэлі задач */
+export interface PageWindow {
+    prefix: string;
+    labelKey: string;
+    icon: PixelIconName;
+}
+
+/** Старонкі па-за галоўнымі раздзеламі атрымліваюць сваю кнопку на панэлі задач */
+export const PAGE_WINDOWS: PageWindow[] = [
+    { prefix: '/article', labelKey: 'retro.reader', icon: 'doc' },
+    { prefix: '/news', labelKey: 'nav.news', icon: 'news' },
+    { prefix: '/contacts', labelKey: 'nav.contacts', icon: 'mail' },
+    { prefix: '/profile', labelKey: 'retro.profile', icon: 'user' },
+    { prefix: '/editor', labelKey: 'retro.editor', icon: 'pencil' },
+    { prefix: '/draft', labelKey: 'retro.editor', icon: 'pencil' },
+    { prefix: '/admin', labelKey: 'retro.admin', icon: 'computer' },
+];
+
+export const findPageWindow = (pathname: string) =>
+    PAGE_WINDOWS.find((page) => startsWith(page.prefix)(pathname));
 
 export interface ExternalLink {
     label: string;
@@ -37,21 +62,31 @@ export interface ExternalLink {
     color?: string;
     /** кароткі подпіс для значка (TG, DC…) */
     short?: string;
+    /** піксельны значок */
+    icon?: PixelIconName;
+    /** ключ у home.projects.* для назвы і апісання */
+    key?: string;
 }
 
 export const PROJECT_LINKS: ExternalLink[] = [
-    { label: 'Goman', href: 'https://goman.live', color: '#10b981' },
-    { label: 'DnD', href: 'https://dnd.bel-geek.com', color: '#f97316' },
-    { label: 'Zaspa', href: 'https://zaspa.online', color: '#f59e0b' },
-    { label: 'Composer', href: 'https://composer.bel-geek.com', color: '#8b5cf6' },
-    { label: 'PassCV', href: 'https://passcv.app', color: '#22c55e' },
+    { key: 'goman', label: 'Goman', href: 'https://goman.live', color: '#10b981', icon: 'globe' },
+    { key: 'dnd', label: 'DnD', href: 'https://dnd.bel-geek.com', color: '#f97316', icon: 'dice' },
+    { key: 'zaspa', label: 'Zaspa', href: 'https://zaspa.online', color: '#f59e0b', icon: 'bottle' },
+    { key: 'composer', label: 'Composer', href: 'https://composer.bel-geek.com', color: '#8b5cf6', icon: 'pencil' },
+    { key: 'passcv', label: 'PassCV', href: 'https://passcv.app', color: '#22c55e', icon: 'doc' },
 ];
 
 export const SOCIAL_LINKS: ExternalLink[] = [
     { label: 'Telegram', short: 'TG', href: 'https://t.me/bel_frontend', color: '#229ed9' },
-    { label: 'Discord', short: 'DC', href: 'https://discord.gg/TDuFF4kAJ4', color: '#5865f2' },
+    { key: 'discord', label: 'Discord', short: 'DC', href: 'https://discord.gg/TDuFF4kAJ4', color: '#5865f2', icon: 'chat' },
     { label: 'LinkedIn', short: 'in', href: 'https://www.linkedin.com/groups/14273255/', color: '#0a66c2' },
     { label: 'GitHub', short: 'GH', href: 'https://github.com/bel-frontend/bel-frontend.github.io', color: '#1f2328' },
+];
+
+/** Праекты супольнасці + Discord-бот (акно «Нашы праекты» і лічыльнік на галоўнай) */
+export const SHOWCASE_PROJECTS: ExternalLink[] = [
+    ...PROJECT_LINKS,
+    ...SOCIAL_LINKS.filter((link) => link.key === 'discord'),
 ];
 
 export const SUPPORT_URL = 'https://www.buymeacoffee.com/gomanlivesy';

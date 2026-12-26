@@ -1,0 +1,23 @@
+.main {
+    outline: none;
+}
+
+// Акно старонкі (усе старонкі, акрамя галоўнай)
+.page {
+    margin: 0 auto;
+    padding: 16px 18px 0;
+}
+
+// «Паперка» акна: тут жывуць старыя старонкі, таму звычайны памер тэксту
+.paper {
+    min-height: calc(100svh - var(--taskbar) - 80px);
+    // clip, а не hidden: не ламае position: sticky ўнутры старонак
+    overflow-x: clip;
+    font: 16px/1.6 var(--font-sans);
+}
+
+@media (max-width: 759.98px) {
+    .page {
+        padding: 8px 6px 0;
+    }
+}

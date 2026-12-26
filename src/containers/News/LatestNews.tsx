@@ -1,8 +1,9 @@
 import Link from 'next/link';
+import { Win } from '@/components/Retro';
 import { fetchNewsList, formatNewsDate, getCategoryLabel } from '@/modules/news/api';
-import styles from './style.module.scss';
+import styles from './latest.module.scss';
 
-/** Бакавая калонка «Коратка» на галоўнай: апошнія навіны, толькі загалоўкі */
+/** Бакавое акно «Коратка» на галоўнай: апошнія навіны ў выглядзе нататніка */
 export const LatestNews = async ({ limit = 5 }: { limit?: number }) => {
     const { items } = await fetchNewsList({ limit });
     if (!items.length) {
@@ -10,23 +11,38 @@ export const LatestNews = async ({ limit = 5 }: { limit?: number }) => {
     }
 
     return (
-        <section aria-labelledby="latest-news-title" className={styles.latest}>
-            <div className={styles.latestHeader}>
-                <h2 id="latest-news-title">Коратка</h2>
-                <Link href="/news">Усе →</Link>
+        <Win
+            icon="news"
+            title="Коратка.txt — Нататнік"
+            className={styles.notepad}
+            collapsible
+            active={false}
+            menubar={
+                <>
+                    <span>
+                        <u>Ф</u>айл
+                    </span>
+                    <span>
+                        <u>П</u>раўка
+                    </span>
+                    <Link href="/news">Усе нататкі →</Link>
+                </>
+            }
+        >
+            <div className={styles.paper}>
+                <p className={styles.comment}>; кароткія пераказы тэх-навін з крыніцамі</p>
+                <ul>
+                    {items.map((item) => (
+                        <li key={item._id}>
+                            <Link href={`/news/${item._id}`}>&gt; {item.title}</Link>
+                            <span className={styles.meta}>
+                                {getCategoryLabel(item.category)} · {item.source ? `${item.source} · ` : ''}
+                                <time dateTime={item.publishedAt}>{formatNewsDate(item.publishedAt)}</time>
+                            </span>
+                        </li>
+                    ))}
+                </ul>
             </div>
-            <p className={styles.latestLead}>Кароткія пераказы тэх-навін з крыніцамі</p>
-            <ul>
-                {items.map((item) => (
-                    <li key={item._id}>
-                        <Link href={`/news/${item._id}`}>{item.title}</Link>
-                        <span className={styles.latestMeta}>
-                            {getCategoryLabel(item.category)} ·{' '}
-                            <time dateTime={item.publishedAt}>{formatNewsDate(item.publishedAt)}</time>
-                        </span>
-                    </li>
-                ))}
-            </ul>
-        </section>
+        </Win>
     );
 };

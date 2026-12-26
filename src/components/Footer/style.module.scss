@@ -1,109 +1,90 @@
-// Футэр (рэдызайн v2). Спасылкі праз $a — гл. Header/style.module.scss.
-$a: 'a:not(.MuiButtonBase-root)';
-
+// Футэр: акно «Пра Bel-Geek» над панэллю задач
 .footer {
-    margin-top: 56px;
-    border-top: 1px solid var(--color-border);
-    background: var(--color-bg-paper);
-}
-
-.wrap {
     max-width: var(--content-width);
-    margin: 0 auto;
-    padding: 44px var(--space) 28px;
+    margin: 24px auto 0;
+    padding: 0 18px calc(var(--taskbar) + 18px);
+    font: 13px/1.4 var(--font-ui);
+
+    a {
+        color: var(--r-ink);
+        text-decoration: none;
+    }
 }
 
 .grid {
     display: grid;
-    grid-template-columns: 1.4fr 1fr 1fr 1fr;
-    gap: 32px;
+    grid-template-columns: 1.4fr repeat(3, 1fr);
+    gap: 18px;
+    padding: 14px 16px;
 
-    h4 {
-        margin: 0 0 12px;
-        color: var(--color-text-secondary);
-        font-size: 0.75rem;
-        font-weight: 700;
-        letter-spacing: 0.1em;
+    h2 {
+        margin: 0 0 6px;
+        font: 700 12px/1.3 var(--font-ui);
+        letter-spacing: 0;
+        color: var(--r-muted);
         text-transform: uppercase;
     }
 
     ul {
         display: grid;
-        gap: 8px;
+        gap: 2px;
         margin: 0;
         padding: 0;
         list-style: none;
     }
-}
 
-:root .footer .grid ul #{$a} {
-    color: var(--color-text);
-    font-size: 0.92rem;
+    li a {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 1px 3px;
 
-    &:hover {
-        color: var(--color-primary);
+        &:hover,
+        &:focus-visible {
+            background: var(--r-sel);
+            color: var(--r-sel-ink);
+            outline: none;
+        }
     }
 }
 
-.brand {
-    display: grid;
-    gap: 12px;
-    align-content: start;
-    justify-items: start;
+.brand p {
+    max-width: 36ch;
+    margin: 8px 0 0;
+    color: var(--r-muted);
+}
 
-    p {
-        max-width: 36ch;
-        margin: 0;
-        color: var(--color-text-secondary);
-        font-size: 0.88rem;
+.footer .logo {
+    font: 400 16px/1.4 var(--font-pix);
+    color: var(--r-heading);
+
+    b {
+        color: var(--r-accent);
+        font-weight: 400;
     }
 }
 
-:root .footer #{$a}.logo {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    color: var(--color-text);
-    font-weight: 800;
-    font-size: 1.05rem;
-}
-
-.logoMark {
-    width: 32px;
-    height: 32px;
-    border-radius: 10px;
-    background: url('../../assets/images/vector/isolated-monochrome-white.svg') center / 21px no-repeat,
-        var(--gradient-brand);
-}
-
-.bottom {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 10px;
-    margin-top: 36px;
-    padding-top: 20px;
-    border-top: 1px solid var(--color-border);
-    color: var(--color-text-secondary);
-    font-size: 0.82rem;
-}
-
-:root .footer .bottom #{$a} {
-    color: var(--color-primary);
+.badge {
+    display: inline-grid;
+    place-items: center;
+    width: 16px;
+    height: 16px;
+    color: #fff;
+    font: 700 8px/1 var(--font-ui);
 }
 
 @media (max-width: 899.98px) {
-    .footer {
-        margin-top: 40px;
-    }
-    .wrap {
-        padding-bottom: calc(110px + env(safe-area-inset-bottom));
-    }
     .grid {
         grid-template-columns: 1fr 1fr;
-        gap: 28px 20px;
     }
+
     .brand {
         grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 759.98px) {
+    .footer {
+        padding: 0 8px calc(var(--taskbar) + 12px);
     }
 }

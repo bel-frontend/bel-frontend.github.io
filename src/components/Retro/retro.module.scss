@@ -1,0 +1,276 @@
+// Рэтра-прымітывы: рэльеф, вокны, кнопкі, палі (крыніца — design/retro/retro.css).
+// Колеры — праз --r-* з src/styles/index.scss (класічная і начная схемы).
+
+@use '../../styles/retro' as *;
+
+.raised {
+    @include raised;
+}
+
+.sunken {
+    @include sunken;
+    color: var(--r-ink);
+}
+
+.field {
+    box-shadow:
+        inset -1px -1px var(--r-hi),
+        inset 1px 1px var(--r-lo);
+}
+
+// ---------- Кнопкі ----------
+.btn {
+    @include raised;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 75px;
+    min-height: 28px;
+    padding: 3px 12px;
+    border: 0;
+    border-radius: 0;
+    color: var(--r-ink);
+    font: inherit;
+    font-size: 13px;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &:hover {
+        color: var(--r-ink);
+    }
+
+    &:active,
+    &.on,
+    &[aria-pressed='true'],
+    &[aria-current='page'] {
+        @include pressed;
+        padding: 4px 11px 2px 13px;
+    }
+
+    &:focus-visible {
+        outline: 1px dotted var(--r-ink);
+        outline-offset: -5px;
+    }
+
+    &:disabled {
+        color: var(--r-lo);
+        text-shadow: 1px 1px var(--r-hi);
+        cursor: default;
+    }
+}
+
+.btnDefault {
+    box-shadow:
+        inset 0 0 0 1px var(--r-dk),
+        inset -2px -2px var(--r-dk),
+        inset 2px 2px var(--r-hi),
+        inset -3px -3px var(--r-lo),
+        inset 3px 3px var(--r-shade);
+}
+
+.btnSmall {
+    min-width: 0;
+    min-height: 24px;
+    padding: 2px 8px;
+}
+
+// Тэкставае поле з «упалым» рэльефам
+.input {
+    @include sunken;
+    min-width: 0;
+    height: 28px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 0;
+    color: var(--r-ink);
+    font: inherit;
+    font-size: 13px;
+
+    &::placeholder {
+        color: var(--r-faint);
+    }
+
+    &:focus {
+        outline: 1px dotted var(--r-ink);
+        outline-offset: -4px;
+    }
+}
+
+// ---------- Вокны ----------
+.win {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 3px;
+    background: var(--r-face);
+    color: var(--r-ink);
+    box-shadow:
+        inset -1px -1px var(--r-dk),
+        inset 1px 1px var(--r-shade),
+        inset -2px -2px var(--r-lo),
+        inset 2px 2px var(--r-hi),
+        4px 4px 0 rgba(0, 0, 0, 0.25);
+}
+
+.title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 22px;
+    padding: 1px 3px 1px 4px;
+    background: var(--r-title-off);
+    color: var(--r-title-off-ink);
+    user-select: none;
+
+    .active > & {
+        background: var(--r-title);
+        color: #fff;
+    }
+}
+
+.titleText {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    font: 700 13px/20px var(--font-ui);
+    letter-spacing: 0;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.titleBtns {
+    display: flex;
+    gap: 2px;
+
+    button {
+        @include raised;
+        display: grid;
+        place-items: center;
+        width: 18px;
+        height: 16px;
+        padding: 0;
+        border: 0;
+        color: var(--r-ink);
+        font: 700 10px/1 var(--font-ui);
+        cursor: pointer;
+
+        &:active {
+            @include pressed;
+        }
+    }
+}
+
+.content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+
+    &[hidden] {
+        display: none;
+    }
+}
+
+.menubar {
+    display: flex;
+    gap: 2px;
+    padding: 2px 0;
+    overflow-x: auto;
+    white-space: nowrap;
+
+    > a,
+    > span,
+    > button {
+        padding: 2px 7px;
+        border: 0;
+        background: none;
+        color: var(--r-ink);
+        font: inherit;
+        font-size: 13px;
+        text-decoration: none;
+    }
+
+    > a:hover,
+    > a:focus-visible,
+    > button:hover {
+        background: var(--r-sel);
+        color: var(--r-sel-ink);
+    }
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 2px;
+    border-top: 1px solid var(--r-lo);
+    box-shadow: 0 1px var(--r-hi) inset;
+}
+
+.sep {
+    width: 2px;
+    height: 22px;
+    margin: 0 4px;
+    border-left: 1px solid var(--r-lo);
+    border-right: 1px solid var(--r-hi);
+}
+
+.body {
+    flex: 1;
+    min-height: 0;
+    margin-top: 2px;
+}
+
+.status {
+    display: flex;
+    gap: 3px;
+    margin-top: 3px;
+    font-size: 12px;
+
+    > * {
+        padding: 2px 6px;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        box-shadow:
+            inset -1px -1px var(--r-hi),
+            inset 1px 1px var(--r-lo);
+    }
+
+    > :first-child {
+        flex: 1;
+    }
+}
+
+// Жоўтая падказка / цэтлік
+.note {
+    background: var(--r-note);
+    border: 1px solid var(--r-dk);
+    color: var(--r-ink);
+}
+
+.chip {
+    display: inline-block;
+    padding: 0 5px;
+    border: 1px solid var(--r-lo);
+    background: var(--r-face);
+    color: var(--r-ink);
+    font-size: 11px;
+    line-height: 16px;
+}
+
+@media (max-width: 759.98px) {
+    .win {
+        box-shadow:
+            inset -1px -1px var(--r-dk),
+            inset 1px 1px var(--r-shade),
+            inset -2px -2px var(--r-lo),
+            inset 2px 2px var(--r-hi);
+    }
+}

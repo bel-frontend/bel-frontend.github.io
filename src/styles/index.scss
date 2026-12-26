@@ -1,52 +1,73 @@
 // =========================================================
-// Дызайн-токены v2 (крыніца — design/v2/styles.css, src/styles/tokens.ts).
-// Цёмная тэма — па змаўчанні (:root), светлая — body.light-mode.
-// Старыя імёны --color-* захаваныя, каб не ламаць існуючыя старонкі.
+// Дызайн-токены: рэтра-АС (крыніца — design/retro/retro.css).
+// --r-* — палітра вокнаў. Начная схема — па змаўчанні (:root),
+// класічная (бірузовы стол, шэрыя вокны) — body.light-mode.
+// Старыя імёны --color-* перанакіраваныя на палітру «паперкі» акна,
+// каб старонкі, якія яшчэ не перароблены, выглядалі арганічна ўнутры вокнаў.
 // =========================================================
 :root {
     color-scheme: dark;
 
-    // палітра (цёмная)
-    --color-primary: #7b9cff;
-    --color-primary-hover: #9cb4ff;
-    --color-secondary: #2dd4bf;
-    --color-accent: #f59e0b;
-    --color-link: #7b9cff;
-    --color-link-hover: #a9bfff;
-    --color-error: #fb7185;
-    --color-bg: #070b16;
-    --color-bg-paper: #0e1424;
-    --color-bg-elevated: #161e32;
-    --color-text: #e8ecf5;
-    --color-text-secondary: #97a1b6;
-    --color-border: rgba(160, 175, 210, 0.13);
-    --color-selection: #2dd4bf;
-    --color-code: #f9a8d4;
-    --color-code-bg: #0b1020;
-    --color-header: rgba(7, 11, 22, 0.72);
-    --color-brand-soft: rgba(123, 156, 255, 0.14);
-    --color-secondary-soft: rgba(45, 212, 191, 0.14);
-    --gradient-brand: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    // ---- рэтра: начная схема ----
+    --r-desk: #0d1f2a;
+    --r-desk-dot: rgba(120, 200, 220, 0.09);
+    --r-face: #3a3d46;
+    --r-hi: #6b6f7c;
+    --r-shade: #50535e;
+    --r-lo: #23252b;
+    --r-dk: #08090b;
+    --r-pane: #1b1d23;
+    --r-ink: #e7e8ec;
+    --r-muted: #b4b7c0;
+    --r-faint: #8b8f9a;
+    --r-sel: #2c5fd6;
+    --r-sel-ink: #ffffff;
+    --r-title: linear-gradient(90deg, #1a2a6e, #2a70c4);
+    --r-title-off: linear-gradient(90deg, #3e4049, #575a63);
+    --r-title-off-ink: #a6a8b0;
+    --r-link: #8cb6ff;
+    --r-heading: #9fb8ff;
+    --r-accent: #39d0c0;
+    --r-note: #34311f;
+    --r-hatch: rgba(140, 180, 255, 0.07);
+    --taskbar: 40px;
 
-    // цені
-    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.35);
-    --shadow-card-lg: 0 2px 6px rgba(0, 0, 0, 0.35), 0 26px 60px rgba(0, 0, 0, 0.5);
+    // ---- старыя токены (для старонак унутры вокнаў) ----
+    --color-primary: #8cb6ff;
+    --color-primary-hover: #b0ccff;
+    --color-secondary: #39d0c0;
+    --color-accent: #f59e0b;
+    --color-link-hover: #b0ccff;
+    --color-error: #ff7b8a;
+    --color-bg-elevated: #262830;
+    --color-border: rgba(160, 170, 190, 0.22);
+    --color-code: #ffb3d9;
+    --color-code-bg: #000000;
+    --color-brand-soft: rgba(44, 95, 214, 0.25);
+    --color-secondary-soft: rgba(57, 208, 192, 0.16);
+    --gradient-brand: linear-gradient(90deg, #1a2a6e, #2a70c4);
+
+    // цені: «цвёрдая» цень вокнаў
+    --shadow-card: 4px 4px 0 rgba(0, 0, 0, 0.25);
+    --shadow-card-lg: 6px 6px 0 rgba(0, 0, 0, 0.3);
 
     // форма, рух, тыпаграфіка, адступы
-    --radius-sm: 10px;
-    --radius: 14px;
-    --radius-lg: 22px;
-    --radius-xl: 28px;
-    --radius-pill: 999px;
+    --radius-sm: 0;
+    --radius: 0;
+    --radius-lg: 0;
+    --radius-xl: 0;
+    --radius-pill: 0;
     --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-    --duration-fast: 150ms;
-    --duration: 250ms;
-    --duration-slow: 450ms;
-    --font-sans: var(--font-inter), 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI',
-        Roboto, sans-serif;
-    --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace;
+    --duration-fast: 100ms;
+    --duration: 150ms;
+    --duration-slow: 300ms;
+    --font-ui: Tahoma, Verdana, 'Segoe UI', 'DejaVu Sans', sans-serif;
+    --font-sans: var(--font-ui);
+    --font-pix: var(--font-press-start), 'Courier New', monospace;
+    --font-mono: 'Courier New', ui-monospace, 'SF Mono', Menlo, monospace;
+    --font-read: Georgia, 'Times New Roman', serif;
     --space: clamp(16px, 2.4vw, 28px);
-    --content-width: 1200px;
+    --content-width: 1440px;
     --prose-width: 70ch;
 
     // брэнд-колеры праектаў і платформаў
@@ -59,40 +80,74 @@
     // Pre-computed RGBA variants for fade gradients (cannot inline CSS var into rgba())
     --gradient-bg-fade: linear-gradient(
         to bottom,
-        rgba(7, 11, 22, 0) 0%,
-        rgba(7, 11, 22, 0.7) 50%,
-        rgba(7, 11, 22, 1)
+        rgba(27, 29, 35, 0) 0%,
+        rgba(27, 29, 35, 0.7) 50%,
+        rgba(27, 29, 35, 1)
     );
 }
 
 body.light-mode {
     color-scheme: light;
 
-    --color-primary: #2f5bea;
-    --color-primary-hover: #2449c8;
-    --color-secondary: #0d9488;
-    --color-link: #2f5bea;
-    --color-link-hover: #2449c8;
-    --color-error: #dc3d62;
-    --color-bg: #f6f7fb;
-    --color-bg-paper: #ffffff;
-    --color-bg-elevated: #eef1f7;
-    --color-text: #0d1324;
-    --color-text-secondary: #5b6478;
-    --color-border: rgba(13, 19, 36, 0.09);
-    --color-selection: #2f5bea;
-    --color-code: #d63384;
-    --color-header: rgba(246, 247, 251, 0.75);
-    --color-brand-soft: rgba(47, 91, 234, 0.11);
-    --color-secondary-soft: rgba(13, 148, 136, 0.12);
-    --shadow-card: 0 1px 2px rgba(13, 19, 36, 0.04), 0 8px 28px rgba(13, 19, 36, 0.06);
-    --shadow-card-lg: 0 2px 4px rgba(13, 19, 36, 0.05), 0 22px 50px rgba(13, 19, 36, 0.12);
+    // ---- рэтра: класічная схема ----
+    --r-desk: #008080;
+    --r-desk-dot: rgba(255, 255, 255, 0.07);
+    --r-face: #c0c0c0;
+    --r-hi: #ffffff;
+    --r-shade: #dfdfdf;
+    --r-lo: #808080;
+    --r-dk: #000000;
+    --r-pane: #ffffff;
+    --r-ink: #000000;
+    --r-muted: #444444;
+    --r-faint: #808080;
+    --r-sel: #000080;
+    --r-sel-ink: #ffffff;
+    --r-title: linear-gradient(90deg, #000080, #1084d0);
+    --r-title-off: linear-gradient(90deg, #808080, #b5b5b5);
+    --r-title-off-ink: #d4d0c8;
+    --r-link: #0000ee;
+    --r-heading: #000080;
+    --r-accent: #008080;
+    --r-note: #ffffe1;
+    --r-hatch: rgba(0, 0, 128, 0.06);
+
+    --color-primary: #000080;
+    --color-primary-hover: #1084d0;
+    --color-secondary: #008080;
+    --color-link-hover: #551a8b;
+    --color-error: #c00000;
+    --color-bg-elevated: #f3f3f3;
+    --color-border: rgba(0, 0, 0, 0.25);
+    --color-code: #a1005c;
+    --color-brand-soft: rgba(0, 0, 128, 0.1);
+    --color-secondary-soft: rgba(0, 128, 128, 0.12);
+    --gradient-brand: linear-gradient(90deg, #000080, #1084d0);
     --gradient-bg-fade: linear-gradient(
         to bottom,
-        rgba(246, 247, 251, 0) 0%,
-        rgba(246, 247, 251, 0.7) 50%,
-        rgba(246, 247, 251, 1)
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.7) 50%,
+        rgba(255, 255, 255, 1)
     );
+}
+
+// Аліясы старых токенаў на палітру вокнаў. На body, а не на :root:
+// var(--r-*) разлічваецца там, дзе аб'яўлена зменная, а класічная схема
+// перавызначае --r-* менавіта на body.light-mode.
+body {
+    --color-link: var(--r-link);
+    --color-bg: var(--r-pane);
+    --color-bg-paper: var(--r-pane);
+    --color-text: var(--r-ink);
+    --color-text-secondary: var(--r-muted);
+    --color-selection: var(--r-sel);
+    --color-header: var(--r-face);
+}
+
+@media (max-width: 759.98px) {
+    :root {
+        --taskbar: 46px;
+    }
 }
 
 html {
@@ -106,8 +161,8 @@ body {
     font-family: var(--font-sans);
     font-size: 16px;
     line-height: 1.6;
-    color: var(--color-text);
-    background-color: var(--color-bg);
+    color: var(--r-ink);
+    background-color: var(--r-desk);
     -webkit-tap-highlight-color: transparent;
     // Only apply transition after initial load to prevent flash
     &.theme-loaded {
@@ -116,21 +171,20 @@ body {
 }
 
 // Мацнейшае за CssBaseline (`body`): SSR аддае глабальныя стылі MUI для тэмы па змаўчанні,
-// і пасля пераключэння тэмы на кліенце яны застаюцца на старонцы
+// і пасля пераключэння тэмы на кліенце яны застаюцца на старонцы.
+// Фон старонкі — «працоўны стол» з дробнай кропкай.
 body.light-mode,
 body.dark-mode {
-    color: var(--color-text);
-    background-color: var(--color-bg);
+    color: var(--r-ink);
+    background-color: var(--r-desk);
+    background-image: radial-gradient(var(--r-desk-dot) 1px, transparent 1px);
+    background-size: 4px 4px;
 }
 
-::selection {
-    background: var(--color-brand-soft);
-}
-
-// Бачны фокус толькі пры навігацыі з клавіятуры (WCAG 2.2)
+// Бачны фокус толькі пры навігацыі з клавіятуры (WCAG 2.2): пункцірная рамка, як у старых АС
 :focus-visible {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 3px;
+    outline: 1px dotted currentColor;
+    outline-offset: 2px;
 }
 
 code,
@@ -153,24 +207,12 @@ samp {
 
 // Dark mode styles
 body.dark-mode {
-    color: var(--color-text);
-    background-color: var(--color-bg);
-
     code {
         color: var(--color-code);
     }
 
     blockquote {
         color: var(--color-text-secondary);
-    }
-
-    a:not(.MuiButtonBase-root) {
-        color: var(--color-link);
-    }
-
-    a:not(.MuiButtonBase-root):hover,
-    a:not(.MuiButtonBase-root):focus {
-        color: var(--color-link-hover);
     }
 
     .date-article {
@@ -235,110 +277,7 @@ body.dark-mode {
         }
     }
 
-    // MUI TextField/Input dark mode overrides
-    .MuiOutlinedInput-root {
-        background-color: var(--color-bg-elevated) !important;
-
-        .MuiOutlinedInput-notchedOutline {
-            border-color: var(--color-border) !important;
-        }
-
-        &:hover .MuiOutlinedInput-notchedOutline {
-            border-color: var(--color-text-secondary) !important;
-        }
-
-        &.Mui-focused .MuiOutlinedInput-notchedOutline {
-            border-color: var(--color-primary) !important;
-        }
-    }
-
-    .MuiInputBase-input {
-        color: var(--color-text) !important;
-    }
-
-    .MuiInputLabel-root {
-        color: var(--color-text-secondary) !important;
-
-        &.Mui-focused {
-            color: var(--color-primary) !important;
-        }
-    }
-
-    // MUI Select
-    .MuiSelect-select {
-        color: var(--color-text) !important;
-        background-color: var(--color-bg-elevated) !important;
-    }
-
-    .MuiSelect-icon {
-        color: var(--color-text-secondary) !important;
-    }
-
-    // MUI Menu/Dropdown
-    .MuiMenu-paper,
-    .MuiPaper-root {
-        background-color: var(--color-bg-elevated) !important;
-    }
-
-    .MuiMenuItem-root {
-        color: var(--color-text) !important;
-
-        &:hover {
-            background-color: var(--color-brand-soft) !important;
-        }
-
-        &.Mui-selected {
-            background-color: rgba(124, 157, 255, 0.25) !important;
-        }
-    }
-
-    // MUI ToggleButtonGroup
-    .MuiToggleButtonGroup-root {
-        .MuiToggleButton-root {
-            color: var(--color-text-secondary) !important;
-            border-color: var(--color-border) !important;
-
-            &.Mui-selected {
-                background-color: rgba(124, 157, 255, 0.25) !important;
-                color: var(--color-primary) !important;
-            }
-
-            &:hover {
-                background-color: rgba(255, 255, 255, 0.05) !important;
-            }
-        }
-    }
-
-    // MUI Switch
-    .MuiSwitch-track {
-        background-color: #3a4a6b !important;
-    }
-
-    // MUI FormControlLabel
-    .MuiFormControlLabel-label {
-        color: var(--color-text) !important;
-    }
-
-    // MUI Typography
-    .MuiTypography-root {
-        color: var(--color-text);
-    }
-
-    // MUI Card
-    .MuiCard-root {
-        background-color: var(--color-bg-paper) !important;
-    }
-
-    // MUI Button
-    .MuiButton-outlined {
-        border-color: var(--color-border) !important;
-        color: var(--color-text) !important;
-
-        &:hover {
-            border-color: var(--color-text-secondary) !important;
-            background-color: rgba(255, 255, 255, 0.05) !important;
-        }
-    }
+    // MUI-кампаненты стылізуюцца праз тэму (src/styles/theme.ts)
 }
 
 @font-face {
@@ -381,12 +320,12 @@ h2 {
     color: #eeeeee;
 }
 
-a:not(.MuiButtonBase-root) {
+// :where — нулявая спецыфічнасць: CSS-модулі перамагаюць без хакаў
+:where(a:not(.MuiButtonBase-root)) {
     color: var(--color-link);
-    text-decoration: none !important;
+    text-decoration: none;
 }
-a:not(.MuiButtonBase-root):hover,
-a:not(.MuiButtonBase-root):focus {
+:where(a:not(.MuiButtonBase-root)):hover {
     color: var(--color-link-hover);
 }
 a img:hover,

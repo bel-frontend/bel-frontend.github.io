@@ -1,0 +1,42 @@
+// Рэтра-міксіны рэльефу (выкарыстоўваюцца ў CSS-модулях праз @use)
+
+@mixin raised {
+    background: var(--r-face);
+    box-shadow:
+        inset -1px -1px var(--r-dk),
+        inset 1px 1px var(--r-hi),
+        inset -2px -2px var(--r-lo),
+        inset 2px 2px var(--r-shade);
+}
+
+@mixin sunken {
+    background: var(--r-pane);
+    box-shadow:
+        inset -1px -1px var(--r-hi),
+        inset 1px 1px var(--r-lo),
+        inset -2px -2px var(--r-shade),
+        inset 2px 2px var(--r-dk);
+}
+
+@mixin pressed {
+    box-shadow:
+        inset -1px -1px var(--r-hi),
+        inset 1px 1px var(--r-dk),
+        inset -2px -2px var(--r-shade),
+        inset 2px 2px var(--r-lo);
+}
+
+@mixin window-shadow {
+    box-shadow:
+        inset -1px -1px var(--r-dk),
+        inset 1px 1px var(--r-shade),
+        inset -2px -2px var(--r-lo),
+        inset 2px 2px var(--r-hi),
+        4px 4px 0 rgba(0, 0, 0, 0.25);
+}
+
+@mixin hairline-sunken {
+    box-shadow:
+        inset -1px -1px var(--r-hi),
+        inset 1px 1px var(--r-lo);
+}

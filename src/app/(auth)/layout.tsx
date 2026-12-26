@@ -1,13 +1,10 @@
 'use client';
 import '@/styles/index.scss';
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
 import EmptyLayout from '@/containers/layouts/EmptyLayout';
 import { ReduxProvider, ThemeRegistry } from '@/providers';
 import Popups from '@/containers/Popups';
 import { useRouter } from 'next/navigation';
-
-const inter = Inter({ subsets: ['latin'] });
 
 // export const metadata: Metadata = {
 //     title: 'Create Next App',
