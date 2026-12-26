@@ -59,6 +59,39 @@ const MediaPage = async ({ page, topic, channel }: { page: number; topic?: strin
 
             <LiveNow />
 
+            {channels.length ? (
+                <section className={style.section} aria-labelledby="media-channels">
+                    <h2 id="media-channels" className={style.heading}>
+                        Нашы каналы
+                    </h2>
+                    <ul className={style.channels}>
+                        {channels.map((item) => (
+                            <li key={item._id} className={style.channel}>
+                                {item.avatar ? (
+                                    <img className={style.avatar} src={item.avatar} alt="" loading="lazy" />
+                                ) : (
+                                    <span className={style.avatar} aria-hidden="true" />
+                                )}
+                                <span className={style.channelText}>
+                                    <b>{item.title}</b>
+                                    <small>
+                                        {platformLabel(item.platform)} · {getMediaTopicLabel(item.topic)}
+                                    </small>
+                                    <span className={style.channelLinks}>
+                                        {item.platform === 'youtube' ? (
+                                            <Link href={buildHref({ channel: item._id })}>Відэа</Link>
+                                        ) : null}
+                                        <a href={item.url} target="_blank" rel="noopener noreferrer">
+                                            Адкрыць на {platformLabel(item.platform)} ↗
+                                        </a>
+                                    </span>
+                                </span>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+            ) : null}
+
             <section className={style.section} aria-labelledby="media-videos">
                 <h2 id="media-videos" className={style.heading}>
                     {activeChannel ? `Відэа канала «${activeChannel.title}»` : 'Відэа'}
@@ -122,39 +155,6 @@ const MediaPage = async ({ page, topic, channel }: { page: number; topic?: strin
                     </nav>
                 ) : null}
             </section>
-
-            {channels.length ? (
-                <section className={style.section} aria-labelledby="media-channels">
-                    <h2 id="media-channels" className={style.heading}>
-                        Нашы каналы
-                    </h2>
-                    <ul className={style.channels}>
-                        {channels.map((item) => (
-                            <li key={item._id} className={style.channel}>
-                                {item.avatar ? (
-                                    <img className={style.avatar} src={item.avatar} alt="" loading="lazy" />
-                                ) : (
-                                    <span className={style.avatar} aria-hidden="true" />
-                                )}
-                                <span className={style.channelText}>
-                                    <b>{item.title}</b>
-                                    <small>
-                                        {platformLabel(item.platform)} · {getMediaTopicLabel(item.topic)}
-                                    </small>
-                                    <span className={style.channelLinks}>
-                                        {item.platform === 'youtube' ? (
-                                            <Link href={buildHref({ channel: item._id })}>Відэа</Link>
-                                        ) : null}
-                                        <a href={item.url} target="_blank" rel="noopener noreferrer">
-                                            Адкрыць на {platformLabel(item.platform)} ↗
-                                        </a>
-                                    </span>
-                                </span>
-                            </li>
-                        ))}
-                    </ul>
-                </section>
-            ) : null}
 
             <p className={style.note}>
                 Відэа і трансляцыі вядуць удзельнікі супольнасці і выказваюць асабістую думку. Хочаце, каб ваш канал

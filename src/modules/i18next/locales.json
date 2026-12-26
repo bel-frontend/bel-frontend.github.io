@@ -440,7 +440,7 @@
             "media_viewers": "👁 {{count}}",
             "media_open_on": "Адкрыць на {{platform}}",
             "media_disclaimer": "Стрымы вядуць удзельнікі супольнасці і выказваюць асабістую думку.",
-            "media_nobody_live": "Зараз ніхто з нашых не стрыміць. Калі пачнецца трансляцыя, яна з'явіцца тут, а на панэлі задач загарыцца LIVE.",
+            "media_nobody_live": "— зараз ніхто з нашых не стрыміць",
             "media_all": "Усе відэа і стрымы →",
             "yes": "Так",
             "of_course": "Вядома"
@@ -946,7 +946,7 @@
             "media_viewers": "👁 {{count}}",
             "media_open_on": "Open on {{platform}}",
             "media_disclaimer": "Streams are run by community members and reflect their personal views.",
-            "media_nobody_live": "Nobody from our community is streaming right now. When a stream starts, it shows up here and LIVE lights up on the taskbar.",
+            "media_nobody_live": "— nobody from our community is streaming right now",
             "media_all": "All videos and streams →",
             "yes": "Yes",
             "of_course": "Of course"

@@ -16,8 +16,9 @@ export const LiveNow = () => {
     return (
         <section className={style.section} aria-labelledby="media-live">
             <h2 id="media-live" className={style.heading}>
-                {streams.length ? <span className={style.dot} aria-hidden="true" /> : null}{' '}
+                <span className={streams.length ? style.dot : style.dotOff} aria-hidden="true" />{' '}
                 {t('retro.media_live_title')}
+                {streams.length ? null : <span className={style.offline}>{t('retro.media_nobody_live')}</span>}
             </h2>
             {streams.length ? (
                 <div className={style.liveGrid}>
@@ -69,9 +70,7 @@ export const LiveNow = () => {
                         </article>
                     ))}
                 </div>
-            ) : (
-                <p className={style.offline}>{t('retro.media_nobody_live')}</p>
-            )}
+            ) : null}
         </section>
     );
 };

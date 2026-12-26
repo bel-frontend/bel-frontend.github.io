@@ -12,8 +12,9 @@
 
 .heading {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
+    gap: 4px 8px;
     margin: 0;
     color: var(--r-heading);
     font-size: 1.25rem;
@@ -34,13 +35,19 @@
     }
 }
 
+.dotOff {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--r-lo);
+}
+
+// «ніхто не стрыміць» — адзін радок побач з загалоўкам, каб не засланяць каналы
 .offline {
-    margin: 0;
-    padding: 12px 14px;
-    border-radius: var(--radius);
-    background: var(--r-pane);
-    box-shadow: var(--bv-field);
     color: var(--r-muted);
+    font-size: 14px;
+    font-weight: 400;
 }
 
 .grid,
