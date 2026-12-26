@@ -6,10 +6,13 @@ import { useRouter } from 'next/navigation';
 import { TagCloudItem } from '@/modules/artickles/types/article';
 import { useTranslation } from '@/modules/i18next';
 import { PixelIcon, Win, retro as r } from '@/components/Retro';
+import { SiteTree } from '@/components/SiteTree';
+import { SITE_TREE, SiteNode } from '@/constants/siteTree';
 
 import style from './home.module.scss';
 
 const TREE_TAGS = 12;
+const TREE_OPEN = ['root', 'articles'];
 
 interface ExplorerProps {
     tags: TagCloudItem[];
@@ -21,27 +24,74 @@ interface ExplorerProps {
     children: React.ReactNode;
 }
 
-export const tagHref = (tag: string) => `/?tags=${encodeURIComponent(tag)}#articles`;
+export const tagHref = (tag: string) =>
+    `/?tags=${encodeURIComponent(tag)}#articles`;
 
 /** Галоўнае акно: «C:\BEL-GEEK\Артыкулы» з дрэвам тэм, пошукам і спісам артыкулаў */
-export const Explorer = ({ tags, total, shown, lastDate, searchText, tagFilter, children }: ExplorerProps) => {
+export const Explorer = ({
+    tags,
+    total,
+    shown,
+    lastDate,
+    searchText,
+    tagFilter,
+    children,
+}: ExplorerProps) => {
     const { t } = useTranslation();
     const router = useRouter();
     const [query, setQuery] = React.useState(searchText || '');
-    const treeTags = [...tags].sort((a, b) => b.count - a.count).slice(0, TREE_TAGS);
+    // Дрэва: Bel-Geek → Артыкулы з тэмамі + усе раздзелы сайта з укладкамі (SITE_TREE)
+    const treeNodes = React.useMemo<SiteNode[]>(() => {
+        const treeTags = [...tags]
+            .sort((a, b) => b.count - a.count)
+            .slice(0, TREE_TAGS);
+        return [
+            {
+                id: 'root',
+                href: '/',
+                label: 'Bel-Geek',
+                icon: 'computer',
+                isActive: () => false,
+                children: [
+                    {
+                        id: 'articles',
+                        href: '/#articles',
+                        labelKey: 'nav.articles',
+                        icon: 'folder',
+                        count: total,
+                        isActive: () => !tagFilter && !searchText,
+                        children: treeTags.map(({ tag, count }) => ({
+                            id: `tag-${tag}`,
+                            href: tagHref(tag),
+                            label: `#${tag}`,
+                            icon: 'folder',
+                            count,
+                            isActive: () => tag === tagFilter,
+                        })),
+                    },
+                    // «Галоўная» — гэта сам корань дрэва
+                    ...SITE_TREE.filter((node) => node.href !== '/'),
+                ],
+            },
+        ];
+    }, [tags, total, tagFilter, searchText]);
 
     React.useEffect(() => setQuery(searchText || ''), [searchText]);
 
     const leaf = searchText
         ? `${t('nav.search')} «${searchText}»`
         : tagFilter
-          ? `#${tagFilter}`
-          : t('retro.all');
+        ? `#${tagFilter}`
+        : t('retro.all');
 
     const submit = (event: React.FormEvent) => {
         event.preventDefault();
         const text = query.trim();
-        router.push(text ? `/?searchText=${encodeURIComponent(text)}#articles` : '/#articles');
+        router.push(
+            text
+                ? `/?searchText=${encodeURIComponent(text)}#articles`
+                : '/#articles',
+        );
     };
 
     return (
@@ -63,15 +113,27 @@ export const Explorer = ({ tags, total, shown, lastDate, searchText, tagFilter, 
             }
             toolbar={
                 <>
-                    <button type="button" className={`${r.btn} ${r.btnSmall} ${style.retroOnly}`} onClick={() => router.back()}>
+                    <button
+                        type="button"
+                        className={`${r.btn} ${r.btnSmall} ${style.retroOnly}`}
+                        onClick={() => router.back()}
+                    >
                         ← {t('retro.back')}
                     </button>
-                    <Link className={`${r.btn} ${r.btnSmall} ${style.retroOnly}`} href="/">
+                    <Link
+                        className={`${r.btn} ${r.btnSmall} ${style.retroOnly}`}
+                        href="/"
+                    >
                         ↑ {t('retro.up')}
                     </Link>
-                    <span className={`${r.sep} ${style.hideM} ${style.retroOnly}`} aria-hidden="true" />
+                    <span
+                        className={`${r.sep} ${style.hideM} ${style.retroOnly}`}
+                        aria-hidden="true"
+                    />
                     <div className={`${style.address} ${style.retroOnly}`}>
-                        <span className={style.hideM}>{t('retro.address')}</span>
+                        <span className={style.hideM}>
+                            {t('retro.address')}
+                        </span>
                         <div className={`${r.sunken} ${style.addressField}`}>
                             <PixelIcon name="folder" />
                             <span>
@@ -79,7 +141,11 @@ export const Explorer = ({ tags, total, shown, lastDate, searchText, tagFilter, 
                             </span>
                         </div>
                     </div>
-                    <form className={style.search} role="search" onSubmit={submit}>
+                    <form
+                        className={style.search}
+                        role="search"
+                        onSubmit={submit}
+                    >
                         <input
                             className={r.input}
                             type="search"
@@ -88,7 +154,10 @@ export const Explorer = ({ tags, total, shown, lastDate, searchText, tagFilter, 
                             placeholder={t('nav.search_placeholder')}
                             aria-label={t('nav.search')}
                         />
-                        <button type="submit" className={`${r.btn} ${r.btnDefault} ${r.btnSmall}`}>
+                        <button
+                            type="submit"
+                            className={`${r.btn} ${r.btnDefault} ${r.btnSmall}`}
+                        >
                             {t('nav.search')}
                         </button>
                     </form>
@@ -102,65 +171,15 @@ export const Explorer = ({ tags, total, shown, lastDate, searchText, tagFilter, 
                 `🌐 ${t('retro.internet')}`,
             ].filter(Boolean)}
         >
-            <nav className={`${r.sunken} ${style.tree} ${style.retroOnly}`} aria-label={t('retro.tree')}>
-                <ul>
-                    <li>
-                        <Link href="/">
-                            <PixelIcon name="computer" />
-                            Bel-Geek
-                        </Link>
-                        <ul>
-                            <li>
-                                <Link href="/#articles" aria-current={!tagFilter && !searchText ? 'page' : undefined}>
-                                    <PixelIcon name="folder" />
-                                    {t('nav.articles')} <small>{total}</small>
-                                </Link>
-                                <ul>
-                                    {treeTags.map(({ tag, count }) => (
-                                        <li key={tag}>
-                                            <Link
-                                                href={tagHref(tag)}
-                                                aria-current={tag === tagFilter ? 'page' : undefined}
-                                            >
-                                                <PixelIcon name="folder" />#{tag} <small>{count}</small>
-                                            </Link>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </li>
-                            <li>
-                                <Link href="/lessons">
-                                    <PixelIcon name="cap" />
-                                    {t('nav.lessons')}
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/#projects">
-                                    <PixelIcon name="folder" />
-                                    {t('nav.projects')}
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/news">
-                                    <PixelIcon name="news" />
-                                    {t('nav.news')}
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/media">
-                                    <PixelIcon name="video" />
-                                    {t('nav.media')}
-                                </Link>
-                            </li>
-                            <li>
-                                <Link href="/games">
-                                    <PixelIcon name="gamepad" />
-                                    {t('nav.games')}
-                                </Link>
-                            </li>
-                        </ul>
-                    </li>
-                </ul>
+            <nav
+                className={`${r.sunken} ${style.tree} ${style.retroOnly}`}
+                aria-label={t('retro.tree')}
+            >
+                <SiteTree
+                    nodes={treeNodes}
+                    variant="tree"
+                    defaultOpen={TREE_OPEN}
+                />
             </nav>
             <div className={`${r.sunken} ${style.pane}`}>{children}</div>
         </Win>

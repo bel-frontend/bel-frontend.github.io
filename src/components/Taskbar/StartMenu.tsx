@@ -6,11 +6,9 @@ import { toggleDesignStyle, useDesignStyle } from '@/modules/design';
 import { useRouter } from 'next/navigation';
 import { useDispatch, useSelector } from 'react-redux';
 
-import {
-    SECTION_LINKS,
-    SUPPORT_URL,
-    isNavItemActive,
-} from '@/constants/navigation';
+import { SUPPORT_URL } from '@/constants/navigation';
+import { SITE_TREE } from '@/constants/siteTree';
+import { SiteTree } from '@/components/SiteTree';
 import { logoutAction, getCurrentUserSelector } from '@/modules/auth';
 import { checkPermission } from '@/utils/permissions';
 import { USER_ROLES } from '@/constants/users';
@@ -43,6 +41,22 @@ export const StartMenu = ({
     const dispatch = useDispatch();
     const menuRef = React.useRef<HTMLDivElement>(null);
     const [search, setSearch] = React.useState('');
+    // query бягучай старонкі (?category=…) — чытаем пры адкрыцці, без useSearchParams (ён патрабуе Suspense ва ўсім layout)
+    const [query, setQuery] = React.useState('');
+
+    React.useEffect(() => {
+        if (open) {
+            setQuery(window.location.search);
+        }
+    }, [open, pathname]);
+
+    const navigate = (event: React.MouseEvent<HTMLAnchorElement>) => {
+        if (!confirmLeave()) {
+            event.preventDefault();
+            return;
+        }
+        onClose();
+    };
 
     const currentUser: any = useSelector(getCurrentUserSelector);
     const isAdmin =
@@ -122,28 +136,17 @@ export const StartMenu = ({
                 </form>
 
                 <nav aria-label={t('nav.sections')}>
-                    {SECTION_LINKS.map((item) => (
-                        <Link
-                            key={item.href}
-                            href={item.href}
-                            className={style.item}
-                            aria-current={
-                                isNavItemActive(item, pathname)
-                                    ? 'page'
-                                    : undefined
-                            }
-                            onClick={(event) => {
-                                if (!confirmLeave()) {
-                                    event.preventDefault();
-                                    return;
-                                }
-                                onClose();
-                            }}
-                        >
-                            <PixelIcon name={item.icon} size={24} />
-                            {t(item.labelKey)}
-                        </Link>
-                    ))}
+                    {/* key: пры кожным адкрыцці дрэва пачынаецца з раскрытага раздзела бягучай старонкі */}
+                    <SiteTree
+                        key={open ? `open:${pathname}${query}` : 'closed'}
+                        nodes={SITE_TREE}
+                        variant="menu"
+                        search={query}
+                        iconSize={24}
+                        childIconSize={16}
+                        linkClassName={style.item}
+                        onNavigate={navigate}
+                    />
                 </nav>
 
                 <hr />
@@ -151,13 +154,7 @@ export const StartMenu = ({
                 <Link
                     className={style.item}
                     href={userIsAuth ? '/editor/add' : '/login'}
-                    onClick={(event) => {
-                        if (!confirmLeave()) {
-                            event.preventDefault();
-                            return;
-                        }
-                        onClose();
-                    }}
+                    onClick={navigate}
                 >
                     <PixelIcon name="pencil" size={24} />
                     {t('nav.write_article')}
@@ -167,13 +164,7 @@ export const StartMenu = ({
                         <Link
                             className={style.item}
                             href="/profile"
-                            onClick={(event) => {
-                                if (!confirmLeave()) {
-                                    event.preventDefault();
-                                    return;
-                                }
-                                onClose();
-                            }}
+                            onClick={navigate}
                         >
                             <PixelIcon name="user" size={24} />
                             {t('retro.profile')}
@@ -182,13 +173,7 @@ export const StartMenu = ({
                             <Link
                                 className={style.item}
                                 href="/admin"
-                                onClick={(event) => {
-                                    if (!confirmLeave()) {
-                                        event.preventDefault();
-                                        return;
-                                    }
-                                    onClose();
-                                }}
+                                onClick={navigate}
                             >
                                 <PixelIcon name="computer" size={24} />
                                 {t('retro.admin')}
@@ -199,13 +184,7 @@ export const StartMenu = ({
                     <Link
                         className={style.item}
                         href="/login"
-                        onClick={(event) => {
-                            if (!confirmLeave()) {
-                                event.preventDefault();
-                                return;
-                            }
-                            onClose();
-                        }}
+                        onClick={navigate}
                     >
                         <PixelIcon name="user" size={24} />
                         {t('header.menu.login')}
@@ -222,9 +201,17 @@ export const StartMenu = ({
                     <PixelIcon name="mine" size={24} />
                     {t('retro.saper_title')}
                 </button>
-                <button type="button" className={style.item} onClick={toggleDesignStyle}>
+                <button
+                    type="button"
+                    className={style.item}
+                    onClick={toggleDesignStyle}
+                >
                     <PixelIcon name="computer" size={24} />
-                    {t(design === 'classic' ? 'retro.design_to_retro' : 'retro.design_to_classic')}
+                    {t(
+                        design === 'classic'
+                            ? 'retro.design_to_retro'
+                            : 'retro.design_to_classic',
+                    )}
                 </button>
                 <a
                     className={style.item}

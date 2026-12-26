@@ -1,0 +1,125 @@
+/**
+ * Дрэва сайта для правадыра на галоўнай і для меню «Пуск».
+ *
+ * Тут нічога не дублюецца: першы ўзровень — раздзелы з `SECTION_LINKS`, укладкі бяруцца з рэестраў саміх раздзелаў
+ * (катэгорыі навін, тэмы відэа, табы гульняў, праекты, сацсеткі). Каб у дрэве з'явіўся новы раздзел ці таб,
+ * дастаткова дадаць яго ў адпаведны рэестр. Каб раздзел атрымаў укладкі, дадайце радок у `SECTION_CHILDREN`.
+ */
+import type { PixelIconName } from '@/components/Retro/icons';
+import {
+    DEFAULT_GAME_SECTION,
+    GAME_SECTIONS,
+    gameSectionHref,
+} from '@/modules/games/sections';
+import { MEDIA_TOPIC_LIST } from '@/modules/media/api';
+import { NEWS_CATEGORIES } from '@/modules/news/api';
+
+import {
+    ExternalLink,
+    PROJECT_LINKS,
+    SECTION_LINKS,
+    SOCIAL_LINKS,
+} from './navigation';
+
+export interface SiteNode {
+    /** Унікальны ключ (для стану «раскрыта») */
+    id: string;
+    href: string;
+    /** Ключ i18n або гатовы подпіс */
+    labelKey?: string;
+    label?: string;
+    icon: PixelIconName;
+    /** Лічба побач з назвай (колькасць артыкулаў і пад.) */
+    count?: number;
+    /** Знешні сайт — адкрываецца ў новай укладцы */
+    external?: boolean;
+    /** Статычная старонка па-за Next (урокі ў public/) — звычайная спасылка */
+    native?: boolean;
+    isActive?: (pathname: string, search: string) => boolean;
+    children?: SiteNode[];
+}
+
+/** Курсы раздзела «Урокі» (статычныя старонкі ў public/lessons) */
+export const LESSON_COURSES: SiteNode[] = [
+    {
+        id: 'lesson-aws-aif-c01',
+        label: 'AWS AI Practitioner',
+        href: '/lessons/aws/aif-c01',
+        icon: 'cap',
+        native: true,
+    },
+];
+
+const queryActive =
+    (path: string, key: string, value: string) =>
+    (pathname: string, search: string) =>
+        pathname === path && new URLSearchParams(search).get(key) === value;
+
+const externalNodes = (prefix: string, links: ExternalLink[]): SiteNode[] =>
+    links.map((link) => ({
+        id: `${prefix}-${link.key ?? link.label}`,
+        label: link.label,
+        href: link.href,
+        icon: link.icon ?? 'globe',
+        external: true,
+    }));
+
+/** Укладкі раздзелаў па іх `href` у SECTION_LINKS */
+const SECTION_CHILDREN: Record<string, SiteNode[]> = {
+    '/lessons': LESSON_COURSES,
+    '/#projects': externalNodes('project', PROJECT_LINKS),
+    '/news': NEWS_CATEGORIES.map(({ id, label }) => ({
+        id: `news-${id}`,
+        label,
+        href: `/news?category=${id}`,
+        icon: 'news',
+        isActive: queryActive('/news', 'category', id),
+    })),
+    '/media': MEDIA_TOPIC_LIST.map(({ id, label }) => ({
+        id: `media-${id}`,
+        label,
+        href: `/media?topic=${id}`,
+        icon: 'video',
+        isActive: queryActive('/media', 'topic', id),
+    })),
+    '/games': GAME_SECTIONS.map((section) => {
+        const href = gameSectionHref(section);
+        return {
+            id: `games-${section.id}`,
+            label: section.label,
+            href,
+            icon: 'gamepad',
+            // «Навіны» — гэта сам /games, таму для яго толькі дакладнае супадзенне
+            isActive: (pathname: string) =>
+                pathname === href ||
+                (section.id !== DEFAULT_GAME_SECTION.id &&
+                    pathname.startsWith(`${href}/`)),
+        };
+    }),
+    '/contacts': externalNodes('social', SOCIAL_LINKS),
+};
+
+/** Раздзелы сайта з укладкамі */
+export const SITE_TREE: SiteNode[] = SECTION_LINKS.map((item) => ({
+    id: item.href,
+    href: item.href,
+    labelKey: item.labelKey,
+    icon: item.icon,
+    isActive: item.isActive
+        ? (pathname: string) => item.isActive!(pathname)
+        : undefined,
+    children: SECTION_CHILDREN[item.href],
+}));
+
+/** Ці актыўны вузел або хто-небудзь з яго ўкладак */
+export const isNodeActive = (
+    node: SiteNode,
+    pathname: string,
+    search: string,
+): boolean =>
+    (node.isActive
+        ? node.isActive(pathname, search)
+        : pathname === node.href) ||
+    Boolean(
+        node.children?.some((child) => isNodeActive(child, pathname, search)),
+    );

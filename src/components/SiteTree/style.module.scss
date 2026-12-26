@@ -1,0 +1,135 @@
+// Дрэва раздзелаў: правадыр на галоўнай (.tree) і меню «Пуск» (.menu).
+// Рэльеф і радыусы — толькі праз зменныя (DS-R10).
+
+.root,
+.group {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.group {
+    padding-left: var(--tree-indent);
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    min-width: 0;
+}
+
+// :root — каб перабіць глабальныя стылі спасылак
+:root .root a.link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    color: var(--r-ink);
+    white-space: nowrap;
+    text-decoration: none;
+
+    &:hover,
+    &[aria-current='page'] {
+        background: var(--r-sel);
+        color: var(--r-sel-ink);
+
+        .count,
+        .out {
+            color: inherit;
+            opacity: 0.75;
+        }
+    }
+}
+
+.label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.count,
+.out {
+    color: var(--r-faint);
+    font-size: 0.9em;
+}
+
+.toggle {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--r-ink);
+    font: inherit;
+    cursor: pointer;
+}
+
+// ---------- Правадыр: [+]/[−] злева ----------
+.tree {
+    --tree-indent: 13px;
+    font-size: 12px;
+
+    .toggle,
+    .spacer {
+        width: 11px;
+        height: 11px;
+    }
+
+    .toggle {
+        border: 1px solid var(--r-lo);
+        background: var(--r-pane);
+        font: 700 10px/1 var(--font-ui);
+    }
+
+    :root & a.link {
+        padding: 1px 3px;
+    }
+}
+
+// ---------- «Пуск»: ▸/▾ справа, на ўсю вышыню пункта ----------
+.menu {
+    --tree-indent: 22px;
+
+    .spacer {
+        display: none;
+    }
+
+    .row {
+        gap: 0;
+    }
+
+    // пункт «Пуску» (клас ад бацькі) займае ўвесь радок, кнопка раскрыцця — справа
+    :root & a.link {
+        flex: 1;
+        width: auto;
+    }
+
+    .toggle {
+        order: 2;
+        align-self: stretch;
+        width: 32px;
+        font-size: 12px;
+
+        &:hover,
+        &:focus-visible {
+            background: var(--r-sel);
+            color: var(--r-sel-ink);
+            outline: none;
+        }
+    }
+
+    // укладкі — дробней за раздзелы
+    :root & .group a.link {
+        padding-top: 3px;
+        padding-bottom: 3px;
+        font-size: 12px;
+    }
+
+    .group {
+        margin: 1px 0 3px;
+        border-left: 1px dotted var(--r-lo);
+        margin-left: 20px;
+        padding-left: 0;
+    }
+}

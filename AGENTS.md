@@ -22,6 +22,18 @@
   (назва, лід, тэкст пустога стану) захоўваюцца ў рэестры, а не раскіданыя па JSX.
 - Бэкэнд не ведае пра выгляд: ён захоўвае даныя (напрыклад, `section` як просты slug), а фронт вырашае, як іх паказаць.
 
+## Навігацыя
+
+- Раздзелы сайта — `SECTION_LINKS` (`src/constants/navigation.ts`): «Пуск», футэр, дрэва.
+- Дрэва з укладкамі — `SITE_TREE` (`src/constants/siteTree.ts`). Укладкі не дублююцца, а бяруцца з рэестраў
+  раздзелаў (`NEWS_CATEGORIES`, `MEDIA_TOPIC_LIST`, `GAME_SECTIONS`, `PROJECT_LINKS`, `SOCIAL_LINKS`, `LESSON_COURSES`).
+  Новы раздзел ці таб з'яўляецца ў дрэве сам. Каб раздзел атрымаў укладкі, дадайце радок у `SECTION_CHILDREN`.
+- Адзін кампанент `SiteTree` (`src/components/SiteTree`) малюе і дрэва правадыра на галоўнай (`variant="tree"`, [+]/[−]),
+  і меню «Пуск» (`variant="menu"`, ▸/▾). Раздзел бягучай старонкі раскрываецца сам.
+- Значкі на стале — толькі галоўнае, спіс `DESKTOP_ICONS` у `Home/components/retro/DesktopIcons.tsx`.
+- `useSearchParams` у кампанентах layout (панэль задач, «Пуск») не выкарыстоўваць: ён патрабуе Suspense ва ўсім layout.
+  Query чытаецца з `window.location.search` пры адкрыцці меню.
+
 ## Гульні (`/games`)
 
 - Рэестр раздзелаў — `src/modules/games/sections.ts` (`GAME_SECTIONS`). Першы раздзел адкрываецца на `/games`,

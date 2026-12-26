@@ -125,41 +125,6 @@ $a: 'a:not(.MuiButtonBase-root)';
     align-self: stretch;
     padding: 6px 4px;
     overflow: auto;
-    font-size: 12px;
-
-    ul {
-        margin: 0;
-        padding-left: 14px;
-        list-style: none;
-    }
-
-    > ul {
-        padding-left: 2px;
-    }
-
-    #{$a} {
-        display: inline-flex;
-        align-items: center;
-        gap: 4px;
-        padding: 1px 3px;
-        color: var(--r-ink);
-        white-space: nowrap;
-        text-decoration: none;
-
-        &:hover,
-        &[aria-current='page'] {
-            background: var(--r-sel);
-            color: var(--r-sel-ink);
-
-            small {
-                color: #c0c0ff;
-            }
-        }
-    }
-
-    small {
-        color: var(--r-faint);
-    }
 }
 
 .pane {
