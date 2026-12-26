@@ -82,6 +82,8 @@ export const PROJECT_LINKS: ExternalLink[] = [
     { key: 'zaspa', label: 'Zaspa', href: 'https://zaspa.online', color: '#f59e0b', icon: 'bottle' },
     { key: 'composer', label: 'Composer', href: 'https://composer.bel-geek.com', color: '#8b5cf6', icon: 'pencil' },
     { key: 'passcv', label: 'PassCV', href: 'https://passcv.app', color: '#22c55e', icon: 'doc' },
+    // сайт сяброў з гульнявымі лакалізацыямі (ён жа першы ў «Гульні → Лакалізацыі»)
+    { key: 'belgames', label: 'Belarusian Games', href: 'https://belarusian.games', color: '#d42020', icon: 'gamepad' },
 ];
 
 export const SOCIAL_LINKS: ExternalLink[] = [
