@@ -162,17 +162,17 @@ $a: 'a:not(.MuiButtonBase-root)';
 // ---------- Першы экран ----------
 .hero {
     position: relative;
-    padding: 22px 24px 20px;
+    padding: 12px 18px;
     overflow: hidden;
     border-bottom: 1px solid var(--r-lo);
 
     &::after {
         content: '';
         position: absolute;
-        right: -30px;
-        top: -30px;
-        width: 230px;
-        height: 230px;
+        right: -24px;
+        top: -24px;
+        width: 140px;
+        height: 140px;
         background: repeating-linear-gradient(45deg, var(--r-hatch) 0 6px, transparent 6px 12px);
         transform: rotate(8deg);
         pointer-events: none;
@@ -182,7 +182,7 @@ $a: 'a:not(.MuiButtonBase-root)';
         position: relative;
         margin: 0;
         color: var(--r-heading);
-        font: 400 clamp(18px, 1.1vw + 11px, 28px) / 1.5 var(--font-pix);
+        font: 400 clamp(14px, 0.5vw + 11px, 19px) / 1.45 var(--font-pix);
         letter-spacing: 0;
 
         b {
@@ -193,10 +193,20 @@ $a: 'a:not(.MuiButtonBase-root)';
 
     p {
         position: relative;
-        max-width: 56ch;
-        margin: 10px 0 14px;
-        font-size: 14px;
+        max-width: 64ch;
+        margin: 4px 0 10px;
+        font-size: 13px;
+        text-wrap: pretty;
     }
+}
+
+// кнопкі і лічыльнікі ў адзін радок
+.heroBar {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
 }
 
 .blink {
@@ -220,17 +230,17 @@ $a: 'a:not(.MuiButtonBase-root)';
     position: relative;
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 16px;
+    gap: 6px;
 }
 
 .counter {
-    display: grid;
-    gap: 2px;
-    padding: 4px 8px;
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    padding: 3px 7px;
     background: #000;
     color: #00ff66;
-    font: 700 18px/1 var(--font-mono);
+    font: 700 14px/1.2 var(--font-mono);
     box-shadow: var(--bv-field);
 
     small {
@@ -625,7 +635,7 @@ $a: 'a:not(.MuiButtonBase-root)';
     }
 
     .hero {
-        padding: 16px 14px;
+        padding: 10px 12px;
     }
 
     .featured {
@@ -705,29 +715,29 @@ $a: 'a:not(.MuiButtonBase-root)';
     }
 
     .hero {
-        padding: 24px 28px;
+        padding: 14px 20px;
         border: 1px solid var(--color-border);
         border-radius: var(--radius);
         background: var(--r-pane);
 
         h1 {
-            font-size: 28px;
+            font-size: 22px;
         }
     }
 
     .counters {
-        gap: 12px;
+        gap: 8px;
     }
 
     .counter {
         display: flex;
         align-items: baseline;
-        gap: 6px;
-        padding: 6px 12px;
-        font-size: 16px;
+        gap: 5px;
+        padding: 3px 10px;
+        font-size: 15px;
 
         small {
-            font-size: 13px;
+            font-size: 12px;
         }
     }
 
@@ -873,11 +883,11 @@ $a: 'a:not(.MuiButtonBase-root)';
     }
 
     .counter {
-        padding: 8px 12px;
+        padding: 4px 10px;
         border-radius: var(--radius-sm);
         background: var(--color-bg-elevated);
         color: var(--color-primary);
-        font: 700 20px/1.1 var(--font-ui);
+        font: 700 16px/1.2 var(--font-ui);
         box-shadow: none;
 
         small {
@@ -935,10 +945,10 @@ $a: 'a:not(.MuiButtonBase-root)';
         }
 
         .hero {
-            padding: 18px 16px;
+            padding: 12px 14px;
 
             h1 {
-                font-size: 24px;
+                font-size: 19px;
             }
         }
 

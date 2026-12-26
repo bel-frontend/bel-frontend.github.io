@@ -20,7 +20,7 @@ const NewsFeed = async ({ page, category }: { page: number; category?: string })
                     {activeCategory ? `Коратка: ${getCategoryLabel(activeCategory)}` : 'Коратка'}
                 </h1>
                 <p className={styles.lead}>
-                    Кароткія пераказы тэх-навін з крыніцамі: тэхніка, софт і навука па-беларуску. Без палітыкі.
+                    Кароткія пераказы тэх-навін з крыніцамі: тэхніка, софт і навука па-беларуску.
                 </p>
             </header>
 

@@ -17,7 +17,7 @@ export function generateMetadata({ searchParams }: Props): Metadata {
     return {
         metadataBase: new URL(SITE_URL),
         title,
-        description: 'Свежыя навіны тэхналогій, софту, навукі і гульняў па-беларуску. Без палітыкі.',
+        description: 'Свежыя навіны тэхналогій, софту, навукі і гульняў па-беларуску.',
         alternates: { canonical: category ? `/news?category=${category}` : '/news' },
         openGraph: { title, type: 'website', url: '/news' },
     };

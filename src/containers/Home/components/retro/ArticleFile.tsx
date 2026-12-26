@@ -41,7 +41,13 @@ export const ArticleFile = ({ article }: { article: ArticleInterface }) => {
 
     return (
         <Link href={`/article/${id}`} className={style.file}>
-            <Thumb article={article} />
+            <Thumb article={article}>
+                {meta.isPinned ? (
+                    <span className={`${r.note} ${style.thumbTag}`} title={t('home.pinned_label')}>
+                        📌 <span className={style.hideM}>{t('home.pinned_label')}</span>
+                    </span>
+                ) : null}
+            </Thumb>
             <b>{meta.title}</b>
             <small>
                 {[meta.author, t('home.read_minutes', { count: getReadingMinutes(content) }), likes ? `♥ ${likes}` : null]

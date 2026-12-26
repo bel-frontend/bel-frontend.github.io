@@ -123,9 +123,14 @@ const Home = async ({
 
     const isFiltered = Boolean(searchText || tagsFilter) || Number(page) !== DEFAULT_PAGE_NUM;
 
-    // Галоўны артыкул: першы замацаваны, інакш апошні
-    const allArticles: ArticleInterface[] = [...(pinnedArticles || []), ...(articles || [])];
-    const featured = isFiltered ? undefined : allArticles[0];
+    // Галоўны артыкул — апошні па даце. Замацаваныя ідуць першымі ў агульным спісе (з пазнакай 📌)
+    // замацаваныя прыходзяць і асобным спісам, і ў агульным (з meta.isPinned) — збіраем без паўтораў
+    const pinned: ArticleInterface[] = [...(pinnedArticles || []), ...articles.filter((article) => article.meta?.isPinned)]
+        .filter((article, index, list) => list.findIndex((item) => item.id === article.id) === index);
+    const pinnedIds = new Set(pinned.map((article) => article.id));
+    const latest = articles.filter((article) => !pinnedIds.has(article.id));
+    const allArticles: ArticleInterface[] = [...pinned, ...latest];
+    const featured = isFiltered ? undefined : latest[0];
     const gridArticles = allArticles.filter((article) => article !== featured);
     const lastDate = articles[0]?.meta?.dateArticle;
 
@@ -153,7 +158,7 @@ const Home = async ({
                     )}
                     {featured ? (
                         <>
-                            <ViewHead title={featured.meta?.isPinned ? 'home.pinned_label' : 'retro.fresh'} />
+                            <ViewHead title="retro.fresh" />
                             <FeaturedFile article={featured} />
                         </>
                     ) : null}
