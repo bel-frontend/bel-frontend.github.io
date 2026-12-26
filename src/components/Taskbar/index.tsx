@@ -14,6 +14,7 @@ import { themeModeSelector, setThemeModeAction, getEffectiveThemeMode } from '@/
 import { guardLinkClick } from '@/modules/leaveGuard';
 import { toggleApp, useApps } from '@/modules/apps';
 import { toggleDesignStyle, useDesignStyle } from '@/modules/design';
+import { useLiveStreams } from '@/modules/media/live';
 import { StartMenu } from './StartMenu';
 import style from './style.module.scss';
 
@@ -36,6 +37,22 @@ const Clock = () => {
         <time className={style.clock} dateTime={now.toISOString()}>
             {pad(now.getHours())}:{pad(now.getMinutes())}
         </time>
+    );
+};
+
+/** «● LIVE», калі хтосьці з нашых стрымераў зараз у эфіры (дадзеныя — src/modules/media/live) */
+const LiveBadge = () => {
+    const { t } = useTranslation();
+    const streams = useLiveStreams();
+    if (!streams.length) {
+        return null;
+    }
+    const label = t('retro.media_live_tray', { names: streams.map((stream) => stream.channelTitle).join(', ') });
+    return (
+        <Link className={style.live} href="/#live" title={label} aria-label={label} onClick={guardLinkClick}>
+            <span aria-hidden="true" />
+            LIVE
+        </Link>
     );
 };
 
@@ -148,6 +165,7 @@ export const Taskbar = ({ userIsAuth }: { userIsAuth: boolean }) => {
                 </nav>
 
                 <div className={style.tray}>
+                    <LiveBadge />
                     <LanguageToggle className={style.lang} />
                     <ThemeButton />
                     <DesignButton />

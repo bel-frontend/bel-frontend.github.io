@@ -11,6 +11,7 @@ import { USER_ROLES } from '@/constants/users';
 import { UsersTab } from './components/UsersTab';
 import { ModerationTab } from './components/ModerationTab';
 import { NewsTab } from './components/NewsTab';
+import { MediaTab } from './components/MediaTab';
 
 export default function Admin() {
     const { t } = useTranslation();
@@ -46,6 +47,7 @@ export default function Admin() {
                     <Tab label={t('admin.tabs.users')} />
                     <Tab label={t('admin.tabs.moderation')} />
                     <Tab label={t('admin.tabs.news')} />
+                    <Tab label={t('admin.tabs.media')} />
                 </Tabs>
                 {tab === 0 ? (
                     <UsersTab
@@ -55,6 +57,7 @@ export default function Admin() {
                 ) : null}
                 {tab === 1 ? <ModerationTab /> : null}
                 {tab === 2 ? <NewsTab /> : null}
+                {tab === 3 ? <MediaTab /> : null}
             </Card>
         </Box>
     );

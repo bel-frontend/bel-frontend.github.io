@@ -149,3 +149,49 @@ apiRoutes.add(DELETE_NEWS_REQUEST, ({ id }: any = {}) => ({
 
 export const getAdminNewsStatsSelector = apiSelector(GET_ADMIN_NEWS_STATS_REQUEST);
 export const getAdminNewsSelector = apiSelector(GET_ADMIN_NEWS_REQUEST);
+
+// ---------- Відэа і стрымы (bf_backend: src/routes/media.ts) ----------
+export const GET_MEDIA_STATUS_REQUEST = `${modules}/GET_MEDIA_STATUS_REQUEST`;
+export const GET_MEDIA_CHANNELS_REQUEST = `${modules}/GET_MEDIA_CHANNELS_REQUEST`;
+export const ADD_MEDIA_CHANNEL_REQUEST = `${modules}/ADD_MEDIA_CHANNEL_REQUEST`;
+export const UPDATE_MEDIA_CHANNEL_REQUEST = `${modules}/UPDATE_MEDIA_CHANNEL_REQUEST`;
+export const DELETE_MEDIA_CHANNEL_REQUEST = `${modules}/DELETE_MEDIA_CHANNEL_REQUEST`;
+export const SYNC_MEDIA_CHANNEL_REQUEST = `${modules}/SYNC_MEDIA_CHANNEL_REQUEST`;
+export const GET_MEDIA_VIDEOS_REQUEST = `${modules}/GET_MEDIA_VIDEOS_REQUEST`;
+export const ADD_MEDIA_VIDEO_REQUEST = `${modules}/ADD_MEDIA_VIDEO_REQUEST`;
+export const UPDATE_MEDIA_VIDEO_REQUEST = `${modules}/UPDATE_MEDIA_VIDEO_REQUEST`;
+export const SYNC_MEDIA_REQUEST = `${modules}/SYNC_MEDIA_REQUEST`;
+
+export const getMediaStatusRequest = actionCreator(GET_MEDIA_STATUS_REQUEST);
+export const getMediaChannelsRequest = actionCreator(GET_MEDIA_CHANNELS_REQUEST);
+export const addMediaChannelRequest = actionCreator(ADD_MEDIA_CHANNEL_REQUEST);
+export const updateMediaChannelRequest = actionCreator(UPDATE_MEDIA_CHANNEL_REQUEST);
+export const deleteMediaChannelRequest = actionCreator(DELETE_MEDIA_CHANNEL_REQUEST);
+export const syncMediaChannelRequest = actionCreator(SYNC_MEDIA_CHANNEL_REQUEST);
+export const getMediaVideosRequest = actionCreator(GET_MEDIA_VIDEOS_REQUEST);
+export const addMediaVideoRequest = actionCreator(ADD_MEDIA_VIDEO_REQUEST);
+export const updateMediaVideoRequest = actionCreator(UPDATE_MEDIA_VIDEO_REQUEST);
+export const syncMediaRequest = actionCreator(SYNC_MEDIA_REQUEST);
+
+apiRoutes.add(GET_MEDIA_STATUS_REQUEST, () => ({ url: `/admin/media/status`, method: 'get' }));
+apiRoutes.add(GET_MEDIA_CHANNELS_REQUEST, () => ({ url: `/admin/media/channels`, method: 'get' }));
+apiRoutes.add(ADD_MEDIA_CHANNEL_REQUEST, (data: any = {}) => ({ url: `/admin/media/channels`, method: 'post', data }));
+apiRoutes.add(UPDATE_MEDIA_CHANNEL_REQUEST, ({ id, ...data }: any = {}) => ({
+    url: `/admin/media/channels/${id}`,
+    method: 'patch',
+    data,
+}));
+apiRoutes.add(DELETE_MEDIA_CHANNEL_REQUEST, ({ id }: any = {}) => ({ url: `/admin/media/channels/${id}`, method: 'delete' }));
+apiRoutes.add(SYNC_MEDIA_CHANNEL_REQUEST, ({ id }: any = {}) => ({ url: `/admin/media/channels/${id}/sync`, method: 'post' }));
+apiRoutes.add(GET_MEDIA_VIDEOS_REQUEST, (params: any = {}) => ({ url: `/admin/media/videos`, method: 'get', params }));
+apiRoutes.add(ADD_MEDIA_VIDEO_REQUEST, (data: any = {}) => ({ url: `/admin/media/videos`, method: 'post', data }));
+apiRoutes.add(UPDATE_MEDIA_VIDEO_REQUEST, ({ id, ...data }: any = {}) => ({
+    url: `/admin/media/videos/${id}`,
+    method: 'patch',
+    data,
+}));
+apiRoutes.add(SYNC_MEDIA_REQUEST, (data: any = { what: 'all' }) => ({ url: `/admin/media/sync`, method: 'post', data }));
+
+export const getMediaStatusSelector = apiSelector(GET_MEDIA_STATUS_REQUEST);
+export const getMediaChannelsSelector = apiSelector(GET_MEDIA_CHANNELS_REQUEST);
+export const getMediaVideosSelector = apiSelector(GET_MEDIA_VIDEOS_REQUEST);

@@ -765,24 +765,22 @@ $a: 'a:not(.MuiButtonBase-root)';
         padding: 8px 0 0;
     }
 
-    // бакавая калонка: спачатку навіны і тэмы, потым урокі, праекты, падтрымка, супольнасць
-    // (парадак дзяцей — у src/containers/Home/index.tsx)
-    .side {
-        > :nth-child(3) {
-            order: 1;
-        }
+    // бакавая калонка: эфір, навіны, гульні, тэмы, урокі, праекты, падтрымка, супольнасць
+    // (абгорткі — у src/containers/Home/index.tsx)
+    .sideTopics {
+        order: 1;
+    }
 
-        > :nth-child(4) {
-            order: 2;
-        }
+    .sideCourse {
+        order: 2;
+    }
 
-        > :nth-child(2) {
-            order: 3;
-        }
+    .sideProjects {
+        order: 3;
+    }
 
-        > :nth-child(n + 5) {
-            order: 4;
-        }
+    .sideRest {
+        order: 4;
     }
 
     // карткі артыкулаў: загаловак колерам спасылкі, як раней

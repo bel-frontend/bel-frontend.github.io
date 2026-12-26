@@ -22,6 +22,8 @@ import { EmptyNote, Explorer, ViewHead } from './components/retro/Explorer';
 import { Hero } from './components/retro/Hero';
 import { ArticleFile, FeaturedFile } from './components/retro/ArticleFile';
 import { Pager } from './components/retro/Pager';
+import { LiveWin } from './components/retro/LiveWin';
+import { GamesWin } from './components/retro/GamesWin';
 import {
     CommunityWin,
     CourseWin,
@@ -175,12 +177,25 @@ const Home = async ({
             </div>
 
             <div className={`${style.col} ${style.side}`}>
+                <LiveWin />
                 <LatestNews />
-                <ProjectsWin />
-                <TopicsWin tags={tags} />
-                <CourseWin />
-                <SupportWin />
-                <CommunityWin />
+                <GamesWin />
+                {/* абгорткі — каб «Класічны» выгляд мог змяніць парадак праз order */}
+                <div className={style.sideProjects}>
+                    <ProjectsWin />
+                </div>
+                <div className={style.sideTopics}>
+                    <TopicsWin tags={tags} />
+                </div>
+                <div className={style.sideCourse}>
+                    <CourseWin />
+                </div>
+                <div className={style.sideRest}>
+                    <SupportWin />
+                </div>
+                <div className={style.sideRest}>
+                    <CommunityWin />
+                </div>
             </div>
         </div>
     );

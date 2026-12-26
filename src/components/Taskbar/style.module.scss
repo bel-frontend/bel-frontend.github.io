@@ -124,6 +124,39 @@
     cursor: pointer;
 }
 
+// «● LIVE» у трэі
+.live {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 6px;
+    border-radius: var(--radius-sm);
+    background: #e11d48;
+    color: #fff;
+    font: 700 11px/18px var(--font-ui);
+    letter-spacing: 0.04em;
+    text-decoration: none;
+
+    span {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #fff;
+        animation: livePulse 1.6s ease-in-out infinite;
+    }
+
+    &:hover {
+        color: #fff;
+        filter: brightness(1.1);
+    }
+}
+
+@keyframes livePulse {
+    50% {
+        opacity: 0.3;
+    }
+}
+
 .clock {
     min-width: 34px;
     text-align: right;
