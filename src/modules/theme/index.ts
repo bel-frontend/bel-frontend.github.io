@@ -8,7 +8,7 @@ interface ThemeState {
 
 const THEME_STORAGE_KEY = 'theme-mode';
 
-// Цёмная тэма — па змаўчанні (REQUIREMENTS.md, GEN-4)
+// Светлая тэма — па змаўчанні (GEN-4, src/containers/layouts/SPEC.md)
 export const DEFAULT_THEME_MODE: ThemeMode = 'light';
 
 const getInitialThemeMode = (): ThemeMode => {

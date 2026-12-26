@@ -459,6 +459,7 @@ export const lightTheme = buildTheme('light');
 export const getTheme = (mode: Mode) =>
     mode === 'dark' ? darkTheme : lightTheme;
 
-// Цёмная тэма — па змаўчанні (REQUIREMENTS.md, GEN-4)
+// Экспарт па змаўчанні — цёмная MUI-тэма для старых імпартаў. Рэжым па змаўчанні — светлы:
+// DEFAULT_THEME_MODE у modules/theme (GEN-4, src/containers/layouts/SPEC.md)
 const theme = darkTheme;
 export default theme;

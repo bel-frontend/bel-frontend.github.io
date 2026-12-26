@@ -70,7 +70,7 @@ export const designShadows = Object.freeze({
     cardDarkLg: '6px 6px 0 rgba(0, 0, 0, .45)',
 });
 
-/** Брэнд-колеры праектаў і платформаў (REQUIREMENTS.md, DS-4) */
+/** Брэнд-колеры праектаў і платформаў (DS-4, src/styles/SPEC.md) */
 export const designBrandColors = Object.freeze({
     goman: ['#10b981', '#0ea5e9'],
     dnd: ['#f97316', '#ef4444'],

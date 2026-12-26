@@ -35,10 +35,5 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/deploym
 
 ## Урокі
 
-Каталог: `/lessons`. Першы ўрок: `/lessons/aws/aif-c01`.
-Матэрыялы AWS знаходзяцца ў `public/lessons/aws/aif-c01/` і перанесены з
-`lessons/RAG/AWS_lessons/aif-c01-study`. Лакальны неабавязковы `data_udemy.js`
-не публікуецца. Для абнаўлення скапіруй публічныя файлы ўрока, захаваўшы
-`base`, апісанне і спасылку на каталог у `index.html`.
-Новыя ўрокі дадавай у `public/lessons/<тэма>/<урок>/` і ў каталог
-`src/app/(non-auth)/lessons/page.tsx`; для чыстага адраса дадай rewrite у `next.config.js`.
+Як дадаць ці абнавіць урок — `src/app/(non-auth)/lessons/SPEC.md`.
+Правілы і спекі праекта — `AGENTS.md` і `SPEC.md` у корані.
