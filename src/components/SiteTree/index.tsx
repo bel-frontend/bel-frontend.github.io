@@ -24,6 +24,8 @@ interface SiteTreeProps {
     linkClassName?: string;
     /** Выклікаецца пры пераходзе па ўнутранай спасылцы (закрыць меню, спытаць пра незахаванае) */
     onNavigate?: (event: React.MouseEvent<HTMLAnchorElement>) => void;
+    /** Акардэон: адкрыццё групы згортвае суседнія (у «Пуску», каб меню змяшчалася на экране) */
+    accordion?: boolean;
 }
 
 const collectActive = (
@@ -47,6 +49,7 @@ export const SiteTree = ({
     childIconSize = iconSize,
     linkClassName,
     onNavigate,
+    accordion = false,
 }: SiteTreeProps) => {
     const { t } = useTranslation();
     const pathname = usePathname() ?? '/';
@@ -58,14 +61,17 @@ export const SiteTree = ({
             ]),
     );
 
-    const toggle = (id: string) =>
+    const toggle = (id: string, siblings: SiteNode[]) =>
         setOpen((prev) => {
             const next = new Set(prev);
             if (next.has(id)) {
                 next.delete(id);
-            } else {
-                next.add(id);
+                return next;
             }
+            if (accordion) {
+                siblings.forEach((node) => next.delete(node.id));
+            }
+            next.add(id);
             return next;
         });
 
@@ -147,7 +153,7 @@ export const SiteTree = ({
                                         ? t('retro.tree_close')
                                         : t('retro.tree_open')
                                 }: ${label}`}
-                                onClick={() => toggle(node.id)}
+                                onClick={() => toggle(node.id, list)}
                             >
                                 <span aria-hidden="true">
                                     {variant === 'tree'

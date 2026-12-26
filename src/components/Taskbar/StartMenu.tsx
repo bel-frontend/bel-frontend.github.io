@@ -141,6 +141,7 @@ export const StartMenu = ({
                         key={open ? `open:${pathname}${query}` : 'closed'}
                         nodes={SITE_TREE}
                         variant="menu"
+                        accordion
                         search={query}
                         iconSize={24}
                         childIconSize={16}
