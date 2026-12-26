@@ -3,6 +3,8 @@ import { PIXEL_ICONS, PIXEL_PALETTE, PixelIconName } from './icons';
 
 type IconPaths = { fill: string; d: string }[];
 
+const EDGE = 'edge';
+
 const cache = new Map<PixelIconName, IconPaths>();
 
 /** Адзін <path> на колер: значна менш вузлоў, чым <rect> на кожны піксель */
@@ -11,15 +13,26 @@ const pathsFor = (name: PixelIconName): IconPaths => {
     if (cached) {
         return cached;
     }
+    const rows = PIXEL_ICONS[name];
+    const filled = (x: number, y: number) => Boolean(PIXEL_PALETTE[rows[y]?.[x] ?? ' ']);
     const byColor: Record<string, string> = {};
-    PIXEL_ICONS[name].forEach((row, y) => {
+    rows.forEach((row, y) => {
         row.split('').forEach((ch, x) => {
-            if (PIXEL_PALETTE[ch]) {
-                byColor[ch] = `${byColor[ch] || ''}M${x} ${y + 1}h1v1h-1z`;
+            if (!PIXEL_PALETTE[ch]) {
+                return;
             }
+            // чорны контур па краі значка — асобны колер, каб на цёмным фоне ён быў светлым
+            const key =
+                ch === 'k' && !(filled(x - 1, y) && filled(x + 1, y) && filled(x, y - 1) && filled(x, y + 1))
+                    ? EDGE
+                    : ch;
+            byColor[key] = `${byColor[key] || ''}M${x} ${y + 1}h1v1h-1z`;
         });
     });
-    const paths = Object.entries(byColor).map(([ch, d]) => ({ fill: PIXEL_PALETTE[ch], d }));
+    const paths = Object.entries(byColor).map(([key, d]) => ({
+        fill: key === EDGE ? 'var(--px-edge, #000)' : PIXEL_PALETTE[key],
+        d,
+    }));
     cache.set(name, paths);
     return paths;
 };

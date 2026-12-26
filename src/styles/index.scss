@@ -31,6 +31,8 @@
     --r-note: #34311f;
     --r-hatch: rgba(140, 180, 255, 0.07);
     --taskbar: 40px;
+    // контур піксельных значкоў (PixelIcon): на цёмным фоне — светлы
+    --px-edge: #c9cdd6;
 
     // ---- старыя токены (для старонак унутры вокнаў) ----
     --color-primary: #8cb6ff;
@@ -88,6 +90,7 @@
 
 body.light-mode {
     color-scheme: light;
+    --px-edge: #000000;
 
     // ---- рэтра: класічная схема ----
     --r-desk: #008080;
@@ -537,6 +540,14 @@ span {
     svg {
         display: block;
     }
+}
+
+// на цёмных схемах утоплены квадрат амаль не бачны — дадаем светлую рамку
+body:not(.light-mode) .r-check {
+    background: #0e0f13;
+    box-shadow:
+        inset 0 0 0 1px var(--r-muted),
+        inset 1px 1px 0 1px rgba(0, 0, 0, 0.6);
 }
 
 .Mui-disabled .r-check {
