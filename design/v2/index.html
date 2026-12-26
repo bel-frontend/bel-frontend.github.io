@@ -35,41 +35,17 @@
     <symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 21V4h11l-2 4 2 4H5"/></symbol>
 </svg>
 
-<!-- Бягучы радок навін -->
-<div class="ticker">
-    <div class="wrap">
-        <a class="ticker-label" href="#news"><span class="live"></span>Наўпрост</a>
-        <div class="ticker-track">
-            <div class="ticker-move">
-                <span><b>Тэхніка</b>Apple прадставіла MacBook Pro з чыпам M5 Max</span>
-                <span><b>Гульні</b>NVIDIA выпусціла драйвер з падтрымкай DLSS 5</span>
-                <span><b>Софт</b>Linux 6.20: новы планавальнік і хутчэйшы Btrfs</span>
-                <span><b>Навука</b>Астраномы знайшлі ваду ў атмасферы экзапланеты</span>
-                <span><b>ШІ</b>OpenAI абнавіла API для галасавых агентаў</span>
-                <span><b class="tk-live">● Эфір</b>yan_codes стрыміць «Rust з нуля» на Twitch</span>
-                <span><b>Тэхніка</b>Apple прадставіла MacBook Pro з чыпам M5 Max</span>
-                <span><b>Гульні</b>NVIDIA выпусціла драйвер з падтрымкай DLSS 5</span>
-                <span><b>Софт</b>Linux 6.20: новы планавальнік і хутчэйшы Btrfs</span>
-                <span><b>Навука</b>Астраномы знайшлі ваду ў атмасферы экзапланеты</span>
-                <span><b>ШІ</b>OpenAI абнавіла API для галасавых агентаў</span>
-                <span><b class="tk-live">● Эфір</b>yan_codes стрыміць «Rust з нуля» на Twitch</span>
-            </div>
-        </div>
-    </div>
-</div>
-
 <!-- Шапка -->
 <header class="header">
     <div class="wrap">
         <a class="logo" href="#home"><span class="logo-mark">BG</span>Bel-Geek</a>
         <nav class="nav">
             <a href="#home" data-nav="home">Артыкулы</a>
-            <a href="#news" data-nav="news">Навіны<span class="badge"></span></a>
             <a href="#lessons" data-nav="lessons">Урокі</a>
             <a href="#projects" data-nav="projects">Праекты</a>
             <a href="#media" data-nav="media">Відэа<span class="badge live-dot"></span></a>
         </nav>
-        <div class="search"><svg class="icon"><use href="#i-search"/></svg><span class="ph">Пошук артыкулаў і навін</span><kbd>⌘K</kbd></div>
+        <div class="search"><svg class="icon"><use href="#i-search"/></svg><span class="ph">Пошук артыкулаў</span><kbd>⌘K</kbd></div>
         <span class="spacer m-only"></span>
         <div class="lang d-only"><span class="on">BE</span><span>EN</span></div>
         <button class="icon-btn m-only" data-menu aria-label="Раздзелы"><svg class="icon"><use href="#i-menu"/></svg></button>
@@ -90,7 +66,7 @@
                     <h1>Пішам пра тэхналогіі <span class="grad">на роднай мове</span></h1>
                 </div>
                 <div class="hero-side">
-                    <p>Артыкулы ад супольнасці, свежыя тэх-навіны без палітыкі, бясплатныя курсы і нашы праекты.</p>
+                    <p>Блог супольнасці: артыкулы аўтараў, бясплатныя курсы, нашы праекты і стрымы.</p>
                     <div class="hero-cta">
                         <a class="btn btn-brand btn-lg" href="#article">Чытаць артыкулы</a>
                         <a class="btn btn-ghost btn-lg" href="#editor"><svg class="icon"><use href="#i-plus"/></svg>Стаць аўтарам</a>
@@ -107,7 +83,7 @@
             <div class="stats reveal">
                 <div class="stat"><b data-count="1240">1 240</b><span>артыкулаў</span></div>
                 <div class="stat"><b data-count="186">186</b><span>аўтараў</span></div>
-                <div class="stat"><b data-count="420">420</b><span>навін за тыдзень</span></div>
+                <div class="stat"><b data-count="6">6</b><span>праектаў</span></div>
                 <div class="stat"><b data-count="2400" data-suffix="+">2 400+</b><span>у Telegram</span></div>
             </div>
         </div>
@@ -127,14 +103,13 @@
             </a>
 
             <aside class="tile news-tile">
-                <div class="tile-head"><h3><span class="live"></span>Навіны дня</h3><a href="#news">Усе →</a></div>
-                <a class="news-item" href="#news"><b>Apple прадставіла MacBook Pro з чыпам M5 Max <span class="new-badge">NEW</span></b><span>Тэхніка · 12 хвілін таму</span></a>
-                <a class="news-item" href="#news"><b>NVIDIA выпусціла драйвер з падтрымкай DLSS 5</b><span>Гульні · 2 гадзіны таму</span></a>
-                <a class="news-item" href="#news"><b>Linux 6.20: новы планавальнік і хутчэйшы Btrfs</b><span>Софт · 4 гадзіны таму</span></a>
-                <a class="news-item" href="#news"><b>Астраномы знайшлі ваду ў атмасферы экзапланеты</b><span>Навука · 6 гадзін таму</span></a>
-                <a class="news-item" href="#news"><b>Rust 1.95: асінхронныя замыканні стабілізаваныя</b><span>Праграмаванне · учора</span></a>
-                <a class="news-item" href="#news"><b>Samsung паказаў гнуткі экран, які складаецца ўтрая</b><span>Тэхніка · учора</span></a>
-                <a class="btn btn-ghost news-all" href="#news">Уся стужка навін <svg class="icon"><use href="#i-arrow"/></svg></a>
+                <div class="tile-head"><h3>💬 Абмяркоўваюць</h3><a href="#articles">Усе артыкулы →</a></div>
+                <a class="news-item" href="#article"><b>Чаму я вярнуўся з Kubernetes на адзін VPS</b><span>Дзяніс Шыла · 💬 41 · апошні каментар 8 хв таму</span></a>
+                <a class="news-item" href="#article"><b>Лакальныя LLM у 2026: што запусціць на ноўтбуку</b><span>Алесь Каваль · 💬 24 · 20 хв таму</span></a>
+                <a class="news-item" href="#article"><b>Як мы перакладалі інтэрфейс Linux Mint на беларускую</b><span>Ганна Мароз · 💬 19 · 1 гадз. таму</span></a>
+                <a class="news-item" href="#article"><b>React 20: што змянілася ў серверных кампанентах</b><span>Марына Лапіцкая · 💬 12 · 3 гадз. таму</span></a>
+                <a class="news-item" href="#article"><b>Мой першы pull request у open source</b><span>Ян Бохан · 💬 9 · учора</span></a>
+                <a class="btn btn-ghost news-all" href="#editor">Напісаць свой артыкул <svg class="icon"><use href="#i-arrow"/></svg></a>
             </aside>
 
             <div class="m-rail bento-pair">
@@ -284,17 +259,20 @@
             </div>
         </section>
 
-        <!-- Тэх-навіны -->
+        <!-- Коратка: невялікі дадатак, не галоўная частка сайта -->
         <section class="section reveal">
-            <div class="section-head">
-                <div><h2>Тэх-навіны</h2><p>Абнаўляецца кожныя 3 гадзіны · без палітыкі</p></div>
-                <a class="btn btn-ghost" href="#news">Уся стужка <svg class="icon"><use href="#i-arrow"/></svg></a>
-            </div>
-            <div class="rail news-rail">
-                <a class="tile spot mini" href="#news"><div class="cover g-react"></div><div class="mini-body"><span class="chip">Тэхніка</span><b>Samsung паказаў гнуткі экран, які складаецца ўтрая</b><span class="muted small">The Verge · 1 гадз.</span></div></a>
-                <a class="tile spot mini" href="#news"><div class="cover g-k8s"></div><div class="mini-body"><span class="chip teal">Навука</span><b>Новы акумулятар зараджаецца да 80% за 6 хвілін</b><span class="muted small">Phys.org · 3 гадз.</span></div></a>
-                <a class="tile spot mini" href="#news"><div class="cover g-rust"></div><div class="mini-body"><span class="chip amber">Гульні</span><b>Valve адкрыла папярэднія заказы на новы Steam Deck</b><span class="muted small">PC Gamer · 5 гадз.</span></div></a>
-                <a class="tile spot mini" href="#news"><div class="cover g-ai"></div><div class="mini-body"><span class="chip teal">Софт</span><b>Firefox атрымаў убудаванага лакальнага ШІ-памочніка</b><span class="muted small">Engadget · 7 гадз.</span></div></a>
+            <div class="tile brief">
+                <div class="brief-head">
+                    <h3>⚡ Коратка</h3>
+                    <p class="muted small">Некалькі радкоў пра тое, што адбылося ў тэхналогіях. З крыніцай на кожнай нататцы.</p>
+                    <a href="#news">Усе нататкі →</a>
+                </div>
+                <div class="brief-list">
+                    <a href="#news"><b>Samsung паказаў гнуткі экран, які складаецца ўтрая</b><span>Тэхніка · The Verge</span></a>
+                    <a href="#news"><b>Новы акумулятар зараджаецца да 80% за 6 хвілін</b><span>Навука · Phys.org</span></a>
+                    <a href="#news"><b>Valve адкрыла папярэднія заказы на новы Steam Deck</b><span>Гульні · PC Gamer</span></a>
+                    <a href="#news"><b>Firefox атрымаў убудаванага лакальнага ШІ-памочніка</b><span>Софт · Engadget</span></a>
+                </div>
             </div>
         </section>
 
@@ -304,11 +282,11 @@
                 <div class="tile cta-big">
                     <span class="chip glass">Рассылка</span>
                     <h2>Лепшае за тыдзень — на пошту</h2>
-                    <p>Адзін ліст у нядзелю: тры артыкулы і пяць навін. Без спаму.</p>
+                    <p>Адзін ліст у нядзелю: лепшыя артыкулы тыдня і што новага ў праектах. Без спаму.</p>
                     <div class="cta-form"><span>you@example.com</span><b>Падпісацца</b></div>
                 </div>
                 <div class="socials">
-                    <a class="tile spot lift social" href="#"><span class="ic" style="background:#229ed9">TG</span><b>Telegram</b><span class="muted small">Канал з навінамі і новымі артыкуламі</span></a>
+                    <a class="tile spot lift social" href="#"><span class="ic" style="background:#229ed9">TG</span><b>Telegram</b><span class="muted small">Новыя артыкулы і анонсы</span></a>
                     <a class="tile spot lift social" href="#"><span class="ic" style="background:#5865f2">DC</span><b>Discord</b><span class="muted small">Чат супольнасці і прымаўкавы бот</span></a>
                     <a class="tile spot lift social" href="#"><span class="ic" style="background:#0a66c2">in</span><b>LinkedIn</b><span class="muted small">Група для прафесійных кантактаў</span></a>
                     <a class="tile spot lift social" href="#"><span class="ic" style="background:#1f2328">GH</span><b>GitHub</b><span class="muted small">Код сайта і паведамленні пра памылкі</span></a>
@@ -324,9 +302,9 @@
 <main class="page" id="news">
     <div class="wrap">
         <header class="page-head">
-            <span class="eyebrow"><span class="live"></span>Абноўлена 12 хвілін таму</span>
-            <h1>Навіны тэхналогій</h1>
-            <p>Кароткія навіны са свету тэхнікі, софту і навукі па-беларуску. Без палітыкі. На сайце — апошнія 3 дні.</p>
+            <span class="eyebrow">Дадатак да блога</span>
+            <h1>Коратка</h1>
+            <p>Кароткія пераказы цікавага са свету тэхнікі, софту і навукі, з крыніцай на кожнай нататцы. Без палітыкі. Падрабязна мы пішам у <a href="#articles" style="color:var(--brand)">артыкулах</a>.</p>
         </header>
         <div class="rail cats">
             <span class="pill on">Усе</span><span class="pill">Тэхніка</span><span class="pill">Софт</span><span class="pill">Праграмаванне</span><span class="pill">Навука</span><span class="pill">Гульні</span><span class="pill">Кіно</span><span class="pill">Кампаніі</span><span class="pill">Зніжкі</span>
@@ -630,7 +608,7 @@
         <header class="page-head"><h1>Кантакты</h1><p>Пішыце нам, далучайцеся да супольнасці або паведамляйце пра памылкі на сайце.</p></header>
         <div class="contact-grid reveal">
             <a class="tile spot lift contact" href="#"><span class="ic" style="background:#0081c5">@</span><b>Email</b><span class="muted small">Пытанні, супрацоўніцтва, рэклама</span></a>
-            <a class="tile spot lift contact" href="#"><span class="ic" style="background:#229ed9">TG</span><b>Telegram</b><span class="muted small">@bel_frontend — навіны і артыкулы</span></a>
+            <a class="tile spot lift contact" href="#"><span class="ic" style="background:#229ed9">TG</span><b>Telegram</b><span class="muted small">@bel_frontend — артыкулы і анонсы</span></a>
             <a class="tile spot lift contact" href="#"><span class="ic" style="background:#fd6600">RSS</span><b>RSS</b><span class="muted small">Падпішыцеся ў любым чытальніку</span></a>
             <a class="tile spot lift contact" href="#"><span class="ic" style="background:#0a66c2">in</span><b>LinkedIn</b><span class="muted small">Група для прафесійных кантактаў</span></a>
             <a class="tile spot lift contact" href="#"><span class="ic" style="background:#1f2328">GH</span><b>GitHub</b><span class="muted small">Тэхнічныя памылкі і заўвагі — сюды</span></a>
@@ -647,7 +625,7 @@
             <div><h1>Марына Лапіцкая</h1><div class="muted">marina@example.com · аўтар з 2024 года</div></div>
             <div class="pstats"><div><b>14</b><span class="muted small">артыкулаў</span></div><div><b>1 120</b><span class="muted small">лайкаў</span></div><div><b>3</b><span class="muted small">чарнавікі</span></div></div>
         </section>
-        <div class="tile settings-row"><div><b>Падпіска на навіны</b><div class="muted small">Атрымліваць дайджэст тэх-навін на пошту</div></div><span class="switch"></span></div>
+        <div class="tile settings-row"><div><b>Рассылка «Лепшае за тыдзень»</b><div class="muted small">Адзін ліст у нядзелю з лепшымі артыкуламі</div></div><span class="switch"></span></div>
         <div class="tabs-line"><span class="on">Мае артыкулы</span><span>Чарнавікі · 3</span><span>Закладкі</span></div>
         <div class="row-list">
             <div class="row-item"><div><b>React 20: што змянілася ў серверных кампанентах</b><div class="muted small">Апублікавана 12 снежня · ♥ 86 · 💬 12</div></div><span class="chip teal d-col">Апублікавана</span><a class="btn btn-ghost" href="#editor">Рэдагаваць</a></div>
@@ -772,7 +750,7 @@ const useStore = create((set) => ({
                 <span class="muted small" style="max-width:36ch">Тэхналогіі і навука на беларускай мове. Адкрытая пляцоўка для аўтараў.</span>
                 <div class="lang" style="justify-self:start"><span class="on">BE</span><span>EN</span></div>
             </div>
-            <div><h4>Раздзелы</h4><ul><li><a href="#home">Артыкулы</a></li><li><a href="#news">Навіны</a></li><li><a href="#lessons">Урокі</a></li><li><a href="#media">Відэа і стрымы</a></li><li><a href="#projects">Праекты</a></li><li><a href="#editor">Стаць аўтарам</a></li></ul></div>
+            <div><h4>Раздзелы</h4><ul><li><a href="#home">Артыкулы</a></li><li><a href="#lessons">Урокі</a></li><li><a href="#media">Відэа і стрымы</a></li><li><a href="#projects">Праекты</a></li><li><a href="#news">Коратка</a></li><li><a href="#editor">Стаць аўтарам</a></li></ul></div>
             <div><h4>Праекты</h4><ul><li><a href="#projects">Goman</a></li><li><a href="#projects">DnD</a></li><li><a href="#projects">Zaspa</a></li><li><a href="#projects">Composer</a></li><li><a href="#projects">PassCV</a></li></ul></div>
             <div><h4>Супольнасць</h4><ul><li><a href="#">Telegram</a></li><li><a href="#">Discord</a></li><li><a href="#">LinkedIn</a></li><li><a href="#">GitHub</a></li><li><a href="#media">YouTube</a></li><li><a href="#media">Twitch</a></li><li><a href="#">RSS</a></li><li><a href="#contacts">Кантакты</a></li></ul></div>
         </div>
@@ -784,10 +762,10 @@ const useStore = create((set) => ({
 <nav class="menu-sheet" aria-label="Раздзелы">
     <b>Раздзелы</b>
     <a href="#home"><span>📰</span>Артыкулы</a>
-    <a href="#news"><span>⚡</span>Навіны</a>
     <a href="#lessons"><span>🎓</span>Урокі</a>
     <a href="#media"><span>▶️</span>Відэа і стрымы<i class="live red"></i></a>
     <a href="#projects"><span>🧩</span>Праекты</a>
+    <a href="#news"><span>⚡</span>Коратка</a>
     <a href="#contacts"><span>✉️</span>Кантакты</a>
     <div class="row"><div class="lang"><span class="on">BE</span><span>EN</span></div><a class="btn btn-primary" href="#editor" style="flex:1">Напісаць артыкул</a></div>
 </nav>
@@ -795,9 +773,9 @@ const useStore = create((set) => ({
 <!-- Мабільная ніжняя панэль -->
 <nav class="tabbar">
     <a href="#home" data-nav="home"><svg class="icon"><use href="#i-home"/></svg>Галоўная</a>
-    <a href="#news" data-nav="news"><svg class="icon"><use href="#i-news"/></svg>Навіны<span class="nb">5</span></a>
-    <a href="#editor" data-nav="editor"><svg class="icon"><use href="#i-plus"/></svg>Напісаць</a>
     <a href="#lessons" data-nav="lessons"><svg class="icon"><use href="#i-learn"/></svg>Урокі</a>
+    <a href="#editor" data-nav="editor"><svg class="icon"><use href="#i-plus"/></svg>Напісаць</a>
+    <a href="#media" data-nav="media"><svg class="icon"><use href="#i-play"/></svg>Відэа<span class="nb live-nb"></span></a>
     <a href="#profile" data-nav="profile"><svg class="icon"><use href="#i-user"/></svg>Я</a>
 </nav>
 
@@ -809,7 +787,7 @@ const useStore = create((set) => ({
 
 <!-- Пераключальнік старонак макета -->
 <nav class="proto">
-    <a href="#home">Галоўная</a><a href="#news">Навіны</a><a href="#article">Артыкул</a><a href="#projects">Праекты</a><a href="#media">Відэа</a><a href="#lessons">Урокі</a><a href="#contacts">Кантакты</a><a href="#profile">Профіль</a><a href="#editor">Рэдактар</a><a href="#login">Уваход</a>
+    <a href="#home">Галоўная</a><a href="#news">Коратка</a><a href="#article">Артыкул</a><a href="#projects">Праекты</a><a href="#media">Відэа</a><a href="#lessons">Урокі</a><a href="#contacts">Кантакты</a><a href="#profile">Профіль</a><a href="#editor">Рэдактар</a><a href="#login">Уваход</a>
 </nav>
 
 <script src="app.js"></script>

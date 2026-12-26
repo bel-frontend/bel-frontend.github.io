@@ -80,7 +80,7 @@
 | Артыкулы | `articles.moderate`, `articles.pin`, `articles.hide`, `articles.edit_any`, `tags.manage` |
 | Каментары | `comments.moderate`, `comments.delete` |
 | Скаргі | `reports.resolve` |
-| Тэх-дайджэст | `news.hide`, `news.delete`, `news.run`, `news.history.clear`, `news.sources.manage`, `news.filter.manage` |
+| Коратка (навіны) | `news.hide`, `news.delete`, `news.run`, `news.history.clear`, `news.sources.manage`, `news.filter.manage` |
 | Медыя | `media.videos.manage`, `media.streamers.review`, `media.schedule.manage` |
 | Сайт | `home.curate`, `projects.manage`, `lessons.manage` |
 | Карыстальнікі | `users.view`, `users.ban`, `users.ban.permanent`, `users.roles.assign` |
@@ -127,7 +127,7 @@
   Артыкулы
   Каментары
   Скаргі
-Тэх-дайджэст
+Коратка (навіны)
   Стужка
   Крыніцы RSS
   Фільтр палітыкі
@@ -194,7 +194,7 @@
 - **REP-A2** Адмін: «Вырашана» (з дзеяннем — схаваць аб'ект / забаніць), «Адхіліць скаргу».
 - **REP-A3** «Знайшлі памылку ў тэксце» трапляе сюды (тып `typo`) і па-ранейшаму можа дубляваць ліст.
 
-### 5.5 Тэх-дайджэст — P0
+### 5.5 Коратка (навіны) — P0
 
 **Стужка** (ёсць): статыстыка, спіс, схаваць, выдаліць, ачысціць гісторыю.
 
@@ -313,7 +313,7 @@
 | GET / PATCH / DELETE | `/admin/comments`, `/admin/comments/:id` | `comments.moderate` | Каментары |
 | POST | `/reports` | зарэгістраваны | Скаргі |
 | GET / PATCH | `/admin/reports`, `/admin/reports/:id` | `reports.resolve` | Скаргі |
-| POST | `/admin/news/run` (`{ dryRun }`) | `news.run` | Дайджэст |
+| POST | `/admin/news/run` (`{ dryRun }`) | `news.run` | Коратка |
 | GET / POST / PATCH / DELETE | `/admin/news/sources[/:id]` | `news.sources.manage` | Крыніцы RSS |
 | POST | `/admin/news/sources/:id/check` | `news.sources.manage` | Крыніцы RSS |
 | GET / PUT | `/admin/news/politics-filter` | `news.filter.manage` | Фільтр |
@@ -357,7 +357,7 @@
 | Этап | Што | Залежыць ад |
 |---|---|---|
 | A1 | Ролі і правы (калекцыя `roles`, `requirePermission`, экран «Ролі і правы»), layout адмінкі, Чарга, аўдыт | — |
-| A2 | Тэх-дайджэст: журнал апрацоўкі, запуск з dry run, крыніцы RSS у базе, задачы і крон | A1 |
+| A2 | Коратка (навіны): журнал апрацоўкі, запуск з dry run, крыніцы RSS у базе, задачы і крон | A1 |
 | A3 | Артыкулы (замацаванне, хаванне, тэгі), карыстальнікі (роля, картка) | A1 |
 | A4 | Каментары (`unchecked` — першым), скаргі, «Памылкі ў тэксце» ў чарзе, апавяшчэнні па правах | A1 |
 | A5 | Праекты і курацыя галоўнай | A1, этап 3 сайта |

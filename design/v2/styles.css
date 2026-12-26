@@ -263,6 +263,20 @@ a.tile:hover .cover img { transform: scale(1.05); }
 .pager a { min-width: 42px; height: 42px; display: grid; place-items: center; padding: 0 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); font-weight: 600; font-size: .9rem; }
 .pager a.on { background: var(--text); color: var(--bg); border-color: var(--text); }
 
+/* Коратка: кампактны блок без выяў */
+.brief { padding: 22px 24px; display: grid; grid-template-columns: 260px 1fr; gap: 10px 32px; align-items: start; }
+.brief-head { display: grid; gap: 6px; }
+.brief-head h3 { margin: 0; font-size: 1rem; }
+.brief-head p { margin: 0; }
+.brief-head a { font-size: .84rem; color: var(--brand); font-weight: 600; }
+.brief-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+.brief-list a { display: grid; gap: 2px; padding: 10px 0; border-top: 1px solid var(--border); transition: transform .2s; }
+.brief-list a:nth-child(-n+2) { border-top: 0; }
+.brief-list a:hover { transform: translateX(4px); }
+.brief-list b { font-weight: 600; font-size: .9rem; line-height: 1.35; }
+.brief-list span { font-size: .76rem; color: var(--muted); }
+.tabbar .nb.live-nb { width: 8px; height: 8px; min-width: 0; padding: 0; background: #ef4444; }
+
 /* Навіны-міні */
 .news-rail { grid-auto-columns: minmax(260px, 1fr); }
 .mini { display: grid; grid-template-rows: auto 1fr; }
@@ -741,7 +755,6 @@ a:hover .vplay, .player:hover .vplay { transform: scale(1.1); background: #ff003
     .m-only { display: inherit !important; }
     .header .wrap { height: 58px; gap: 10px; }
     .header .spacer { margin-left: auto; }
-    .ticker .wrap { height: 34px; }
 
     /* Ніжняя панэль навігацыі: усе раздзелы пад пальцам */
     .tabbar { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 30; padding: 6px; border-radius: 22px;
@@ -829,6 +842,9 @@ a:hover .vplay, .player:hover .vplay { transform: scale(1.1); background: #ff003
     .footer-grid > :first-child { grid-column: 1 / -1; }
     .footer { margin-top: 56px; }
 
+    .brief { grid-template-columns: 1fr; padding: 18px; }
+    .brief-list { grid-template-columns: 1fr; }
+    .brief-list a:nth-child(2) { border-top: 1px solid var(--border); }
     .news-feature { grid-template-columns: 1fr; }
     .news-feature .cover { min-height: 200px; }
     .art-cover { height: 220px; border-radius: var(--radius-lg); margin-bottom: 26px; }
