@@ -2,6 +2,8 @@
 
 Патрабаванні — [`SPEC.md`](./SPEC.md).
 
+> ⚠️ Без каманды карыстальніка не камітуем і не пушым (гл. каранёвы `AGENTS.md`).
+
 - Раздзелы сайта — `SECTION_LINKS` (`src/constants/navigation.ts`): «Пуск», футэр, дрэва.
 - Дрэва з укладкамі — `SITE_TREE` (`src/constants/siteTree.ts`). Укладкі не дублююцца, а бяруцца з рэестраў
   раздзелаў (`NEWS_CATEGORIES`, `MEDIA_TOPIC_LIST`, `GAME_SECTIONS`, `PROJECT_LINKS`, `SOCIAL_LINKS`, `LESSON_COURSES`).

@@ -1,5 +1,6 @@
 'use client';
 import React from 'react';
+import { createPortal } from 'react-dom';
 
 import { useTranslation } from '@/modules/i18next';
 
@@ -39,6 +40,9 @@ interface Drag extends Selection {
     y: number;
     offsetX: number;
     offsetY: number;
+    /** Памер карты на стале: слой перацягвання ляжыць у body і не бачыць --card-w стала */
+    cardW: number;
+    cardH: number;
 }
 
 const HISTORY_LIMIT = 300;
@@ -301,6 +305,8 @@ export const SolitaireGame = ({
                 y: move.clientY,
                 offsetX: startX - rect.left,
                 offsetY: startY - rect.top,
+                cardW: rect.width,
+                cardH: rect.height,
             });
         };
         const onUp = (up: PointerEvent) => {
@@ -576,28 +582,36 @@ export const SolitaireGame = ({
                 <span className={style.hint}>{statusText}</span>
             </div>
 
-            {drag ? (
-                <div
-                    className={style.dragLayer}
-                    style={{
-                        left: drag.x - drag.offsetX,
-                        top: drag.y - drag.offsetY,
-                    }}
-                    aria-hidden="true"
-                >
-                    {dragCards.map((card, i) => (
-                        <span
-                            key={card.id}
-                            className={style.card}
-                            style={{
-                                top: `calc(var(--card-h) * ${dragSteps[i]})`,
-                            }}
-                        >
-                            <CardFace card={card} />
-                        </span>
-                    ))}
-                </div>
-            ) : null}
+            {/* у body, а не ў акне: у акна ёсць transform, і position: fixed адлічваўся б ад яго, а не ад экрана */}
+            {drag
+                ? createPortal(
+                      <div
+                          className={style.dragLayer}
+                          style={
+                              {
+                                  left: drag.x - drag.offsetX,
+                                  top: drag.y - drag.offsetY,
+                                  '--card-w': `${drag.cardW}px`,
+                                  '--card-h': `${drag.cardH}px`,
+                              } as React.CSSProperties
+                          }
+                          aria-hidden="true"
+                      >
+                          {dragCards.map((card, i) => (
+                              <span
+                                  key={card.id}
+                                  className={style.card}
+                                  style={{
+                                      top: `calc(var(--card-h) * ${dragSteps[i]})`,
+                                  }}
+                              >
+                                  <CardFace card={card} />
+                              </span>
+                          ))}
+                      </div>,
+                      document.body,
+                  )
+                : null}
         </div>
     );
 };
