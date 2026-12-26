@@ -1,22 +1,19 @@
 import type { Metadata } from 'next';
-import GamesCatalog from '@/containers/Games';
-import { GAMES_REVALIDATE_SECONDS } from '@/modules/games/api';
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://bel-geek.com';
+import { GamesPage } from '@/containers/Games/GamesPage';
+import { GAMES_REVALIDATE_SECONDS } from '@/modules/games/api';
+import { DEFAULT_GAME_SECTION } from '@/modules/games/sections';
+
+import { sectionMetadata } from './metadata';
 
 export const revalidate = GAMES_REVALIDATE_SECONDS;
 
-export const metadata: Metadata = {
-    metadataBase: new URL(SITE_URL),
-    title: 'Гульні | Bel-Geek',
-    description:
-        'Браўзерныя open-source гульні, у якія можна гуляць проста на сайце, і спасылкі на цікавыя гульні.',
-    alternates: { canonical: '/games' },
-    openGraph: { title: 'Гульні | Bel-Geek', type: 'website', url: '/games' },
-};
+export const metadata: Metadata = sectionMetadata(DEFAULT_GAME_SECTION);
 
-type Props = { searchParams: { tag?: string } };
-
-export default function GamesPage({ searchParams }: Props) {
-    return <GamesCatalog tag={searchParams.tag} />;
+export default function GamesIndex({
+    searchParams,
+}: {
+    searchParams: { tag?: string };
+}) {
+    return <GamesPage section={DEFAULT_GAME_SECTION} tag={searchParams.tag} />;
 }

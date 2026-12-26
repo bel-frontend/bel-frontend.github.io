@@ -224,6 +224,10 @@
                 "open": "Адкрыць",
                 "empty": "Гульняў пакуль няма.",
                 "list_title": "Каталог",
+                "section": "Раздзел",
+                "body": "Тэкст старонкі (markdown, неабавязкова)",
+                "body_hint": "Калі запоўніць, у запісу будзе свая старонка на сайце — напрыклад, пра беларускую студыю. Без тэксту спасылка адкрывае сайт праекта.",
+                "all_sections": "Усе",
                 "error": "Памылка: {{message}}"
             },
             "media": {
@@ -764,6 +768,10 @@
                 "open": "Open",
                 "empty": "No games yet.",
                 "list_title": "Catalog",
+                "section": "Section",
+                "body": "Page text (markdown, optional)",
+                "body_hint": "If filled in, the entry gets its own page on the site, e.g. about a Belarusian studio. Without it the link opens the project site.",
+                "all_sections": "All",
                 "error": "Error: {{message}}"
             },
             "media": {

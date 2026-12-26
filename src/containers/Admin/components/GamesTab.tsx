@@ -8,6 +8,7 @@ import {
     Checkbox,
     Chip,
     FormControlLabel,
+    MenuItem,
     Table,
     TableBody,
     TableCell,
@@ -20,7 +21,8 @@ import {
 } from '@mui/material';
 
 import { useTranslation } from '@/modules/i18next';
-import { Game, GameKind } from '@/modules/games/api';
+import { Game, GameKind, gameHref } from '@/modules/games/api';
+import { CATALOG_SECTIONS, findGameSection } from '@/modules/games/sections';
 import {
     addGameRequest,
     checkGameUrlRequest,
@@ -36,6 +38,7 @@ type Notice = {
 } | null;
 
 interface GameForm {
+    section: string;
     url: string;
     title: string;
     description: string;
@@ -43,6 +46,7 @@ interface GameForm {
     sourceUrl: string;
     license: string;
     author: string;
+    body: string;
     tags: string;
     kind: GameKind;
     published: boolean;
@@ -50,6 +54,8 @@ interface GameForm {
 }
 
 const EMPTY_FORM: GameForm = {
+    // раздзелы — з рэестра (src/modules/games/sections.ts), як і табы на сайце
+    section: CATALOG_SECTIONS[0].id,
     url: '',
     title: '',
     description: '',
@@ -57,6 +63,7 @@ const EMPTY_FORM: GameForm = {
     sourceUrl: '',
     license: '',
     author: '',
+    body: '',
     tags: '',
     kind: 'embed',
     published: true,
@@ -64,6 +71,7 @@ const EMPTY_FORM: GameForm = {
 };
 
 const toForm = (game: Game): GameForm => ({
+    section: game.section || CATALOG_SECTIONS[0].id,
     url: game.url,
     title: game.title,
     description: game.description || '',
@@ -71,6 +79,7 @@ const toForm = (game: Game): GameForm => ({
     sourceUrl: game.sourceUrl || '',
     license: game.license || '',
     author: game.author || '',
+    body: game.body || '',
     tags: game.tags.join(', '),
     kind: game.kind,
     published: game.published,
@@ -93,6 +102,7 @@ export const GamesTab = () => {
         reason?: string;
     } | null>(null);
     const [busy, setBusy] = React.useState(false);
+    const [sectionFilter, setSectionFilter] = React.useState<string>('all');
 
     const refresh = React.useCallback(
         () => dispatch(getGamesAdminRequest()),
@@ -176,7 +186,12 @@ export const GamesTab = () => {
     const patch = (game: Game, data: Partial<Game>) =>
         run(updateGameRequest, { id: game._id, ...data }, () => refresh());
 
-    const items = games?.items || [];
+    const allItems = games?.items || [];
+    const items =
+        sectionFilter === 'all'
+            ? allItems
+            : allItems.filter((game) => game.section === sectionFilter);
+    const sectionLabel = (id: string) => findGameSection(id)?.label ?? id;
 
     return (
         <Box display="grid" gap={3}>
@@ -226,6 +241,20 @@ export const GamesTab = () => {
                     gridTemplateColumns={{ xs: '1fr', md: '1fr 1fr' }}
                 >
                     <TextField
+                        select
+                        size="small"
+                        label={t('admin.games.section')}
+                        value={form.section}
+                        onChange={(e) => set('section', e.target.value)}
+                        sx={{ gridColumn: { md: '1 / -1' } }}
+                    >
+                        {CATALOG_SECTIONS.map((section) => (
+                            <MenuItem key={section.id} value={section.id}>
+                                {section.label}
+                            </MenuItem>
+                        ))}
+                    </TextField>
+                    <TextField
                         size="small"
                         label={t('admin.games.title')}
                         value={form.title}
@@ -244,6 +273,16 @@ export const GamesTab = () => {
                         onChange={(e) => set('description', e.target.value)}
                         multiline
                         minRows={2}
+                        sx={{ gridColumn: { md: '1 / -1' } }}
+                    />
+                    <TextField
+                        size="small"
+                        label={t('admin.games.body')}
+                        helperText={t('admin.games.body_hint')}
+                        value={form.body}
+                        onChange={(e) => set('body', e.target.value)}
+                        multiline
+                        minRows={4}
                         sx={{ gridColumn: { md: '1 / -1' } }}
                     />
                     <TextField
@@ -338,6 +377,30 @@ export const GamesTab = () => {
                 <Typography variant="h6" gutterBottom>
                     {t('admin.games.list_title')}
                 </Typography>
+                <ToggleButtonGroup
+                    size="small"
+                    exclusive
+                    value={sectionFilter}
+                    onChange={(_event, value) =>
+                        value ? setSectionFilter(value) : null
+                    }
+                    sx={{ mb: 1.5, flexWrap: 'wrap' }}
+                >
+                    <ToggleButton value="all">
+                        {t('admin.games.all_sections')} ({allItems.length})
+                    </ToggleButton>
+                    {CATALOG_SECTIONS.map((section) => (
+                        <ToggleButton key={section.id} value={section.id}>
+                            {section.label} (
+                            {
+                                allItems.filter(
+                                    (game) => game.section === section.id,
+                                ).length
+                            }
+                            )
+                        </ToggleButton>
+                    ))}
+                </ToggleButtonGroup>
                 {items.length ? (
                     <Box sx={{ overflowX: 'auto' }}>
                         <Table size="small">
@@ -346,6 +409,9 @@ export const GamesTab = () => {
                                     <TableCell />
                                     <TableCell>
                                         {t('admin.games.title')}
+                                    </TableCell>
+                                    <TableCell>
+                                        {t('admin.games.section')}
                                     </TableCell>
                                     <TableCell>
                                         {t('admin.games.kind')}
@@ -382,11 +448,7 @@ export const GamesTab = () => {
                                         </TableCell>
                                         <TableCell>
                                             <a
-                                                href={
-                                                    game.kind === 'embed'
-                                                        ? `/games/${game._id}`
-                                                        : game.url
-                                                }
+                                                href={gameHref(game)}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
                                             >
@@ -406,6 +468,9 @@ export const GamesTab = () => {
                                                     />
                                                 ))}
                                             </Box>
+                                        </TableCell>
+                                        <TableCell>
+                                            {sectionLabel(game.section)}
                                         </TableCell>
                                         <TableCell>
                                             {game.kind === 'embed'

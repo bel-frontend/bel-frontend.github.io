@@ -256,6 +256,10 @@
     }
 }
 
+.fact {
+    display: contents;
+}
+
 .facts {
     display: grid;
     grid-template-columns: max-content 1fr;
@@ -272,6 +276,113 @@
         min-width: 0;
         overflow-wrap: anywhere;
     }
+}
+
+// ---------- Табы раздзелаў ----------
+.tabs {
+    display: flex;
+    gap: 2px;
+    margin-bottom: -8px;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--r-dk);
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+
+    // На вузкім экране табы пераносяцца, каб актыўны не хаваўся за краем.
+    @media (max-width: 560px) {
+        flex-wrap: wrap;
+        overflow-x: visible;
+    }
+}
+
+:root .page a.tab {
+    flex-shrink: 0;
+    padding: 5px 14px 4px;
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    background: var(--r-face);
+    color: var(--r-ink);
+    font: 400 14px/1.4 var(--font-ui);
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: var(--bv-tab);
+
+    &:hover {
+        color: var(--r-link);
+    }
+
+    &[aria-current='page'] {
+        position: relative;
+        top: 1px;
+        padding-top: 7px;
+        background: var(--r-pane);
+        font-weight: 700;
+    }
+
+    &:focus-visible {
+        outline: 1px dotted var(--r-ink);
+        outline-offset: -4px;
+    }
+}
+
+// ---------- Стужка ----------
+.block {
+    display: grid;
+    gap: 12px;
+}
+
+.blockTitle {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 16px;
+    margin: 0;
+    color: var(--r-heading);
+    font-size: 1.2rem;
+
+    a {
+        font-size: 13px;
+        font-weight: 400;
+    }
+}
+
+// ---------- Старонка праекта (link + body) ----------
+.visit {
+    display: grid;
+    gap: 12px;
+    justify-items: start;
+}
+
+.visitCover {
+    width: 100%;
+    max-height: 360px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--bv-sunken);
+}
+
+:root .page a.visitButton {
+    padding: 6px 18px;
+    border-radius: var(--radius-sm);
+    background: var(--r-face);
+    color: var(--r-ink);
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: var(--bv-default);
+
+    &:hover {
+        background: var(--r-sel);
+        color: var(--r-sel-ink);
+    }
+}
+
+.article {
+    max-width: 72ch;
+    font-size: 15px;
+    line-height: 1.65;
 }
 
 // мабільныя: дзве калонкі, кампактныя карткі

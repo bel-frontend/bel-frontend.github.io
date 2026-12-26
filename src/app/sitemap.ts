@@ -5,7 +5,8 @@ import {
     getArticlesIdsSelector,
 } from '@/modules/artickles';
 import { fetchNewsList } from '@/modules/news/api';
-import { fetchGames } from '@/modules/games/api';
+import { fetchGames, gameHref, hasOwnPage } from '@/modules/games/api';
+import { GAME_SECTIONS, gameSectionHref } from '@/modules/games/sections';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const { articles = [] } = await getDataWrapper(
@@ -18,8 +19,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     );
 
     const { items: news } = await fetchNewsList({ limit: 50 });
-    // спасылкі (kind=link) вядуць на іншыя сайты — у sitemap толькі ўбудаваныя
-    const games = (await fetchGames()).filter((game) => game.kind === 'embed');
+    // у sitemap — толькі запісы са сваёй старонкай (гульня ў акне або тэкст пра праект)
+    const games = (await fetchGames()).filter(hasOwnPage);
 
     const url = 'https://bel-geek.com';
 
@@ -42,14 +43,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             changeFrequency: 'hourly',
             priority: 0.9,
         },
-        {
-            url: `${url}/games`,
+        ...GAME_SECTIONS.map((section) => ({
+            url: `${url}${gameSectionHref(section)}`,
             lastModified: new Date(),
-            changeFrequency: 'weekly',
+            changeFrequency: section.kind === 'feed' ? ('daily' as const) : ('weekly' as const),
             priority: 0.6,
-        },
+        })),
         ...games.map((game) => ({
-            url: `${url}/games/${game._id}`,
+            url: `${url}${gameHref(game)}`,
             lastModified: new Date(game.createdAt),
             changeFrequency: 'monthly' as const,
             priority: 0.5,

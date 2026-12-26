@@ -1,16 +1,68 @@
 import Link from 'next/link';
 
-import { Game } from '@/modules/games/api';
+import { Game, hostOf } from '@/modules/games/api';
+import { GameSection, gameSectionHref } from '@/modules/games/sections';
+import { MD } from '@/components/MD';
 import news from '@/containers/News/style.module.scss';
 
 import { GamePlayer } from './components/GamePlayer';
 import style from './style.module.scss';
 
-/** /games/[id]: убудаваная гульня і звесткі пра яе */
-export const GameView = ({ game }: { game: Game }) => (
+/** Звесткі запісу: аднолькавыя для гульні, лакалізацыі і студыі */
+const Facts = ({ game }: { game: Game }) => {
+    const rows: [string, React.ReactNode][] = [
+        ['Аўтар', game.author],
+        ['Ліцэнзія', game.license],
+        [
+            'Зыходны код',
+            game.sourceUrl ? (
+                <a
+                    href={game.sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    {game.sourceUrl.replace(/^https:\/\//, '')} ↗
+                </a>
+            ) : null,
+        ],
+    ];
+    const visible = rows.filter(([, value]) => value);
+    if (!visible.length && !game.tags.length) {
+        return null;
+    }
+    return (
+        <dl className={style.facts}>
+            {visible.map(([label, value]) => (
+                <div key={label} className={style.fact}>
+                    <dt>{label}</dt>
+                    <dd>{value}</dd>
+                </div>
+            ))}
+            {game.tags.length ? (
+                <div className={style.fact}>
+                    <dt>Тэгі</dt>
+                    <dd className={style.tags}>
+                        {game.tags.map((tag) => (
+                            <span key={tag}>{tag}</span>
+                        ))}
+                    </dd>
+                </div>
+            ) : null}
+        </dl>
+    );
+};
+
+/** /games/<раздзел>/<id>: гульня ў акне (embed) або старонка пра праект (body) */
+export const GameView = ({
+    game,
+    section,
+}: {
+    game: Game;
+    section: GameSection;
+}) => (
     <div className={`${news.page} ${style.page}`}>
         <nav className={style.back}>
-            <Link href="/games">← Усе гульні</Link>
+            <Link href={gameSectionHref(section)}>← {section.label}</Link>
         </nav>
         <header className={news.pageHeader}>
             <h1 className={news.pageTitle}>{game.title}</h1>
@@ -19,50 +71,30 @@ export const GameView = ({ game }: { game: Game }) => (
             ) : null}
         </header>
 
-        <GamePlayer game={game} />
+        {game.kind === 'embed' ? (
+            <GamePlayer game={game} />
+        ) : (
+            <div className={style.visit}>
+                {game.cover ? (
+                    <img className={style.visitCover} src={game.cover} alt="" />
+                ) : null}
+                <a
+                    className={style.visitButton}
+                    href={game.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Перайсці на {hostOf(game.url)} ↗
+                </a>
+            </div>
+        )}
 
-        <dl className={style.facts}>
-            {game.author ? (
-                <>
-                    <dt>Аўтар</dt>
-                    <dd>{game.author}</dd>
-                </>
-            ) : null}
-            {game.license ? (
-                <>
-                    <dt>Ліцэнзія</dt>
-                    <dd>{game.license}</dd>
-                </>
-            ) : null}
-            {game.sourceUrl ? (
-                <>
-                    <dt>Зыходны код</dt>
-                    <dd>
-                        <a
-                            href={game.sourceUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            {game.sourceUrl.replace(/^https:\/\//, '')} ↗
-                        </a>
-                    </dd>
-                </>
-            ) : null}
-            {game.tags.length ? (
-                <>
-                    <dt>Тэгі</dt>
-                    <dd className={style.tags}>
-                        {game.tags.map((tag) => (
-                            <Link
-                                key={tag}
-                                href={`/games?tag=${encodeURIComponent(tag)}`}
-                            >
-                                {tag}
-                            </Link>
-                        ))}
-                    </dd>
-                </>
-            ) : null}
-        </dl>
+        {game.body?.trim() ? (
+            <div className={style.article}>
+                <MD>{game.body}</MD>
+            </div>
+        ) : null}
+
+        <Facts game={game} />
     </div>
 );
