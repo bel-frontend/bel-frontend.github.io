@@ -54,7 +54,7 @@ export const LiveNow = () => {
                             </div>
                             <div className={style.liveInfo}>
                                 {stream.avatar ? (
-                                    <img className={style.avatarSm} src={stream.avatar} alt="" loading="lazy" />
+                                    <img className={style.avatarSm} src={stream.avatar} alt="" loading="lazy" referrerPolicy="no-referrer" />
                                 ) : null}
                                 <div className={style.cardBody}>
                                     <b>{stream.channelTitle}</b>
