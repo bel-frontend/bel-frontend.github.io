@@ -15,13 +15,15 @@ export const DesktopIcons = () => {
     const { t } = useTranslation();
     const userIsAuth = useSelector(currentUserIsAuth);
 
-    const icons: { href: string; labelKey: string; icon: PixelIconName; app?: 'saper' }[] = [
+    // на мабільных — 8 значкоў (4×2): «Кантакты» ёсць у «Пуску» і ў меню акна
+    const icons: { href: string; labelKey: string; icon: PixelIconName; app?: 'saper'; hideMobile?: boolean }[] = [
         { href: '/#articles', labelKey: 'nav.articles', icon: 'computer' },
         { href: '/lessons', labelKey: 'nav.lessons', icon: 'cap' },
         { href: '/#projects', labelKey: 'nav.projects', icon: 'folder' },
         { href: '/news', labelKey: 'nav.news', icon: 'news' },
+        { href: '/media', labelKey: 'nav.media', icon: 'video' },
         { href: userIsAuth ? '/editor/add' : '/login', labelKey: 'nav.write', icon: 'pencil' },
-        { href: '/contacts', labelKey: 'nav.contacts', icon: 'mail' },
+        { href: '/contacts', labelKey: 'nav.contacts', icon: 'mail', hideMobile: true },
         { href: '#saper', labelKey: 'retro.saper_title', icon: 'mine', app: 'saper' },
         { href: userIsAuth ? '/profile' : '/login', labelKey: userIsAuth ? 'retro.profile' : 'header.menu.login', icon: 'user' },
     ];
@@ -40,7 +42,11 @@ export const DesktopIcons = () => {
                         <span>{t(item.labelKey)}</span>
                     </button>
                 ) : (
-                    <Link key={item.labelKey} className={style.dicon} href={item.href}>
+                    <Link
+                        key={item.labelKey}
+                        className={item.hideMobile ? `${style.dicon} ${style.hideM}` : style.dicon}
+                        href={item.href}
+                    >
                         <PixelIcon name={item.icon} size={32} />
                         <span>{t(item.labelKey)}</span>
                     </Link>

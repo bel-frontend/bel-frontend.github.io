@@ -57,6 +57,7 @@ export const Explorer = ({ tags, total, shown, lastDate, searchText, tagFilter, 
                     <Link href="/lessons">{t('nav.lessons')}</Link>
                     <Link href="/#projects">{t('nav.projects')}</Link>
                     <Link href="/news">{t('nav.news')}</Link>
+                    <Link href="/media">{t('nav.media')}</Link>
                     <Link href="/contacts">{t('nav.contacts')}</Link>
                 </>
             }
@@ -143,6 +144,12 @@ export const Explorer = ({ tags, total, shown, lastDate, searchText, tagFilter, 
                                 <Link href="/news">
                                     <PixelIcon name="news" />
                                     {t('nav.news')}
+                                </Link>
+                            </li>
+                            <li>
+                                <Link href="/media">
+                                    <PixelIcon name="video" />
+                                    {t('nav.media')}
                                 </Link>
                             </li>
                         </ul>

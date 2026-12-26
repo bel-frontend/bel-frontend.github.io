@@ -1,17 +1,13 @@
 'use client';
 import React from 'react';
+import Link from 'next/link';
 
 import { useTranslation } from '@/modules/i18next';
 import { useLiveStreams } from '@/modules/media/live';
-import { MediaLive } from '@/modules/media/api';
+import { MediaLive, livePlayerSrc, platformLabel as platformName } from '@/modules/media/api';
 import { Win, retro as r } from '@/components/Retro';
 
 import style from './media.module.scss';
-
-const playerSrc = (stream: MediaLive) =>
-    stream.platform === 'twitch'
-        ? `https://player.twitch.tv/?channel=${stream.login}&parent=${window.location.hostname}&autoplay=true`
-        : `https://www.youtube-nocookie.com/embed/${stream.videoId}?autoplay=1`;
 
 /**
  * «У эфіры»: хто з нашых стрымераў зараз вядзе трансляцыю (Twitch / YouTube).
@@ -26,7 +22,7 @@ export const LiveWin = () => {
         return null;
     }
     const [main, ...rest] = streams;
-    const platformLabel = (stream: MediaLive) => (stream.platform === 'twitch' ? 'Twitch' : 'YouTube');
+    const platformLabel = (stream: MediaLive) => platformName(stream.platform);
 
     return (
         <Win
@@ -44,7 +40,7 @@ export const LiveWin = () => {
             <div className={style.player}>
                 {playing === main.channelId ? (
                     <iframe
-                        src={playerSrc(main)}
+                        src={livePlayerSrc(main, window.location.hostname)}
                         title={main.title}
                         allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
                         allowFullScreen
@@ -95,6 +91,9 @@ export const LiveWin = () => {
                 </ul>
             ) : null}
             <p className={`${r.note} ${style.disclaimer}`}>{t('retro.media_disclaimer')}</p>
+            <div className={style.more}>
+                <Link href="/media">{t('retro.media_all')}</Link>
+            </div>
         </Win>
     );
 };

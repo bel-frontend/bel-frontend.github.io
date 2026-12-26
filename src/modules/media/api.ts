@@ -52,6 +52,77 @@ export interface MediaChannel {
     lastError?: string | null;
 }
 
+export const MEDIA_TOPIC_LIST: { id: MediaTopic; label: string }[] = [
+    { id: 'games', label: 'Гульні' },
+    { id: 'hardware', label: 'Жалеза' },
+    { id: 'other', label: 'Іншае' },
+];
+
+export const isMediaTopic = (value: unknown): value is MediaTopic =>
+    MEDIA_TOPIC_LIST.some((topic) => topic.id === value);
+
+export const getMediaTopicLabel = (topic: MediaTopic) =>
+    MEDIA_TOPIC_LIST.find((item) => item.id === topic)?.label ?? topic;
+
+export const platformLabel = (platform: MediaPlatform) => (platform === 'twitch' ? 'Twitch' : 'YouTube');
+
+/** Плэер эфіру. У Twitch параметр parent абавязковы — бярэм дамен старонкі */
+export const livePlayerSrc = (stream: MediaLive, hostname: string) =>
+    stream.platform === 'twitch'
+        ? `https://player.twitch.tv/?channel=${encodeURIComponent(stream.login ?? '')}&parent=${hostname}&autoplay=true`
+        : `https://www.youtube-nocookie.com/embed/${stream.videoId}?autoplay=1`;
+
+export const videoPlayerSrc = (videoId: string) => `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1`;
+
+/** Старонка відэа з агульнай колькасцю — для /media */
+export const fetchMediaVideosPage = async ({
+    topics,
+    channel,
+    page = 1,
+    limit = 12,
+}: {
+    topics?: MediaTopic[];
+    channel?: string;
+    page?: number;
+    limit?: number;
+}): Promise<{ items: MediaVideo[]; total: number }> => {
+    const params = new URLSearchParams({ limit: String(limit), page: String(page) });
+    if (topics?.length) {
+        params.set('topic', topics.join(','));
+    }
+    if (channel) {
+        params.set('channel', channel);
+    }
+    try {
+        const res = await fetch(`${API_URL}/media/videos?${params}`, { next: { revalidate: 300, tags: ['media'] } });
+        if (!res.ok) {
+            return { items: [], total: 0 };
+        }
+        const data = await res.json();
+        return {
+            items: Array.isArray(data?.items) ? data.items : [],
+            total: Number(data?.total) || 0,
+        };
+    } catch {
+        return { items: [], total: 0 };
+    }
+};
+
+export type MediaPublicChannel = Pick<MediaChannel, '_id' | 'platform' | 'login' | 'title' | 'avatar' | 'url' | 'topic'>;
+
+export const fetchMediaChannels = async (): Promise<MediaPublicChannel[]> => {
+    try {
+        const res = await fetch(`${API_URL}/media/channels`, { next: { revalidate: 300, tags: ['media'] } });
+        if (!res.ok) {
+            return [];
+        }
+        const data = await res.json();
+        return Array.isArray(data?.items) ? data.items : [];
+    } catch {
+        return [];
+    }
+};
+
 export const fetchMediaVideos = async ({
     topics,
     limit = 6,

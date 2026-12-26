@@ -79,8 +79,9 @@ export const GamesWin = async () => {
                     ))}
                 </ul>
             ) : null}
-            <div className={style.more}>
-                <Link href="/news?category=games">Усе навіны пра гульні →</Link>
+            <div className={`${style.more} ${style.moreRow}`}>
+                {videos.length ? <Link href="/media">Усе відэа →</Link> : null}
+                <Link href="/news?category=games">Навіны пра гульні →</Link>
             </div>
         </Win>
     );

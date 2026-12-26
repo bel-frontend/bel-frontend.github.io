@@ -275,6 +275,13 @@
     font-size: 12px;
 }
 
+.moreRow {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 12px;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .dot {
         animation: none;
