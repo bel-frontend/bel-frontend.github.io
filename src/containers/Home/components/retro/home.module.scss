@@ -39,18 +39,6 @@ $a: 'a:not(.MuiButtonBase-root)';
     }
 }
 
-@media (min-width: 760px) and (max-height: 860px) {
-    .icons {
-        gap: 2px;
-    }
-
-    // .icons .dicon — каб перабіць базавае правіла .dicon ніжэй у файле
-    .icons .dicon {
-        gap: 2px;
-        padding: 1px 2px;
-    }
-}
-
 .dicon {
     display: grid;
     justify-items: center;
@@ -621,7 +609,7 @@ $a: 'a:not(.MuiButtonBase-root)';
 
     .icons {
         position: static;
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(3, 1fr);
         gap: 4px;
         margin-bottom: 12px;
     }
