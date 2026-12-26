@@ -38,6 +38,7 @@ export const Header = ({ userIsAuth, isMobile }: any) => {
     const isMobileMenuOpen = Boolean(mobileMoreAnchorEl);
     const dispatch = useDispatch();
     const router = useRouter();
+    const pathname = usePathname();
     const { t } = useTranslation();
     const currentUser: any = useSelector(getCurrentUserSelector);
     const isAdmin =
@@ -195,7 +196,8 @@ export const Header = ({ userIsAuth, isMobile }: any) => {
             onSubmit={handleSubmit}
         >
             <AppBar color="primary" position="static">
-                <Container maxWidth="md" disableGutters>
+                {/* На галоўнай кантэнт шырэйшы (артыкулы + калонка навін) */}
+                <Container maxWidth={pathname === '/' ? 'lg' : 'md'} disableGutters>
                     <Toolbar>
                         <Box
                             className={isMobile ? style.mobileLogo : style.logo}
@@ -229,14 +231,6 @@ export const Header = ({ userIsAuth, isMobile }: any) => {
                         />
                         <Box sx={{ flexGrow: 1 }} />
                         <Box sx={{ display: 'flex', alignItems: 'center' }}>
-                            <IconButton
-                                color="inherit"
-                                aria-label={t('header.menu.news')}
-                                title={t('header.menu.news')}
-                                onClick={() => router.push('/news')}
-                            >
-                                <NewspaperIcon />
-                            </IconButton>
                             <ThemeToggle />
                             <LanguageSwitcher />
                             <IconButton

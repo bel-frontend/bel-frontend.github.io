@@ -46,7 +46,7 @@ export const Layout = ({ children, style = {}, ...props }: any) => {
                     <BuyMeACofee isMobile={isMobile} />
                 </Box>
             </Container>
-            <Container maxWidth={maxWidth} sx={{ minHeight: '80vh', ...style }}>
+            <Container maxWidth={isHome ? 'lg' : maxWidth} sx={{ minHeight: '80vh', ...style }}>
                 {children}
             </Container>
             {showFooter ? <Footer /> : null}

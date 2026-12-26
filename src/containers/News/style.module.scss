@@ -453,6 +453,12 @@ $radius-sm: 999px;
     }
 }
 
+:root .latest .latestLead {
+    margin: -8px 0 14px;
+    font-size: 0.8125rem;
+    color: var(--color-text-secondary);
+}
+
 :root .latest .latestMeta {
     font-size: 0.8125rem;
     color: var(--color-text-secondary);

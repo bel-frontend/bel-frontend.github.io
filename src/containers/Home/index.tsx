@@ -121,17 +121,22 @@ const Home = async ({
 
                 <Box sx={{ mb: 3 }}><Link href="/lessons">Урокі: падрыхтоўка да AWS Certified AI Practitioner</Link></Box>
 
-                {Number(page) === 1 && !searchText && !tagsFilter ? <LatestNews /> : null}
-
                 <TagsCloud tags={tags} />
 
-                {preparedArticles &&
-                    preparedArticles.map(
-                        (i: ArticleInterface, index: number) => (
-                            <EpisodePreview key={index} article={i} />
-                        ),
-                    )}
-                <Pagination total={total} size={size} />
+                <div className={style.withSide}>
+                    <div className={style.articles}>
+                        {preparedArticles &&
+                            preparedArticles.map(
+                                (i: ArticleInterface, index: number) => (
+                                    <EpisodePreview key={index} article={i} />
+                                ),
+                            )}
+                        <Pagination total={total} size={size} />
+                    </div>
+                    <aside className={style.side}>
+                        <LatestNews />
+                    </aside>
+                </div>
             </Box>
         </>
     );
