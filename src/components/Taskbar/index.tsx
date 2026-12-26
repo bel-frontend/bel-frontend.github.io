@@ -13,6 +13,7 @@ import { themeModeSelector, setThemeModeAction, getEffectiveThemeMode } from '@/
 
 import { guardLinkClick } from '@/modules/leaveGuard';
 import { toggleApp, useApps } from '@/modules/apps';
+import { toggleDesignStyle, useDesignStyle } from '@/modules/design';
 import { StartMenu } from './StartMenu';
 import style from './style.module.scss';
 
@@ -35,6 +36,19 @@ const Clock = () => {
         <time className={style.clock} dateTime={now.toISOString()}>
             {pad(now.getHours())}:{pad(now.getMinutes())}
         </time>
+    );
+};
+
+/** Рэтра ці «Класічны» выгляд (src/modules/design) */
+const DesignButton = () => {
+    const { t } = useTranslation();
+    const design = useDesignStyle();
+    const label = t(design === 'classic' ? 'retro.design_to_retro' : 'retro.design_to_classic');
+
+    return (
+        <button type="button" className={style.trayBtn} title={label} aria-label={label} onClick={toggleDesignStyle}>
+            <PixelIcon name="palette" />
+        </button>
     );
 };
 
@@ -136,6 +150,7 @@ export const Taskbar = ({ userIsAuth }: { userIsAuth: boolean }) => {
                 <div className={style.tray}>
                     <LanguageToggle className={style.lang} />
                     <ThemeButton />
+                    <DesignButton />
                     <Clock />
                 </div>
             </div>

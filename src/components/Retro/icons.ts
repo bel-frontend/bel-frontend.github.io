@@ -272,6 +272,23 @@ export const PIXEL_ICONS = {
         '   kcccccccck',
         '  kkkkkkkkkkkk',
     ],
+    // палітра мастака — пераключальнік выгляду (рэтра / «Класічны»)
+    palette: [
+        '',
+        '     kkkkkk',
+        '   kkwwwwwwkk',
+        '  kwwrrwwwwwwk',
+        ' kwwwrrwwwBBwwk',
+        ' kwwwwwwwwBBwwk',
+        'kwGGwwwwwwwwwwk',
+        'kwGGwwwwwwwwwk',
+        'kwwwwwwwkkkwk',
+        'kwyywwwk   kk',
+        'kwyywwwk   kk',
+        ' kwwwwwwkkkwk',
+        '  kwwwwwwwwwk',
+        '   kkkkkkkkk',
+    ],
     mine: [
         '       k',
         '       k',
