@@ -1,15 +1,109 @@
+// Футэр (рэдызайн v2). Спасылкі праз $a — гл. Header/style.module.scss.
+$a: 'a:not(.MuiButtonBase-root)';
+
 .footer {
-    padding: 10px 0 15px;
-    .list-inline {
+    margin-top: 56px;
+    border-top: 1px solid var(--color-border);
+    background: var(--color-bg-paper);
+}
+
+.wrap {
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: 44px var(--space) 28px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 32px;
+
+    h4 {
+        margin: 0 0 12px;
+        color: var(--color-text-secondary);
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+    }
+
+    ul {
+        display: grid;
+        gap: 8px;
         margin: 0;
         padding: 0;
-    }
-    .copyright {
-        font-size: 14px;
-        margin-bottom: 0;
+        list-style: none;
     }
 }
-.container {
-    // position: sticky;
-    // bottom: 0;
+
+:root .footer .grid ul #{$a} {
+    color: var(--color-text);
+    font-size: 0.92rem;
+
+    &:hover {
+        color: var(--color-primary);
+    }
+}
+
+.brand {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+    justify-items: start;
+
+    p {
+        max-width: 36ch;
+        margin: 0;
+        color: var(--color-text-secondary);
+        font-size: 0.88rem;
+    }
+}
+
+:root .footer #{$a}.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--color-text);
+    font-weight: 800;
+    font-size: 1.05rem;
+}
+
+.logoMark {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: url('../../assets/images/vector/isolated-monochrome-white.svg') center / 21px no-repeat,
+        var(--gradient-brand);
+}
+
+.bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 36px;
+    padding-top: 20px;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+    font-size: 0.82rem;
+}
+
+:root .footer .bottom #{$a} {
+    color: var(--color-primary);
+}
+
+@media (max-width: 899.98px) {
+    .footer {
+        margin-top: 40px;
+    }
+    .wrap {
+        padding-bottom: calc(110px + env(safe-area-inset-bottom));
+    }
+    .grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px 20px;
+    }
+    .brand {
+        grid-column: 1 / -1;
+    }
 }

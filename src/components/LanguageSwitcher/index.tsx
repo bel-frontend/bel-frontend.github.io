@@ -15,9 +15,53 @@ const languages = [
     { code: 'en', label: 'English' },
 ];
 
+/** Змяняе мову ў i18next, redux і localStorage */
+export const useChangeLanguage = () => {
+    const dispatch = useDispatch();
+
+    return React.useCallback(
+        (langCode: string) => {
+            i18n.changeLanguage(langCode);
+            dispatch(saveLocaleAction(langCode));
+
+            if (typeof window !== 'undefined') {
+                try {
+                    localStorage.setItem(LANGUAGE_STORAGE_KEY, langCode);
+                } catch (error) {
+                    console.warn('Error storing language preference:', error);
+                }
+            }
+        },
+        [dispatch],
+    );
+};
+
+/** Кампактны пераключальнік BE / EN (шапка, меню раздзелаў, футэр) */
+export const LanguageToggle = ({ className }: { className?: string }) => {
+    const currentLocale = useSelector(localeSelector) || i18n.language;
+    const changeLanguage = useChangeLanguage();
+    const { t } = useTranslation();
+
+    return (
+        <div className={className} role="group" aria-label={t('nav.language')}>
+            {languages.map((lang) => (
+                <button
+                    key={lang.code}
+                    type="button"
+                    lang={lang.code}
+                    title={lang.label}
+                    aria-pressed={lang.code === currentLocale}
+                    onClick={() => changeLanguage(lang.code)}
+                >
+                    {lang.code.toUpperCase()}
+                </button>
+            ))}
+        </div>
+    );
+};
+
 export const LanguageSwitcher = () => {
     const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
-    const dispatch = useDispatch();
     const currentLocale = useSelector(localeSelector) || i18n.language;
 
     const handleClick = (event: React.MouseEvent<HTMLElement>) => {
@@ -28,27 +72,10 @@ export const LanguageSwitcher = () => {
         setAnchorEl(null);
     };
 
+    const changeLanguage = useChangeLanguage();
+
     const handleLanguageChange = (langCode: string) => {
-        console.log('🌍 Changing language to:', langCode);
-        console.log('Current i18n language:', i18n.language);
-
-        // Змяняем мову ў i18next
-        i18n.changeLanguage(langCode).then(() => {
-            console.log('✅ Language changed successfully to:', i18n.language);
-        });
-
-        // Захоўваем у Redux
-        dispatch(saveLocaleAction(langCode));
-
-        if (typeof window !== 'undefined') {
-            try {
-                localStorage.setItem(LANGUAGE_STORAGE_KEY, langCode);
-                console.log('💾 Language saved to localStorage:', langCode);
-            } catch (error) {
-                console.warn('Error storing language preference:', error);
-            }
-        }
-
+        changeLanguage(langCode);
         handleClose();
     };
 

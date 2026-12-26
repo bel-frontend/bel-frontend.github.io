@@ -1,259 +1,207 @@
 'use client';
 import React from 'react';
+import Link from 'next/link';
 import { useDispatch, useSelector } from 'react-redux';
-import { useFormik } from 'formik';
+import { useSearchParams, useRouter, usePathname } from 'next/navigation';
 
-import { Container } from '@mui/material';
-import AppBar from '@mui/material/AppBar';
-import Box from '@mui/material/Box';
-import Toolbar from '@mui/material/Toolbar';
-import IconButton from '@mui/material/IconButton';
-import SchoolIcon from '@mui/icons-material/School';
-import NewspaperIcon from '@mui/icons-material/Newspaper';
-import SearchIcon from '@mui/icons-material/Search';
-import InputAdornment from '@mui/material/InputAdornment';
-import TextField from '@mui/material/TextField';
-import AlternateEmailIcon from '@mui/icons-material/AlternateEmail';
-import AccountCircle from '@mui/icons-material/AccountCircle';
-import MoreIcon from '@mui/icons-material/MoreVert';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
+import ListItemIcon from '@mui/material/ListItemIcon';
+import SearchIcon from '@mui/icons-material/Search';
+import AddIcon from '@mui/icons-material/Add';
+import MenuRoundedIcon from '@mui/icons-material/MenuRounded';
+import AccountCircle from '@mui/icons-material/AccountCircle';
 import LogoutIcon from '@mui/icons-material/Logout';
-import LoginIcon from '@mui/icons-material/Login';
-import PersonAddIcon from '@mui/icons-material/PersonAdd';
-import EditIcon from '@mui/icons-material/Edit';
 import AdminPanelSettingsIcon from '@mui/icons-material/AdminPanelSettings';
 
 import { logoutAction, getCurrentUserSelector } from '@/modules/auth';
 import { checkPermission } from '@/utils/permissions';
 import { USER_ROLES } from '@/constants/users';
-import style from './style.module.scss';
-import { useSearchParams, useRouter, usePathname } from 'next/navigation';
+import { MAIN_NAV, isNavItemActive } from '@/constants/navigation';
 import { useTranslation } from '@/modules/i18next';
-import { LanguageSwitcher, ThemeToggle } from '@/components';
+import { LanguageToggle } from '@/components/LanguageSwitcher';
+import ThemeToggle from '@/components/ThemeToggle';
 
-export const Header = ({ userIsAuth, isMobile }: any) => {
-    const [mobileMoreAnchorEl, setMobileMoreAnchorEl] =
-        React.useState<null | HTMLElement>(null);
-    const isMobileMenuOpen = Boolean(mobileMoreAnchorEl);
+import { MobileMenu } from './MobileMenu';
+import { TabBar } from './TabBar';
+import style from './style.module.scss';
+
+const getInitial = (email?: string) => (email?.trim()[0] || '?').toUpperCase();
+
+export const Header = ({ userIsAuth }: { userIsAuth?: boolean; [key: string]: unknown }) => {
     const dispatch = useDispatch();
     const router = useRouter();
+    const pathname = usePathname() || '/';
+    const searchParams = useSearchParams();
     const { t } = useTranslation();
+
     const currentUser: any = useSelector(getCurrentUserSelector);
     const isAdmin =
-        userIsAuth &&
+        Boolean(userIsAuth) &&
         checkPermission(currentUser, [USER_ROLES.ADMIN, USER_ROLES.SUPERADMIN]);
 
-    const searchParams = useSearchParams();
-    const searchParam = searchParams.get('searchText');
+    const [search, setSearch] = React.useState(searchParams.get('searchText') ?? '');
+    const [menuOpen, setMenuOpen] = React.useState(false);
+    const [userAnchor, setUserAnchor] = React.useState<null | HTMLElement>(null);
+    const searchRef = React.useRef<HTMLInputElement>(null);
 
-    const { values, handleChange, handleSubmit, setFieldValue } = useFormik({
-        onSubmit: ({ text }) => {
-            router.push(`/?searchText=${text}`);
-        },
-        initialValues: { text: searchParam ?? '' },
-    });
+    // ⌘K / Ctrl+K — фокус на пошук
+    React.useEffect(() => {
+        const onKeyDown = (event: KeyboardEvent) => {
+            if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+                event.preventDefault();
+                searchRef.current?.focus();
+            }
+        };
+        window.addEventListener('keydown', onKeyDown);
+        return () => window.removeEventListener('keydown', onKeyDown);
+    }, []);
 
-    const handleMobileMenuOpen = (event: React.MouseEvent<HTMLElement>) => {
-        setMobileMoreAnchorEl(event.currentTarget);
+    // Закрываем меню пры пераходзе на іншую старонку
+    React.useEffect(() => {
+        setMenuOpen(false);
+        setUserAnchor(null);
+    }, [pathname]);
+
+    const submitSearch = (text: string) => {
+        const query = text.trim();
+        router.push(query ? `/?searchText=${encodeURIComponent(query)}` : '/');
     };
-    const handleMobileMenuClose = () => {
-        setMobileMoreAnchorEl(null);
-    };
 
-    const mobileMenuId = 'primary-search-account-menu-mobile';
-    const renderMobileMenu = (
-        <Menu
-            anchorEl={mobileMoreAnchorEl}
-            anchorOrigin={{
-                vertical: 'top',
-                horizontal: 'right',
-            }}
-            id={mobileMenuId}
-            keepMounted
-            transformOrigin={{
-                vertical: 'top',
-                horizontal: 'right',
-            }}
-            open={isMobileMenuOpen}
-            onClose={handleMobileMenuClose}
-        >
-            {userIsAuth ? null : (
-                <>
-                    <MenuItem onClick={() => router.push('/login')}>
-                        <IconButton
-                            aria-label="show 4 new mails"
-                            color="inherit"
-                        >
-                            <LoginIcon />
-                        </IconButton>
-                        <p>{t('header.menu.login')}</p>
-                    </MenuItem>
-                    <MenuItem onClick={() => router.push('/register')}>
-                        <IconButton
-                            aria-label="show 17 new notifications"
-                            color="inherit"
-                        >
-                            <PersonAddIcon />
-                        </IconButton>
-                        <p>{t('header.menu.register')}</p>
-                    </MenuItem>
-                </>
-            )}
-            {userIsAuth ? (
-                <>
-                    <MenuItem
-                        onClick={() => {
-                            router.push('/profile');
-                        }}
-                    >
-                        <IconButton
-                            aria-label="account of current user"
-                            aria-controls="primary-search-account-menu"
-                            aria-haspopup="true"
-                            color="inherit"
-                        >
-                            <AccountCircle />
-                        </IconButton>
-                        <p>{t('header.menu.profile')}</p>
-                    </MenuItem>
-                    <MenuItem
-                        onClick={() => {
-                            router.push('/editor/add');
-                        }}
-                    >
-                        <IconButton
-                            aria-label="account of current user"
-                            aria-controls="primary-search-account-menu"
-                            aria-haspopup="true"
-                            color="inherit"
-                        >
-                            <EditIcon />
-                        </IconButton>
-                        <p>{t('header.menu.create_article')}</p>
-                    </MenuItem>
-                    {isAdmin ? (
-                        <MenuItem onClick={() => router.push('/admin')}>
-                            <IconButton aria-label="admin" color="inherit">
-                                <AdminPanelSettingsIcon />
-                            </IconButton>
-                            <p>{t('header.menu.admin')}</p>
-                        </MenuItem>
-                    ) : null}
-                    <MenuItem
-                        onClick={() => {
-                            dispatch(logoutAction());
-                        }}
-                    >
-                        <IconButton
-                            aria-label="account of current user"
-                            aria-controls="primary-search-account-menu"
-                            aria-haspopup="true"
-                            color="inherit"
-                        >
-                            <LogoutIcon />
-                        </IconButton>
-                        <p>{t('header.menu.logout')}</p>
-                    </MenuItem>
-                </>
-            ) : null}
-            <MenuItem onClick={() => { router.push('/news'); handleMobileMenuClose(); }}>
-                <IconButton aria-label={t('header.menu.news')} color="inherit">
-                    <NewspaperIcon />
-                </IconButton>
-                <p>{t('header.menu.news')}</p>
-            </MenuItem>
-            <MenuItem onClick={() => { router.push('/lessons'); handleMobileMenuClose(); }}>
-                <IconButton aria-label={t('header.menu.lessons')} color="inherit">
-                    <SchoolIcon />
-                </IconButton>
-                <p>{t('header.menu.lessons')}</p>
-            </MenuItem>
-            <MenuItem onClick={() => router.push('/contacts')}>
-                <IconButton
-                    aria-label="show 17 new notifications"
-                    color="inherit"
-                >
-                    <AlternateEmailIcon />
-                </IconButton>
-                <p>{t('header.menu.contacts')}</p>
-            </MenuItem>
-        </Menu>
-    );
+    const writeHref = userIsAuth ? '/editor/add' : '/login';
 
     return (
-        <Box
-            sx={{
-                flexGrow: 1,
-                mb: 3,
-                position: 'sticky',
-                top: 0,
-                zIndex: 3,
-                left: 0,
-            }}
-            component="form"
-            onSubmit={handleSubmit}
-        >
-            <AppBar color="primary" position="static">
-                <Container maxWidth="md" disableGutters>
-                    <Toolbar>
-                        <Box
-                            className={isMobile ? style.mobileLogo : style.logo}
-                            onClick={() => router.push('/')}
-                        ></Box>
-                        <TextField
-                            value={values.text}
-                            onChange={handleChange('text')}
-                            size="small"
-                            sx={{
-                                m: 1,
-                                ml: 2,
-                                width: '25vw',
-                                minWidth: isMobile ? '200px' : '240px',
-                                '& .MuiOutlinedInput-root': {
-                                    backgroundColor: 'background.paper',
-                                },
-                            }}
-                            InputProps={{
-                                endAdornment: (
-                                    <InputAdornment position="start">
-                                        <IconButton
-                                            color="inherit"
-                                            type="submit"
-                                        >
-                                            <SearchIcon />
-                                        </IconButton>
-                                    </InputAdornment>
-                                ),
-                            }}
+        <>
+            <a className={style.skip} href="#main">
+                {t('nav.skip_to_content')}
+            </a>
+            <header className={style.header}>
+                <div className={style.wrap}>
+                    <Link className={style.logo} href="/" aria-label="Bel-Geek">
+                        <span className={style.logoMark} aria-hidden="true" />
+                        <span className={style.logoText}>Bel-Geek</span>
+                    </Link>
+
+                    <nav className={style.nav} aria-label={t('nav.main_nav')}>
+                        {MAIN_NAV.map((item) => {
+                            const active = isNavItemActive(item, pathname);
+                            return (
+                                <Link
+                                    key={item.href}
+                                    href={item.href}
+                                    className={active ? style.navActive : undefined}
+                                    aria-current={active ? 'page' : undefined}
+                                >
+                                    {t(item.labelKey)}
+                                </Link>
+                            );
+                        })}
+                    </nav>
+
+                    <form
+                        className={style.search}
+                        role="search"
+                        onSubmit={(event) => {
+                            event.preventDefault();
+                            submitSearch(search);
+                        }}
+                    >
+                        <SearchIcon className={style.searchIcon} aria-hidden="true" />
+                        <input
+                            ref={searchRef}
+                            type="search"
+                            value={search}
+                            onChange={(event) => setSearch(event.target.value)}
+                            placeholder={t('nav.search_placeholder')}
+                            aria-label={t('nav.search')}
                         />
-                        <Box sx={{ flexGrow: 1 }} />
-                        <Box sx={{ display: 'flex', alignItems: 'center' }}>
-                            <IconButton
-                                color="inherit"
-                                aria-label={t('header.menu.news')}
-                                title={t('header.menu.news')}
-                                onClick={() => router.push('/news')}
-                            >
-                                <NewspaperIcon />
-                            </IconButton>
-                            <ThemeToggle />
-                            <LanguageSwitcher />
-                            <IconButton
-                                size="large"
-                                aria-label="show more"
-                                aria-controls={mobileMenuId}
-                                aria-haspopup="true"
-                                onClick={handleMobileMenuOpen}
-                                color="inherit"
-                            >
-                                <MoreIcon />
-                            </IconButton>
-                        </Box>
-                    </Toolbar>
-                </Container>
-            </AppBar>
-            {renderMobileMenu}
-        </Box>
+                        <kbd aria-hidden="true">⌘K</kbd>
+                    </form>
+
+                    <span className={style.spacer} />
+
+                    <LanguageToggle className={style.lang} />
+
+                    <button
+                        type="button"
+                        className={`${style.iconBtn} ${style.mOnly}`}
+                        aria-label={t('nav.open_menu')}
+                        aria-expanded={menuOpen}
+                        onClick={() => setMenuOpen(true)}
+                    >
+                        <MenuRoundedIcon fontSize="small" />
+                    </button>
+
+                    <ThemeToggle className={style.iconBtn} />
+
+                    <Link className={style.write} href={writeHref}>
+                        <AddIcon fontSize="small" />
+                        {t('nav.write')}
+                    </Link>
+
+                    {userIsAuth ? (
+                        <button
+                            type="button"
+                            className={style.user}
+                            aria-label={t('nav.user_menu')}
+                            aria-haspopup="true"
+                            aria-expanded={Boolean(userAnchor)}
+                            onClick={(event) => setUserAnchor(event.currentTarget)}
+                        >
+                            <span className={style.avatar}>{getInitial(currentUser?.email)}</span>
+                        </button>
+                    ) : (
+                        <Link className={style.login} href="/login">
+                            {t('header.menu.login')}
+                        </Link>
+                    )}
+                </div>
+            </header>
+
+            <Menu
+                anchorEl={userAnchor}
+                open={Boolean(userAnchor)}
+                onClose={() => setUserAnchor(null)}
+                anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+                transformOrigin={{ vertical: 'top', horizontal: 'right' }}
+            >
+                <MenuItem onClick={() => router.push('/profile')}>
+                    <ListItemIcon>
+                        <AccountCircle fontSize="small" />
+                    </ListItemIcon>
+                    {t('header.menu.profile')}
+                </MenuItem>
+                {isAdmin ? (
+                    <MenuItem onClick={() => router.push('/admin')}>
+                        <ListItemIcon>
+                            <AdminPanelSettingsIcon fontSize="small" />
+                        </ListItemIcon>
+                        {t('header.menu.admin')}
+                    </MenuItem>
+                ) : null}
+                <MenuItem
+                    onClick={() => {
+                        setUserAnchor(null);
+                        dispatch(logoutAction());
+                    }}
+                >
+                    <ListItemIcon>
+                        <LogoutIcon fontSize="small" />
+                    </ListItemIcon>
+                    {t('header.menu.logout')}
+                </MenuItem>
+            </Menu>
+
+            <MobileMenu
+                open={menuOpen}
+                onClose={() => setMenuOpen(false)}
+                pathname={pathname}
+                userIsAuth={Boolean(userIsAuth)}
+                isAdmin={isAdmin}
+                onSearch={submitSearch}
+                onLogout={() => dispatch(logoutAction())}
+            />
+            <TabBar pathname={pathname} userIsAuth={Boolean(userIsAuth)} />
+        </>
     );
 };

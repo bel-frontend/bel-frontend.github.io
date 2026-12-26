@@ -42,7 +42,7 @@ const themeOptions: ThemeOption[] = [
     },
 ];
 
-export const ThemeToggle: React.FC = () => {
+export const ThemeToggle: React.FC<{ className?: string }> = ({ className }) => {
     const dispatch = useDispatch();
     const { t } = useTranslation();
     const themeMode = useSelector(themeModeSelector);
@@ -79,6 +79,7 @@ export const ThemeToggle: React.FC = () => {
     return (
         <>
             <IconButton
+                className={className}
                 color="inherit"
                 onClick={handleClick}
                 aria-label={t('theme.toggle')}

@@ -278,8 +278,33 @@
             "copy_url_tooltip": "Націсні каб скапіраваць URL",
             "image_alt": "выява"
         },
+        "nav": {
+            "articles": "Артыкулы",
+            "lessons": "Урокі",
+            "news": "Коратка",
+            "contacts": "Кантакты",
+            "home": "Галоўная",
+            "write": "Напісаць",
+            "write_article": "Напісаць артыкул",
+            "me": "Я",
+            "sections": "Раздзелы",
+            "projects": "Праекты",
+            "community": "Супольнасць",
+            "search_placeholder": "Пошук артыкулаў",
+            "search": "Пошук",
+            "open_menu": "Адкрыць меню раздзелаў",
+            "close_menu": "Закрыць меню",
+            "skip_to_content": "Перайсці да зместу",
+            "main_nav": "Галоўная навігацыя",
+            "user_menu": "Меню карыстальніка",
+            "language": "Мова"
+        },
         "footer": {
-            "copyright": "Copyright © Bel-Geek.com - Тэхналогіі і Навука"
+            "copyright": "Copyright © Bel-Geek.com - Тэхналогіі і Навука",
+            "tagline": "Тэхналогіі і навука на беларускай мове. Адкрытая пляцоўка для аўтараў.",
+            "disclaimer": "блог супольнасці пра тэхналогіі. Не з'яўляецца СМІ.",
+            "support": "Падтрымаць праект",
+            "become_author": "Стаць аўтарам"
         },
         "error": { "describe_error": "Калі ласка, апішыце памылку" },
         "support": {
@@ -592,8 +617,33 @@
             "copy_url_tooltip": "Click to copy URL",
             "image_alt": "image"
         },
+        "nav": {
+            "articles": "Articles",
+            "lessons": "Lessons",
+            "news": "In brief",
+            "contacts": "Contacts",
+            "home": "Home",
+            "write": "Write",
+            "write_article": "Write an article",
+            "me": "Me",
+            "sections": "Sections",
+            "projects": "Projects",
+            "community": "Community",
+            "search_placeholder": "Search articles",
+            "search": "Search",
+            "open_menu": "Open sections menu",
+            "close_menu": "Close menu",
+            "skip_to_content": "Skip to content",
+            "main_nav": "Main navigation",
+            "user_menu": "User menu",
+            "language": "Language"
+        },
         "footer": {
-            "copyright": "Copyright © Bel-Geek.com - Technologies and Science"
+            "copyright": "Copyright © Bel-Geek.com - Technologies and Science",
+            "tagline": "Technology and science in Belarusian. An open platform for authors.",
+            "disclaimer": "a community blog about technology. Not a mass media outlet.",
+            "support": "Support the project",
+            "become_author": "Become an author"
         },
         "error": { "describe_error": "Please describe the error" },
         "support": {

@@ -8,6 +8,13 @@
     border: none;
 }
 
+// На мабільнай не перакрываем ніжнюю панэль (tabbar)
+@media (max-width: 899.98px) {
+    .scrollToTopBtn {
+        top: calc(100svh - 150px);
+    }
+}
+
 .arrowUp {
     width: 0;
     height: 0;
