@@ -88,7 +88,6 @@ const SignUp = () => {
                 component="form"
                 onSubmit={handleSubmit}
                 noValidate
-                minHeight={'70vh'}
             >
                 <TextField
                     margin="dense"

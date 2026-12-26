@@ -1,6 +1,4 @@
-// Стужка навін. Выкарыстоўвае CSS-токены з src/styles/index.scss (светлая/цёмная тэма)
-// Селектары спасылак маюць прэфікс `:root .page a…`, бо глабальнае `body.dark-mode a:not(.MuiButtonBase-root)`
-// у index.scss інакш перабівае колеры.
+// Стужка «Коратка». Токены — з src/styles/index.scss; рэтра-перавызначэнні — у канцы файла.
 
 $radius: 0;
 $radius-sm: 0;
@@ -70,7 +68,7 @@ $radius-sm: 0;
     display: inline-flex;
     align-items: center;
     flex-shrink: 0;
-    border-radius: $radius-sm;
+    border-radius: 0;
     text-decoration: none;
     white-space: nowrap;
     transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
@@ -132,7 +130,7 @@ $radius-sm: 0;
     flex-direction: column;
     overflow: hidden;
     border: 1px solid var(--color-border);
-    border-radius: $radius;
+    border-radius: 0;
     background: var(--color-bg-paper);
     transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 
@@ -329,7 +327,7 @@ $radius-sm: 0;
 
 .detailMedia {
     overflow: hidden;
-    border-radius: $radius;
+    border-radius: 0;
     aspect-ratio: 16 / 9;
     background: var(--color-bg-elevated);
 
@@ -398,4 +396,199 @@ $radius-sm: 0;
         margin: 0;
         font-size: 1.25rem;
     }
+}
+
+// =========================================================
+// Рэтра-выгляд: кнопкі з рэльефам, цвёрдыя рамкі, без анімацый «плавання»
+// =========================================================
+$raised: inset -1px -1px var(--r-dk), inset 1px 1px var(--r-hi), inset -2px -2px var(--r-lo), inset 2px 2px var(--r-shade);
+$pressed: inset -1px -1px var(--r-hi), inset 1px 1px var(--r-dk), inset -2px -2px var(--r-shade), inset 2px 2px var(--r-lo);
+
+.page {
+    font-family: var(--font-ui);
+}
+
+.eyebrow {
+    color: var(--r-muted);
+    letter-spacing: 0.02em;
+}
+
+.pageTitle {
+    color: var(--r-heading);
+    font: 400 clamp(18px, 1vw + 12px, 26px) / 1.5 var(--font-pix);
+    letter-spacing: 0;
+}
+
+.categories {
+    mask-image: none;
+    padding: 2px 2px 6px;
+}
+
+:root .page a.chipLarge {
+    min-height: 28px;
+    padding: 3px 12px;
+    border: 0;
+    background: var(--r-face);
+    color: var(--r-ink);
+    box-shadow: $raised;
+    transition: none;
+
+    &:hover,
+    &:focus {
+        border: 0;
+        color: var(--r-ink);
+    }
+
+    &[aria-current='page'] {
+        padding: 4px 11px 2px 13px;
+        background: var(--r-face);
+        color: var(--r-ink);
+        font-weight: 700;
+        box-shadow: $pressed;
+    }
+
+    &:focus-visible {
+        outline: 1px dotted var(--r-ink);
+        outline-offset: -5px;
+    }
+}
+
+:root .page a.chip {
+    padding: 0 5px;
+    border: 1px solid var(--r-lo);
+    background: var(--r-face);
+    color: var(--r-ink);
+    font-size: 11px;
+    font-weight: 400;
+
+    &:hover,
+    &:focus {
+        background: var(--r-sel);
+        color: var(--r-sel-ink);
+    }
+}
+
+.card {
+    border: 1px solid var(--r-dk);
+    background: var(--r-pane);
+    transition: none;
+
+    &:hover {
+        border-color: var(--r-dk);
+        box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.25);
+        transform: none;
+    }
+
+    &:focus-within {
+        outline: 1px dotted var(--r-ink);
+    }
+}
+
+.cardMedia {
+    position: relative;
+    border-bottom: 1px solid var(--r-dk);
+    background: #000080;
+
+    img {
+        transition: none;
+    }
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.08) 0 1px, transparent 1px 3px);
+        pointer-events: none;
+    }
+}
+
+.card:hover .cardMedia img {
+    transform: none;
+}
+
+.cardTitle {
+    font-weight: 700;
+}
+
+:root .page .card:hover a.cardLink {
+    background: var(--r-sel);
+    color: var(--r-sel-ink);
+}
+
+.meta,
+.excerpt {
+    color: var(--r-muted);
+}
+
+:root .page .pagination a {
+    min-width: 32px;
+    padding: 3px 10px;
+    border: 0;
+    background: var(--r-face);
+    color: var(--r-ink);
+    box-shadow: $raised;
+
+    &:hover,
+    &:focus {
+        border: 0;
+        color: var(--r-ink);
+    }
+
+    &[aria-current='page'] {
+        background: var(--r-face);
+        color: var(--r-ink);
+        font-weight: 700;
+        box-shadow: $pressed;
+    }
+}
+
+.detailTitle {
+    font-family: var(--font-ui);
+    letter-spacing: -0.01em;
+}
+
+.detailMedia {
+    border: 2px solid var(--r-dk);
+}
+
+.detailContent {
+    font-family: var(--font-read);
+}
+
+:root .page a.sourceLink {
+    padding: 4px 14px;
+    background: var(--r-face);
+    color: var(--r-ink);
+    box-shadow:
+        inset 0 0 0 1px var(--r-dk),
+        inset -2px -2px var(--r-dk),
+        inset 2px 2px var(--r-hi),
+        inset -3px -3px var(--r-lo),
+        inset 3px 3px var(--r-shade);
+
+    &:hover,
+    &:focus {
+        background: var(--r-face);
+        color: var(--r-ink);
+    }
+
+    &:active {
+        box-shadow: $pressed;
+    }
+}
+
+.adminButton {
+    border: 0;
+    background: var(--r-face);
+    color: var(--color-error);
+    box-shadow: $raised;
+
+    &:active {
+        box-shadow: $pressed;
+    }
+}
+
+.related {
+    border-top: 1px solid var(--r-lo);
+    box-shadow: 0 1px var(--r-hi) inset;
 }

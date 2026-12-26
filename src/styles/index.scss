@@ -223,66 +223,72 @@ body.dark-mode {
         border-color: var(--color-border);
     }
 
-    // React Markdown Editor Lite dark mode
-    .rc-md-editor {
-        background-color: var(--color-bg-elevated) !important;
-        border-color: var(--color-border) !important;
+    // MUI-кампаненты стылізуюцца праз тэму (src/styles/theme.ts)
+}
 
-        .rc-md-navigation {
-            background-color: var(--color-bg) !important;
-            border-color: var(--color-border) !important;
+// Рэдактар Markdown (react-markdown-editor-lite) у рэтра-выглядзе, абедзве схемы
+.rc-md-editor {
+    border: 0 !important;
+    background-color: var(--r-face) !important;
+    box-shadow:
+        inset -1px -1px var(--r-dk),
+        inset 1px 1px var(--r-shade),
+        inset -2px -2px var(--r-lo),
+        inset 2px 2px var(--r-hi);
+    padding: 3px;
 
-            .button-wrap {
-                .button {
-                    color: var(--color-text) !important;
+    .rc-md-navigation {
+        background-color: var(--r-face) !important;
+        border-bottom: 1px solid var(--r-lo) !important;
+        box-shadow: 0 1px var(--r-hi);
 
-                    &:hover {
-                        color: var(--color-primary) !important;
-                    }
-                }
-            }
-        }
+        .button-wrap .button {
+            color: var(--r-ink) !important;
 
-        .editor-container {
-            .sec-md {
-                border-color: var(--color-border) !important;
-
-                .input {
-                    background-color: var(--color-bg-elevated) !important;
-                    color: var(--color-text) !important;
-
-                    &::placeholder {
-                        color: var(--color-text-secondary) !important;
-                    }
-                }
-            }
-
-            .sec-html {
-                background-color: var(--color-bg-elevated) !important;
-                color: var(--color-text) !important;
-            }
-        }
-
-        .drop-wrap {
-            background-color: var(--color-bg) !important;
-            border-color: var(--color-border) !important;
-
-            .list-item {
-                color: var(--color-text) !important;
-
-                &:hover {
-                    background-color: var(--color-brand-soft) !important;
-                }
+            &:hover {
+                background: var(--r-sel);
+                color: var(--r-sel-ink) !important;
             }
         }
     }
 
-    // MUI-кампаненты стылізуюцца праз тэму (src/styles/theme.ts)
-}
+    .editor-container {
+        margin-top: 2px;
 
-@font-face {
-    font-weight: normal;
-    font-style: normal;
+        .sec-md {
+            border-color: var(--r-lo) !important;
+
+            .input {
+                background-color: var(--r-pane) !important;
+                color: var(--r-ink) !important;
+                font-family: var(--font-mono) !important;
+
+                &::placeholder {
+                    color: var(--r-faint) !important;
+                }
+            }
+        }
+
+        .sec-html {
+            background-color: var(--r-pane) !important;
+            color: var(--r-ink) !important;
+        }
+    }
+
+    .drop-wrap {
+        background-color: var(--r-face) !important;
+        border: 0 !important;
+        box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.25);
+
+        .list-item {
+            color: var(--r-ink) !important;
+
+            &:hover {
+                background-color: var(--r-sel) !important;
+                color: var(--r-sel-ink) !important;
+            }
+        }
+    }
 }
 
 code {

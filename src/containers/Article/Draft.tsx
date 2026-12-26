@@ -1,12 +1,11 @@
 'use client';
 import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Box } from '@mui/material';
-import Chip from '@mui/material/Chip';
 import { useTranslation } from '@/modules/i18next';
 
 import { ArticleInterface } from '@/modules/artickles/types/article';
 import { EditLink } from '@/components';
+import { retro as r } from '@/components/Retro';
 import {
     getArtickleByIdRequest,
     getArtickleSelector,
@@ -29,26 +28,17 @@ const Draft = ({
     }, []);
 
     return article ? (
-        <>
-            <Box
-                sx={{
-                    display: 'flex',
-                    justifyContent: 'flex-end',
-                    alignItems: 'center',
-                    position: 'relative',
-                    top: '20px',
-                    gap: '10px',
-                }}
-            >
-                {article?.isBlocked ? (
-                    <Chip label={t('moderation.blocked_chip')} color="error" />
-                ) : (
-                    <Chip label={t('article.draft_chip')} color="warning" />
-                )}
-                <EditLink id={id} meta={article?.meta} />
-            </Box>
-            <ArticleView article={article} />
-        </>
+        <ArticleView
+            article={article}
+            toolbarExtra={
+                <>
+                    <span className={r.note} style={{ padding: '2px 8px' }}>
+                        {article?.isBlocked ? t('moderation.blocked_chip') : t('article.draft_chip')}
+                    </span>
+                    <EditLink id={id} meta={article?.meta} />
+                </>
+            }
+        />
     ) : null;
 };
 

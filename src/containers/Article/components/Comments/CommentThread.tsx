@@ -122,7 +122,7 @@ export const CommentThread = ({
                                     mt: 1.5,
                                     ml: -1,
                                     fontWeight: 600,
-                                    borderRadius: 999,
+                                    borderRadius: 0,
                                 }}
                             >
                                 {t('article.comments.continue_thread')} →
@@ -153,7 +153,7 @@ export const CommentThread = ({
                 bgcolor: 'background.paper',
                 border: 1,
                 borderColor: 'divider',
-                borderRadius: '16px',
+                borderRadius: 0,
             }}
         >
             {thread}

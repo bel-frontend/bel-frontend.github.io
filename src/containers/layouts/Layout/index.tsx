@@ -22,7 +22,9 @@ const getPageWindow = (pathname: string) => {
         return page;
     }
     const section = MAIN_NAV.find((item) => item.href !== '/' && isNavItemActive(item, pathname));
-    return section ? { labelKey: section.labelKey, icon: section.icon } : { labelKey: '', icon: 'computer' as const };
+    return section
+        ? { labelKey: section.labelKey, icon: section.icon, ownWindow: false }
+        : { labelKey: '', icon: 'computer' as const, ownWindow: false };
 };
 
 /**
@@ -43,6 +45,10 @@ export const Layout = ({ children, style: sx = {}, ...props }: any) => {
             {showHeader !== false ? <Taskbar userIsAuth={Boolean(userIsAuth)} /> : null}
             {isHome ? (
                 <main id="main" tabIndex={-1} className={style.main}>
+                    {children}
+                </main>
+            ) : page.ownWindow ? (
+                <main id="main" tabIndex={-1} className={`${style.main} ${style.page}`} style={{ maxWidth: 1280 }}>
                     {children}
                 </main>
             ) : (

@@ -32,14 +32,14 @@ const NewsDetail = async ({ id }: { id: string }) => {
     const relatedItems = related.filter((item) => item._id !== news._id).slice(0, 3);
 
     return (
-        <main className={styles.page}>
+        <div className={styles.page}>
             <script
                 type="application/ld+json"
                 // JSON.stringify + замена '<' абараняе ад закрыцця тэга праз кантэнт
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(buildJsonLd(news)).replace(/</g, '\\u003c') }}
             />
             <nav aria-label="Навігацыя" className={styles.breadcrumbs}>
-                <Link href="/news">Навіны</Link>
+                <Link href="/news">Коратка</Link>
                 <span aria-hidden="true">/</span>
                 <Link href={`/news?category=${news.category}`}>{getCategoryLabel(news.category)}</Link>
             </nav>
@@ -80,7 +80,7 @@ const NewsDetail = async ({ id }: { id: string }) => {
                     </div>
                 </section>
             ) : null}
-        </main>
+        </div>
     );
 };
 

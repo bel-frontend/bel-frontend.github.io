@@ -2,10 +2,12 @@
 import React, { useState, memo } from 'react';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { darcula } from 'react-syntax-highlighter/dist/esm/styles/prism';
+import { useTranslation } from '@/modules/i18next';
 import style from './style.module.scss';
 
 export const CodeBlock = memo(
     ({ language, children }: { language: string; children: string }) => {
+        const { t } = useTranslation();
         const [copied, setCopied] = useState(false);
 
         const handleCopy = async () => {
@@ -21,11 +23,11 @@ export const CodeBlock = memo(
         return (
             <div className={style.codeBlock}>
                 <div className={style.codeHeader}>
-                    <span className={style.language}>{language}</span>
+                    <span className={style.language}>C:\&gt; {language}</span>
                     <button
                         className={style.copyButton}
                         onClick={handleCopy}
-                        aria-label="Copy code"
+                        aria-label={t('retro.copy_code')}
                     >
                         {copied ? (
                             <svg
@@ -56,7 +58,7 @@ export const CodeBlock = memo(
                                 <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                             </svg>
                         )}
-                        <span>{copied ? 'Copied!' : 'Copy'}</span>
+                        <span>{t(copied ? 'retro.copied' : 'retro.copy')}</span>
                     </button>
                 </div>
                 {/* @ts-ignore */}
@@ -67,8 +69,9 @@ export const CodeBlock = memo(
                         margin: 0,
                         borderRadius: 0,
                         fontSize: '14px',
-                        padding: '1rem',
-                        background: '#2b2b2b',
+                        padding: '10px 12px',
+                        background: '#000',
+                        fontFamily: 'var(--font-mono)',
                     }}
                     showLineNumbers={true}
                 >

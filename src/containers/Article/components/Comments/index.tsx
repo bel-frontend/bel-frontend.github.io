@@ -153,7 +153,7 @@ export const Comments = ({
             <Box
                 id="comments"
                 component="section"
-                mt={6}
+                mt={2}
                 sx={{
                     scrollMarginTop: 96,
                     '& .MuiButton-root': { textTransform: 'none' },
@@ -174,7 +174,7 @@ export const Comments = ({
                             sx={{
                                 px: 1.25,
                                 py: 0.25,
-                                borderRadius: 999,
+                                borderRadius: 0,
                                 fontSize: '0.85rem',
                                 fontWeight: 700,
                                 bgcolor: 'action.selected',
@@ -220,7 +220,7 @@ export const Comments = ({
                             <Button
                                 size="small"
                                 onClick={() => focusThread(null)}
-                                sx={{ fontWeight: 600, borderRadius: 999 }}
+                                sx={{ fontWeight: 600, borderRadius: 0 }}
                             >
                                 ← {t('article.comments.back_to_all')}
                             </Button>
@@ -241,7 +241,7 @@ export const Comments = ({
                                 border: 1,
                                 borderStyle: 'dashed',
                                 borderColor: 'divider',
-                                borderRadius: '16px',
+                                borderRadius: 0,
                             }}
                         >
                             <ForumOutlinedIcon

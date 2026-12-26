@@ -9,7 +9,7 @@
     appearance: none;
     background: transparent;
     border: 0;
-    border-radius: 4px;
+    border-radius: 0;
     padding: 0 6px;
     font: inherit;
     font-size: 0.875rem;
@@ -21,93 +21,24 @@
     }
 }
 
+// «Упалае» поле, як і астатнія палі ўводу
 .textarea {
     width: 100%;
-    padding: 8px 14px;
-
-    border-color: rgb(196 196 196);
-    border-radius: 5px;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 0;
     box-sizing: border-box;
+    background-color: var(--r-pane);
+    color: var(--r-ink);
+    font: 14px/1.5 var(--font-ui);
+    box-shadow:
+        inset -1px -1px var(--r-hi),
+        inset 1px 1px var(--r-lo),
+        inset -2px -2px var(--r-shade),
+        inset 2px 2px var(--r-dk);
 
-    &:hover {
-        border-color: rgba(0, 0, 0, 0.87);
-    }
-
-    &:focus,
-    &:active {
-        border-color: #556cd6;
-        outline-color: #556cd6;
-    }
-
-    :global(body.dark-mode) & {
-        background-color: #1e1e1e;
-        color: #e0e0e0;
-        border-color: rgba(255, 255, 255, 0.23);
-
-        &:hover {
-            border-color: rgba(255, 255, 255, 0.5);
-        }
-
-        &:focus,
-        &:active {
-            border-color: #7986cb;
-            outline-color: #7986cb;
-        }
-    }
-}
-
-// Dark mode styles for react-markdown-editor-lite
-:global(body.dark-mode) {
-    .rc-md-editor {
-        background-color: #1e1e1e;
-        border-color: rgba(255, 255, 255, 0.23);
-
-        .rc-md-navigation {
-            background-color: #2d2d2d;
-            border-color: rgba(255, 255, 255, 0.12);
-
-            .button-wrap {
-                .button {
-                    color: #e0e0e0;
-
-                    &:hover {
-                        color: #7986cb;
-                    }
-                }
-            }
-        }
-
-        .editor-container {
-            .sec-md {
-                border-color: rgba(255, 255, 255, 0.12);
-
-                .input {
-                    background-color: #1e1e1e;
-                    color: #e0e0e0;
-
-                    &::placeholder {
-                        color: #b0b0b0;
-                    }
-                }
-            }
-
-            .sec-html {
-                background-color: #1e1e1e;
-                color: #e0e0e0;
-            }
-        }
-
-        .drop-wrap {
-            background-color: #2d2d2d;
-            border-color: rgba(255, 255, 255, 0.12);
-
-            .list-item {
-                color: #e0e0e0;
-
-                &:hover {
-                    background-color: rgba(121, 134, 203, 0.2);
-                }
-            }
-        }
+    &:focus {
+        outline: 1px dotted var(--r-ink);
+        outline-offset: -4px;
     }
 }

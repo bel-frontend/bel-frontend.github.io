@@ -1,0 +1,229 @@
+// «Чытанка»: акно артыкула (крыніца — design/retro, старонка #article)
+$a: 'a:not(.MuiButtonBase-root)';
+
+.reader {
+    font: 13px/1.4 var(--font-ui);
+}
+
+.body {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    gap: 3px;
+    align-items: start;
+}
+
+.extra {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+}
+
+// ---------- Змест ----------
+.toc {
+    position: sticky;
+    top: 8px;
+    max-height: calc(100svh - var(--taskbar) - 24px);
+    padding: 8px 6px;
+    overflow: auto;
+    font-size: 12px;
+
+    b {
+        display: block;
+        margin: 0 0 6px 3px;
+    }
+
+    ul {
+        display: grid;
+        gap: 1px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    #{$a} {
+        display: flex;
+        align-items: flex-start;
+        gap: 4px;
+        padding: 1px 3px;
+        color: var(--r-ink);
+        text-decoration: none;
+
+        svg {
+            margin-top: 1px;
+        }
+
+        &:hover,
+        &:focus-visible {
+            background: var(--r-sel);
+            color: var(--r-sel-ink);
+            outline: none;
+        }
+    }
+}
+
+.sub {
+    padding-left: 14px;
+}
+
+// ---------- «Паперка» з тэкстам ----------
+.paper {
+    grid-column: 2;
+    min-width: 0;
+    padding: 28px clamp(16px, 4vw, 56px) 40px;
+}
+
+.wide {
+    grid-column: 1 / -1;
+}
+
+.doc {
+    max-width: 70ch;
+    margin: 0 auto;
+    font: var(--doc-size, 18px) / 1.7 var(--font-read);
+    overflow-wrap: break-word;
+
+    // тэкст Markdown — чытэльным шрыфтам, а не інтэрфейсным
+    p,
+    li {
+        font-size: 1em !important;
+    }
+}
+
+.after {
+    max-width: 70ch;
+    margin: 28px auto 0;
+    font: 14px/1.5 var(--font-ui);
+}
+
+.crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    color: var(--r-muted);
+    font: 12px/1.4 var(--font-ui);
+
+    #{$a} {
+        color: var(--r-link);
+    }
+}
+
+.title {
+    margin: 10px 0 8px;
+    font: 700 clamp(26px, 1.6vw + 16px, 38px) / 1.15 var(--font-ui);
+    letter-spacing: -0.01em;
+}
+
+.lead {
+    margin: 0 0 14px;
+    color: var(--r-muted);
+    font-size: 1.1em;
+}
+
+.byline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+    margin-bottom: 18px;
+    padding: 8px 0;
+    border-top: 1px solid var(--r-lo);
+    border-bottom: 1px solid var(--r-lo);
+    font: 12px/1.4 var(--font-ui);
+}
+
+.ava {
+    display: inline-grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    background: #000080;
+    color: #fff;
+    font: 400 9px/1 var(--font-pix);
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+
+    #{$a} {
+        padding: 0 5px;
+        border: 1px solid var(--r-lo);
+        background: var(--r-face);
+        color: var(--r-ink);
+        font-size: 11px;
+        line-height: 16px;
+        text-decoration: none;
+
+        &:hover {
+            background: var(--r-sel);
+            color: var(--r-sel-ink);
+        }
+    }
+}
+
+// «Уласцівасці» артыкула
+.props {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 12px;
+    margin-top: 8px;
+    padding: 12px;
+    font: 13px/1.5 var(--font-ui);
+
+    p {
+        margin: 2px 0 8px;
+    }
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.hideM {
+    white-space: nowrap;
+}
+
+@media (max-width: 1023.98px) {
+    .body {
+        grid-template-columns: 1fr;
+    }
+
+    .toc {
+        display: none;
+    }
+
+    .paper {
+        grid-column: 1;
+    }
+}
+
+@media (max-width: 759.98px) {
+    .hideM {
+        display: none;
+    }
+
+    .paper {
+        padding: 18px 14px 28px;
+    }
+
+    .extra {
+        margin-left: 0;
+    }
+}
+
+@media print {
+    .toc {
+        display: none;
+    }
+
+    .paper {
+        grid-column: 1 / -1;
+        box-shadow: none;
+    }
+}

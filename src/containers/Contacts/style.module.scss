@@ -1,0 +1,66 @@
+$a: 'a:not(.MuiButtonBase-root)';
+
+.contacts {
+    h1 {
+        margin: 0 0 6px;
+        color: var(--r-heading);
+        font: 400 clamp(18px, 1vw + 12px, 24px) / 1.5 var(--font-pix);
+    }
+
+    p {
+        margin: 0 0 18px;
+        color: var(--r-muted);
+    }
+}
+
+.book {
+    width: 100%;
+    border-collapse: collapse;
+    font: 14px/1.4 var(--font-ui);
+
+    th {
+        padding: 3px 8px;
+        background: var(--r-face);
+        color: var(--r-ink);
+        font-weight: 400;
+        text-align: left;
+        box-shadow:
+            inset -1px -1px var(--r-dk),
+            inset 1px 1px var(--r-hi),
+            inset -2px -2px var(--r-lo);
+    }
+
+    td {
+        padding: 6px 8px;
+        border-bottom: 1px dotted var(--r-lo);
+        vertical-align: top;
+    }
+
+    #{$a} {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 1px 3px;
+        color: var(--r-ink);
+        text-decoration: none;
+
+        &:hover,
+        &:focus-visible {
+            background: var(--r-sel);
+            color: var(--r-sel-ink);
+            outline: none;
+        }
+    }
+
+    small {
+        display: block;
+        padding-left: 25px;
+        color: var(--r-muted);
+    }
+}
+
+.address {
+    color: var(--r-muted);
+    font-family: var(--font-mono);
+    word-break: break-all;
+}

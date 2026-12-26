@@ -13,14 +13,14 @@ const NewsFeed = async ({ page, category }: { page: number; category?: string })
     const [featured, ...rest] = items;
 
     return (
-        <main className={styles.page}>
+        <div className={styles.page}>
             <header className={styles.pageHeader}>
-                <p className={styles.eyebrow}>Тэхналогіі · Навука · Гульні</p>
+                <p className={styles.eyebrow}>Дадатак да блога · Тэхналогіі · Навука · Гульні</p>
                 <h1 className={styles.pageTitle}>
-                    {activeCategory ? `Навіны: ${getCategoryLabel(activeCategory)}` : 'Навіны тэхналогій'}
+                    {activeCategory ? `Коратка: ${getCategoryLabel(activeCategory)}` : 'Коратка'}
                 </h1>
                 <p className={styles.lead}>
-                    Кароткія навіны са свету тэхнікі, софту і навукі па-беларуску. Без палітыкі.
+                    Кароткія пераказы тэх-навін з крыніцамі: тэхніка, софт і навука па-беларуску. Без палітыкі.
                 </p>
             </header>
 
@@ -40,7 +40,7 @@ const NewsFeed = async ({ page, category }: { page: number; category?: string })
             )}
 
             <NewsPagination page={page} totalPages={totalPages} category={activeCategory} />
-        </main>
+        </div>
     );
 };
 

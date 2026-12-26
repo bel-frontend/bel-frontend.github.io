@@ -1,6 +1,7 @@
 import * as React from 'react';
 import CardDft from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
+import { designBevel } from '@/styles/tokens';
 
 export const Card = ({ children, sx, ...props }: any) => {
     return (
@@ -8,9 +9,10 @@ export const Card = ({ children, sx, ...props }: any) => {
             sx={{
                 width: '100%',
                 height: '100%',
-                backgroundColor: 'background.paper',
-                borderRadius: 3,
-                boxShadow: 'var(--shadow-card)',
+                backgroundColor: 'var(--r-face)',
+                color: 'var(--r-ink)',
+                borderRadius: 0,
+                boxShadow: designBevel.window,
                 ...sx,
             }}
             {...props}

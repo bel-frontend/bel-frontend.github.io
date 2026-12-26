@@ -1,0 +1,58 @@
+.bsod {
+    display: grid;
+    place-items: center;
+    min-height: 100svh;
+    padding: 30px 20px;
+    background: #0000aa;
+    color: #fff;
+    font: 16px/1.6 var(--font-mono);
+
+    > div {
+        max-width: 680px;
+    }
+
+    p {
+        margin: 0 0 16px;
+    }
+
+    a {
+        color: #fff;
+        text-decoration: underline;
+
+        &:hover,
+        &:focus-visible {
+            background: #fff;
+            color: #0000aa;
+            outline: none;
+        }
+    }
+}
+
+.head {
+    display: table;
+    margin: 0 auto 24px !important;
+    padding: 0 8px;
+    background: #aaa;
+    color: #0000aa;
+    font-weight: 700;
+}
+
+.code {
+    color: #aaaaff;
+}
+
+.blink {
+    animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .blink {
+        animation: none;
+    }
+}

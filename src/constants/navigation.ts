@@ -39,16 +39,18 @@ export interface PageWindow {
     prefix: string;
     labelKey: string;
     icon: PixelIconName;
+    /** Старонка малюе сваё акно сама (без агульнага «C:\\BEL-GEEK\\…») */
+    ownWindow?: boolean;
 }
 
 /** Старонкі па-за галоўнымі раздзеламі атрымліваюць сваю кнопку на панэлі задач */
 export const PAGE_WINDOWS: PageWindow[] = [
-    { prefix: '/article', labelKey: 'retro.reader', icon: 'doc' },
+    { prefix: '/article', labelKey: 'retro.reader', icon: 'doc', ownWindow: true },
     { prefix: '/news', labelKey: 'nav.news', icon: 'news' },
     { prefix: '/contacts', labelKey: 'nav.contacts', icon: 'mail' },
     { prefix: '/profile', labelKey: 'retro.profile', icon: 'user' },
     { prefix: '/editor', labelKey: 'retro.editor', icon: 'pencil' },
-    { prefix: '/draft', labelKey: 'retro.editor', icon: 'pencil' },
+    { prefix: '/draft', labelKey: 'retro.reader', icon: 'doc', ownWindow: true },
     { prefix: '/admin', labelKey: 'retro.admin', icon: 'computer' },
 ];
 

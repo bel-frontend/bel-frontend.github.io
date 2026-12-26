@@ -1,85 +1,48 @@
 import React from 'react';
-import Paper from '@mui/material/Paper';
-import Typography from '@mui/material/Typography';
-import List from '@mui/material/List';
-import ListItem from '@mui/material/ListItem';
-import ListItemButton from '@mui/material/ListItemButton';
-import ListItemText from '@mui/material/ListItemText';
-import ListItemIcon from '@mui/material/ListItemIcon';
+import { PixelIcon, PixelIconName } from '@/components/Retro';
+import style from './style.module.scss';
 
-import {
-    Telegram,
-    Email,
-    RssFeed,
-    LinkedIn,
-    GitHub,
-} from '@mui/icons-material';
-
-const contacts = [
+const contacts: { name: string; note?: string; href: string; address: string; icon: PixelIconName }[] = [
+    { name: 'Email', href: 'mailto:goman.live.service@gmail.com', address: 'goman.live.service@gmail.com', icon: 'mail' },
+    { name: 'RSS', href: 'https://api.bel-geek.com/rss', address: 'api.bel-geek.com/rss', icon: 'news' },
+    { name: 'Тэлеграм', href: 'https://t.me/bel_frontend', address: 't.me/bel_frontend', icon: 'chat' },
+    { name: 'LinkedIn', href: 'https://www.linkedin.com/groups/14273255/', address: 'linkedin.com/groups/14273255', icon: 'user' },
     {
-        text: 'Email',
-        Icon: Email,
-        href: 'mailto:goman.live.service@gmail.com',
-        color: '#0081c5',
-    },
-    {
-        text: 'RSS',
-        Icon: RssFeed,
-        href: 'https://api.bel-geek.com/rss',
-        color: 'rgb(253,102,0)',
-    },
-    {
-        text: 'Тэлеграм',
-        Icon: Telegram,
-        href: 'https://t.me/bel_frontend',
-        color: '#00a8e5',
-    },
-    {
-        text: 'LinkedIn',
-        Icon: LinkedIn,
-        href: 'https://www.linkedin.com/groups/14273255/',
-        color: '#0072b0',
-    },
-    {
-        text: 'GitHub (сюды дасылайце тэхнічныя памылкі і заўвагі)',
-        Icon: GitHub,
+        name: 'GitHub',
+        note: 'сюды дасылайце тэхнічныя памылкі і заўвагі',
         href: 'https://github.com/bel-frontend/bel-frontend.github.io/issues',
-        color: '#1a1e22',
+        address: 'github.com/bel-frontend/…/issues',
+        icon: 'computer',
     },
 ];
 
-const Contacts = () => {
-    return (
-        <Paper sx={{ padding: 2 }}>
-            <Typography
-                variant="h1"
-                sx={{ paddingLeft: '30px', paddingBottom: '15px' }}
-            >
-                Нашы кантакты
-            </Typography>{' '}
-            <List
-                sx={{
-                    width: '100%',
-                    maxWidth: '100%',
-                    bgcolor: 'background.paper',
-                }}
-            >
-                {contacts.map(({ text, Icon, href, color }) => (
-                    <ListItem key={text} sx={{ width: '100%' }}>
-                        <ListItemButton
-                            component="a"
-                            target={'_blank'}
-                            href={href}
-                        >
-                            <ListItemIcon>
-                                <Icon sx={{ color }} />
-                            </ListItemIcon>
-                            <ListItemText primary={text} />
-                        </ListItemButton>
-                    </ListItem>
+/** Кантакты — «адрасная кніга» ў выглядзе табліцы */
+const Contacts = () => (
+    <div className={style.contacts}>
+        <h1>Нашы кантакты</h1>
+        <p>Пішыце, калі хочаце стаць аўтарам, знайшлі памылку або маеце ідэю.</p>
+        <table className={style.book}>
+            <thead>
+                <tr>
+                    <th scope="col">Назва</th>
+                    <th scope="col">Адрас</th>
+                </tr>
+            </thead>
+            <tbody>
+                {contacts.map(({ name, note, href, address, icon }) => (
+                    <tr key={name}>
+                        <td>
+                            <a href={href} target="_blank" rel="noopener noreferrer">
+                                <PixelIcon name={icon} />
+                                {name}
+                            </a>
+                            {note ? <small>{note}</small> : null}
+                        </td>
+                        <td className={style.address}>{address}</td>
+                    </tr>
                 ))}
-            </List>
-        </Paper>
-    );
-};
+            </tbody>
+        </table>
+    </div>
+);
 export default Contacts;

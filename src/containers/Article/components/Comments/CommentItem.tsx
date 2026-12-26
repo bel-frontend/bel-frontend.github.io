@@ -15,7 +15,7 @@ const actionButtonSx = {
     color: 'text.secondary',
     fontWeight: 600,
     fontSize: '0.8rem',
-    borderRadius: 999,
+    borderRadius: 0,
     minWidth: 0,
     px: { xs: 1, sm: 1.25 },
     '& .MuiButton-startIcon': { mr: 0.75 },

@@ -1,6 +1,6 @@
 import type { Metadata, ResolvingMetadata } from 'next';
 import React from 'react';
-import { redirect } from 'next/navigation';
+import { notFound } from 'next/navigation';
 
 import {
     getArtickleByIdRequest,
@@ -152,7 +152,6 @@ export async function generateMetadata(
             {
                 requestAction: getArtickleByIdRequest,
                 resultSelector: getArtickleSelector,
-                // onFailure: () => redirect('/404'),
             },
             { id },
         )) as ArticleInterface | null;
@@ -219,7 +218,7 @@ const Article = async ({
         {
             requestAction: getArtickleByIdRequest,
             resultSelector: getArtickleSelector,
-            onFailure: () => redirect('/404'),
+            onFailure: () => notFound(),
         },
         { id },
     );

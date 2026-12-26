@@ -5,10 +5,9 @@ export const AppButton = ({ sx, ...props }: ButtonProps) => {
         <Button
             disableElevation
             sx={{
-                borderRadius: 999,
+                borderRadius: 0,
                 px: 2,
-                py: 0.75,
-                fontWeight: 600,
+                py: 0.5,
                 ...sx,
             }}
             {...props}

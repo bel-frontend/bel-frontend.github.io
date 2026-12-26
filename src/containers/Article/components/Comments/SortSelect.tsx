@@ -29,7 +29,7 @@ export const SortSelect = ({
                     px: 1.5,
                     py: 0.25,
                     border: 'none',
-                    borderRadius: '999px !important',
+                    borderRadius: 0,
                     color: 'text.secondary',
                 },
                 '& .Mui-selected': {

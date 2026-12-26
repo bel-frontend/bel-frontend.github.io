@@ -4,10 +4,10 @@ $maxWidthMobile: 98vw;
 $maxHeight: 100svh;
 
 .background {
-    border-radius: 16px !important;
+    border-radius: 0;
     padding: 30px;
     @media (max-width: $md) {
-        border-radius: 0px !important;
+        border-radius: 0;
         width: 100%;
     }
 }

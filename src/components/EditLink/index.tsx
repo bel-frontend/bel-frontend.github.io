@@ -1,35 +1,29 @@
 'use client';
 import React from 'react';
+import Link from 'next/link';
 import { useSelector } from 'react-redux';
-import { useRouter } from 'next/navigation';
 import { USER_ROLES } from '@/constants/users';
-import IconButton from '@mui/material/IconButton';
-import { Box } from '@mui/material';
-import EditIcon from '@mui/icons-material/Edit';
+import { retro as r } from '@/components/Retro';
+import { useTranslation } from '@/modules/i18next';
 
 import { getCurrentUserSelector, currentUserIsAuth } from '@/modules/auth';
 import { checkPermission } from '@/utils/permissions';
 
+/** Кнопка «Рэдагаваць» для аўтара і адмінаў */
 const EditLink = ({ meta, id }: { meta: { user_id: string }; id: string }) => {
     const currentUser: any = useSelector(getCurrentUserSelector);
     const userIsAuth = useSelector(currentUserIsAuth);
-    const router = useRouter();
+    const { t } = useTranslation();
 
-    return userIsAuth &&
-        (checkPermission(currentUser, [
-            USER_ROLES.ADMIN,
-            USER_ROLES.SUPERADMIN,
-        ]) ||
-            currentUser?.user_id === meta?.user_id) ? (
-        <Box>
-            <IconButton
-                onClick={() => {
-                    router.push(`/editor/${id}`);
-                }}
-            >
-                <EditIcon />
-            </IconButton>
-        </Box>
+    const canEdit =
+        userIsAuth &&
+        (checkPermission(currentUser, [USER_ROLES.ADMIN, USER_ROLES.SUPERADMIN]) ||
+            currentUser?.user_id === meta?.user_id);
+
+    return canEdit ? (
+        <Link className={`${r.btn} ${r.btnSmall}`} href={`/editor/${id}`}>
+            ✎ {t('retro.edit')}
+        </Link>
     ) : null;
 };
 
