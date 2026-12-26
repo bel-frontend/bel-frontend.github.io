@@ -9,7 +9,7 @@
     appearance: none;
     background: transparent;
     border: 0;
-    border-radius: 0;
+    border-radius: var(--radius-sm);
     padding: 0 6px;
     font: inherit;
     font-size: 0.875rem;
@@ -26,16 +26,12 @@
     width: 100%;
     padding: 8px 10px;
     border: 0;
-    border-radius: 0;
+    border-radius: var(--radius-sm);
     box-sizing: border-box;
     background-color: var(--r-pane);
     color: var(--r-ink);
     font: 14px/1.5 var(--font-ui);
-    box-shadow:
-        inset -1px -1px var(--r-hi),
-        inset 1px 1px var(--r-lo),
-        inset -2px -2px var(--r-shade),
-        inset 2px 2px var(--r-dk);
+    box-shadow: var(--bv-sunken);
 
     &:focus {
         outline: 1px dotted var(--r-ink);

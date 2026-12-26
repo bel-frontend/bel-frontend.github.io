@@ -142,6 +142,130 @@ body {
     --color-text-secondary: var(--r-muted);
     --color-selection: var(--r-sel);
     --color-header: var(--r-face);
+
+    // Рэльеф (кнопкі, вокны, палі). Рэтра — аб'ёмныя рамкі, «класічны» выгляд — плоскія.
+    // Міксіны ў _retro.scss і MUI-тэма (designBevel) бяруць менавіта гэтыя зменныя.
+    --bv-raised: inset -1px -1px var(--r-dk), inset 1px 1px var(--r-hi), inset -2px -2px var(--r-lo),
+        inset 2px 2px var(--r-shade);
+    --bv-pressed: inset -1px -1px var(--r-hi), inset 1px 1px var(--r-dk), inset -2px -2px var(--r-shade),
+        inset 2px 2px var(--r-lo);
+    --bv-sunken: inset -1px -1px var(--r-hi), inset 1px 1px var(--r-lo), inset -2px -2px var(--r-shade),
+        inset 2px 2px var(--r-dk);
+    --bv-field: inset -1px -1px var(--r-hi), inset 1px 1px var(--r-lo);
+    --bv-frame: inset -1px -1px var(--r-dk), inset 1px 1px var(--r-shade), inset -2px -2px var(--r-lo),
+        inset 2px 2px var(--r-hi);
+    --bv-drop: 4px 4px 0 rgba(0, 0, 0, 0.25);
+    --bv-window: var(--bv-frame), var(--bv-drop);
+    --bv-default: inset 0 0 0 1px var(--r-dk), inset -2px -2px var(--r-dk), inset 2px 2px var(--r-hi),
+        inset -3px -3px var(--r-lo), inset 3px 3px var(--r-shade);
+    --bv-tab: inset 1px 1px var(--r-hi), inset -1px 0 var(--r-dk), inset -2px 0 var(--r-lo);
+    --r-title-ink: #ffffff;
+}
+
+// =========================================================
+// «Класічны» выгляд (src/modules/design): плоскія карткі, скругленні, звычайны шрыфт,
+// палітра першай версіі сайта. Структура (вокны, панэль задач) тая ж.
+// Начная схема — па змаўчанні, светлая — разам з .light-mode.
+// =========================================================
+body.design-classic {
+    --r-desk: #0b1220;
+    --r-desk-dot: transparent;
+    --r-face: #111a2c;
+    --r-pane: #111a2c;
+    --r-hi: transparent;
+    --r-shade: transparent;
+    --r-lo: rgba(148, 163, 184, 0.28);
+    --r-dk: rgba(148, 163, 184, 0.28);
+    --r-ink: #e2e8f0;
+    --r-muted: #a8b6cc;
+    --r-faint: #7b8aa3;
+    --r-sel: #7c9dff;
+    --r-sel-ink: #070b16;
+    --r-title: transparent;
+    --r-title-off: transparent;
+    --r-title-off-ink: #e2e8f0;
+    --r-title-ink: #e2e8f0;
+    --r-link: #80cbc4;
+    --r-heading: #e2e8f0;
+    --r-accent: #4db6ac;
+    --r-note: #1a2540;
+    --r-hatch: transparent;
+
+    --color-primary: #7c9dff;
+    --color-primary-hover: #9db4ff;
+    --color-secondary: #4db6ac;
+    --color-link-hover: #b2dfdb;
+    --color-error: #f48fb1;
+    --color-bg-elevated: #1a2540;
+    --color-border: rgba(148, 163, 184, 0.28);
+    --color-code: #f48fb1;
+    --color-brand-soft: rgba(124, 157, 255, 0.16);
+    --gradient-brand: linear-gradient(90deg, #7c9dff, #4db6ac);
+    --shadow-card: 0 8px 24px rgba(2, 6, 23, 0.45);
+    --shadow-card-lg: 0 12px 32px rgba(2, 6, 23, 0.5);
+
+    --bv-raised: inset 0 0 0 1px var(--color-border);
+    --bv-pressed: inset 0 0 0 1px var(--color-primary);
+    --bv-sunken: inset 0 0 0 1px var(--color-border);
+    --bv-field: inset 0 0 0 1px var(--color-border);
+    --bv-frame: 0 0 0 1px var(--color-border);
+    --bv-drop: var(--shadow-card);
+    --bv-default: inset 0 0 0 1px var(--color-primary);
+    --bv-tab: inset 0 0 0 1px var(--color-border);
+
+    --radius-sm: 8px;
+    --radius: 12px;
+    --radius-lg: 16px;
+    --radius-pill: 999px;
+    --font-ui: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --font-sans: var(--font-ui);
+    --font-pix: var(--font-ui);
+    --font-read: var(--font-ui);
+    --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    --gradient-bg-fade: linear-gradient(
+        to bottom,
+        rgba(17, 26, 44, 0) 0%,
+        rgba(17, 26, 44, 0.7) 50%,
+        rgba(17, 26, 44, 1)
+    );
+}
+
+body.design-classic.light-mode {
+    --r-desk: #f1f5f9;
+    --r-face: #ffffff;
+    --r-pane: #ffffff;
+    --r-lo: rgba(15, 23, 42, 0.12);
+    --r-dk: rgba(15, 23, 42, 0.12);
+    --r-ink: #0f172a;
+    --r-muted: #475569;
+    --r-faint: #64748b;
+    --r-sel: #2563eb;
+    --r-sel-ink: #ffffff;
+    --r-title-off-ink: #0f172a;
+    --r-title-ink: #0f172a;
+    --r-link: #1d4ed8;
+    --r-heading: #0f172a;
+    --r-accent: #0f766e;
+    --r-note: #fefce8;
+
+    --color-primary: #2563eb;
+    --color-primary-hover: #1d4ed8;
+    --color-secondary: #0f766e;
+    --color-link-hover: #1e40af;
+    --color-error: #dc3d62;
+    --color-bg-elevated: #f1f5f9;
+    --color-border: rgba(15, 23, 42, 0.12);
+    --color-code: #d63384;
+    --color-brand-soft: rgba(37, 99, 235, 0.1);
+    --gradient-brand: linear-gradient(90deg, #2563eb, #0f766e);
+    --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.08);
+    --shadow-card-lg: 0 12px 32px rgba(15, 23, 42, 0.12);
+    --gradient-bg-fade: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.7) 50%,
+        rgba(255, 255, 255, 1)
+    );
 }
 
 @media (max-width: 759.98px) {
@@ -230,11 +354,7 @@ body.dark-mode {
 .rc-md-editor {
     border: 0 !important;
     background-color: var(--r-face) !important;
-    box-shadow:
-        inset -1px -1px var(--r-dk),
-        inset 1px 1px var(--r-shade),
-        inset -2px -2px var(--r-lo),
-        inset 2px 2px var(--r-hi);
+    box-shadow: var(--bv-frame);
     padding: 3px;
 
     .rc-md-navigation {
@@ -278,7 +398,7 @@ body.dark-mode {
     .drop-wrap {
         background-color: var(--r-face) !important;
         border: 0 !important;
-        box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.25);
+        box-shadow: var(--bv-drop);
 
         .list-item {
             color: var(--r-ink) !important;
@@ -412,11 +532,7 @@ span {
     height: 15px;
     background: var(--r-pane);
     color: var(--r-ink);
-    box-shadow:
-        inset -1px -1px var(--r-hi),
-        inset 1px 1px var(--r-lo),
-        inset -2px -2px var(--r-shade),
-        inset 2px 2px var(--r-dk);
+    box-shadow: var(--bv-sunken);
 
     svg {
         display: block;

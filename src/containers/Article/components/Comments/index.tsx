@@ -174,7 +174,7 @@ export const Comments = ({
                             sx={{
                                 px: 1.25,
                                 py: 0.25,
-                                borderRadius: 0,
+                                borderRadius: 'var(--radius-sm)',
                                 fontSize: '0.85rem',
                                 fontWeight: 700,
                                 bgcolor: 'action.selected',
@@ -220,7 +220,7 @@ export const Comments = ({
                             <Button
                                 size="small"
                                 onClick={() => focusThread(null)}
-                                sx={{ fontWeight: 600, borderRadius: 0 }}
+                                sx={{ fontWeight: 600, borderRadius: 'var(--radius-sm)' }}
                             >
                                 ← {t('article.comments.back_to_all')}
                             </Button>
@@ -241,7 +241,7 @@ export const Comments = ({
                                 border: 1,
                                 borderStyle: 'dashed',
                                 borderColor: 'divider',
-                                borderRadius: 0,
+                                borderRadius: 'var(--radius-sm)',
                             }}
                         >
                             <ForumOutlinedIcon

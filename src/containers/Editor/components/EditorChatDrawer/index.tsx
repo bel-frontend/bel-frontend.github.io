@@ -157,7 +157,7 @@ export const EditorChatDrawer = ({
                                         : 'flex-start',
                                 maxWidth: '90%',
                                 p: 1.5,
-                                borderRadius: 0,
+                                borderRadius: 'var(--radius-sm)',
                                 backgroundColor:
                                     message.role === 'user'
                                         ? 'primary.main'

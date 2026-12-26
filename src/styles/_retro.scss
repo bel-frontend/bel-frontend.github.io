@@ -2,41 +2,22 @@
 
 @mixin raised {
     background: var(--r-face);
-    box-shadow:
-        inset -1px -1px var(--r-dk),
-        inset 1px 1px var(--r-hi),
-        inset -2px -2px var(--r-lo),
-        inset 2px 2px var(--r-shade);
+    box-shadow: var(--bv-raised);
 }
 
 @mixin sunken {
     background: var(--r-pane);
-    box-shadow:
-        inset -1px -1px var(--r-hi),
-        inset 1px 1px var(--r-lo),
-        inset -2px -2px var(--r-shade),
-        inset 2px 2px var(--r-dk);
+    box-shadow: var(--bv-sunken);
 }
 
 @mixin pressed {
-    box-shadow:
-        inset -1px -1px var(--r-hi),
-        inset 1px 1px var(--r-dk),
-        inset -2px -2px var(--r-shade),
-        inset 2px 2px var(--r-lo);
+    box-shadow: var(--bv-pressed);
 }
 
 @mixin window-shadow {
-    box-shadow:
-        inset -1px -1px var(--r-dk),
-        inset 1px 1px var(--r-shade),
-        inset -2px -2px var(--r-lo),
-        inset 2px 2px var(--r-hi),
-        4px 4px 0 rgba(0, 0, 0, 0.25);
+    box-shadow: var(--bv-window);
 }
 
 @mixin hairline-sunken {
-    box-shadow:
-        inset -1px -1px var(--r-hi),
-        inset 1px 1px var(--r-lo);
+    box-shadow: var(--bv-field);
 }

@@ -22,7 +22,7 @@ const cardSx = {
     bgcolor: 'background.paper',
     border: 1,
     borderColor: 'divider',
-    borderRadius: 0,
+    borderRadius: 'var(--radius-sm)',
 };
 
 const ALIAS_STORAGE_KEY = 'belFrontendCommentAlias';
@@ -160,7 +160,7 @@ export const CommentForm = ({
                     variant="contained"
                     disableElevation
                     size="small"
-                    sx={{ borderRadius: 0, px: 2.5 }}
+                    sx={{ borderRadius: 'var(--radius-sm)', px: 2.5 }}
                 >
                     {t('header.menu.login')}
                 </Button>
@@ -272,7 +272,7 @@ export const CommentForm = ({
                             size="small"
                             color="inherit"
                             onClick={onCancel}
-                            sx={{ borderRadius: 0, px: 2 }}
+                            sx={{ borderRadius: 'var(--radius-sm)', px: 2 }}
                         >
                             {t('article.comments.cancel')}
                         </Button>
@@ -283,7 +283,7 @@ export const CommentForm = ({
                         variant="contained"
                         disableElevation
                         disabled={isSubmitting || !values.comment.trim()}
-                        sx={{ borderRadius: 0, px: 2.5 }}
+                        sx={{ borderRadius: 'var(--radius-sm)', px: 2.5 }}
                     >
                         {isSubmitting
                             ? t('moderation.checking')

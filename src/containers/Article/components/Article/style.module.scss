@@ -19,21 +19,12 @@
     color: var(--r-ink);
     font: 13px/1.3 var(--font-ui);
     pointer-events: auto;
-    box-shadow:
-        inset -1px -1px var(--r-dk),
-        inset 1px 1px var(--r-shade),
-        inset -2px -2px var(--r-lo),
-        inset 2px 2px var(--r-hi),
-        4px 4px 0 rgba(0, 0, 0, 0.25);
+    box-shadow: var(--bv-window);
 }
 
 .likePillResting {
     padding-left: 12px;
-    box-shadow:
-        inset -1px -1px var(--r-dk),
-        inset 1px 1px var(--r-shade),
-        inset -2px -2px var(--r-lo),
-        inset 2px 2px var(--r-hi);
+    box-shadow: var(--bv-frame);
 }
 
 .likeLabel {

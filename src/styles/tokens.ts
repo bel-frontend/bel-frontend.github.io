@@ -119,13 +119,10 @@ export const designPalette = Object.freeze({
 });
 
 /** Рэльеф рэтра-вокнаў і кнопак (колеры — CSS-зменныя --r-*, яны мяняюцца з тэмай) */
+// Рэльеф — праз CSS-зменныя (src/styles/index.scss), каб «класічны» выгляд рабіў яго плоскім
 export const designBevel = Object.freeze({
-    raised:
-        'inset -1px -1px var(--r-dk), inset 1px 1px var(--r-hi), inset -2px -2px var(--r-lo), inset 2px 2px var(--r-shade)',
-    pressed:
-        'inset -1px -1px var(--r-hi), inset 1px 1px var(--r-dk), inset -2px -2px var(--r-shade), inset 2px 2px var(--r-lo)',
-    window:
-        'inset -1px -1px var(--r-dk), inset 1px 1px var(--r-shade), inset -2px -2px var(--r-lo), inset 2px 2px var(--r-hi), 4px 4px 0 rgba(0, 0, 0, .25)',
-    sunken:
-        'inset -1px -1px var(--r-hi), inset 1px 1px var(--r-lo), inset -2px -2px var(--r-shade), inset 2px 2px var(--r-dk)',
+    raised: 'var(--bv-raised)',
+    pressed: 'var(--bv-pressed)',
+    window: 'var(--bv-window)',
+    sunken: 'var(--bv-sunken)',
 });

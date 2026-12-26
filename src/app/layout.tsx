@@ -29,6 +29,10 @@ const themeInitScript = `
             mode = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         }
         document.body.classList.add(mode + '-mode');
+        // выгляд «класічны» (src/modules/design)
+        if (localStorage.getItem('design-style') === 'classic') {
+            document.body.classList.add('design-classic');
+        }
         // стужка падтрымкі схаваная карыстальнікам (src/components/SupportBar)
         if (Number(localStorage.getItem('support-bar-hidden-until')) > Date.now()) {
             document.documentElement.classList.add('support-bar-hidden');

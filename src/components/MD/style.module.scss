@@ -9,11 +9,7 @@
         padding: 0.5rem 0.75rem;
         background: var(--r-face);
         color: var(--r-ink);
-        box-shadow:
-            inset -1px -1px var(--r-dk),
-            inset 1px 1px var(--r-hi),
-            inset -2px -2px var(--r-lo),
-            inset 2px 2px var(--r-shade);
+        box-shadow: var(--bv-raised);
     }
 
     summary {
@@ -129,12 +125,7 @@
         padding: 3px;
         overflow: hidden;
         background: var(--r-face);
-        box-shadow:
-            inset -1px -1px var(--r-dk),
-            inset 1px 1px var(--r-shade),
-            inset -2px -2px var(--r-lo),
-            inset 2px 2px var(--r-hi),
-            4px 4px 0 rgba(0, 0, 0, 0.25);
+        box-shadow: var(--bv-window);
 
         pre {
             margin: 2px 0 0 !important;
@@ -178,11 +169,7 @@
         color: var(--r-ink);
         font: 11px/1 var(--font-ui);
         cursor: pointer;
-        box-shadow:
-            inset -1px -1px var(--r-dk),
-            inset 1px 1px var(--r-hi),
-            inset -2px -2px var(--r-lo),
-            inset 2px 2px var(--r-shade);
+        box-shadow: var(--bv-raised);
 
         svg {
             width: 12px;
@@ -192,9 +179,7 @@
         }
 
         &:active {
-            box-shadow:
-                inset -1px -1px var(--r-hi),
-                inset 1px 1px var(--r-dk);
+            box-shadow: var(--bv-field);
         }
     }
 
@@ -205,7 +190,7 @@
         margin: 1rem 0;
         padding: 1rem;
         overflow-x: auto;
-        border-radius: 0;
+        border-radius: var(--radius-sm);
         background-color: #fff;
         border: 1px solid var(--r-lo);
         cursor: pointer;
@@ -232,13 +217,13 @@
 
     .mermaidError {
         margin: 1rem 0;
-        border-radius: 0;
+        border-radius: var(--radius-sm);
         overflow: hidden;
         border: 1px solid rgba(220, 53, 69, 0.4);
 
         .codeBlock {
             margin: 0;
-            border-radius: 0;
+            border-radius: var(--radius-sm);
         }
     }
 
@@ -256,7 +241,7 @@
         display: inline-block;
         align-self: flex-start;
         padding: 0.15rem 0.55rem;
-        border-radius: 0;
+        border-radius: var(--radius-sm);
         background-color: rgba(220, 53, 69, 0.85);
         color: #fff;
         font-size: 0.75rem;

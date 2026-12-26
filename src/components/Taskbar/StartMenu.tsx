@@ -2,6 +2,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { openApp } from '@/modules/apps';
+import { toggleDesignStyle, useDesignStyle } from '@/modules/design';
 import { useRouter } from 'next/navigation';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -37,6 +38,7 @@ export const StartMenu = ({
     onClose,
 }: StartMenuProps) => {
     const { t } = useTranslation();
+    const design = useDesignStyle();
     const router = useRouter();
     const dispatch = useDispatch();
     const menuRef = React.useRef<HTMLDivElement>(null);
@@ -219,6 +221,10 @@ export const StartMenu = ({
                 >
                     <PixelIcon name="mine" size={24} />
                     {t('retro.saper_title')}
+                </button>
+                <button type="button" className={style.item} onClick={toggleDesignStyle}>
+                    <PixelIcon name="computer" size={24} />
+                    {t(design === 'classic' ? 'retro.design_to_retro' : 'retro.design_to_classic')}
                 </button>
                 <a
                     className={style.item}

@@ -35,7 +35,7 @@
         left: 50%;
         width: 2px;
         transform: translateX(-50%);
-        border-radius: 0;
+        border-radius: var(--radius-sm);
         transition: background-color 0.15s;
     }
 }

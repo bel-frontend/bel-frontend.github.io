@@ -24,10 +24,7 @@ $a: 'a:not(.MuiButtonBase-root)';
         color: var(--r-ink);
         font-weight: 400;
         text-align: left;
-        box-shadow:
-            inset -1px -1px var(--r-dk),
-            inset 1px 1px var(--r-hi),
-            inset -2px -2px var(--r-lo);
+        box-shadow: var(--bv-raised);
     }
 
     td {

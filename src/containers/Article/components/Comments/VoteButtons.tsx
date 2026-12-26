@@ -33,7 +33,7 @@ export const VoteButtons = ({
             display="inline-flex"
             alignItems="center"
             sx={{
-                borderRadius: 0,
+                borderRadius: 'var(--radius-sm)',
                 bgcolor: 'action.hover',
                 px: 0.25,
             }}

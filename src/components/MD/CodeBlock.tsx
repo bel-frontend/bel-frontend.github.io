@@ -67,7 +67,7 @@ export const CodeBlock = memo(
                     style={darcula}
                     customStyle={{
                         margin: 0,
-                        borderRadius: 0,
+                        borderRadius: 'var(--radius-sm)',
                         fontSize: '14px',
                         padding: '10px 12px',
                         background: '#000',

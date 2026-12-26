@@ -227,3 +227,9 @@ $a: 'a:not(.MuiButtonBase-root)';
         box-shadow: none;
     }
 }
+
+:global(body.design-classic) .ava {
+    border-radius: 50%;
+    background: var(--gradient-brand);
+    font: 700 11px/1 var(--font-ui);
+}

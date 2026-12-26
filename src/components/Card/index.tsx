@@ -11,7 +11,7 @@ export const Card = ({ children, sx, ...props }: any) => {
                 height: '100%',
                 backgroundColor: 'var(--r-face)',
                 color: 'var(--r-ink)',
-                borderRadius: 0,
+                borderRadius: 'var(--radius-sm)',
                 boxShadow: designBevel.window,
                 ...sx,
             }}

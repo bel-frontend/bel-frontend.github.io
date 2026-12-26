@@ -50,7 +50,7 @@ const buildTheme = (mode: Mode) => {
     const hover = isDark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(0, 0, 0, 0.05)';
     // Рэтра-кнопка: шэры рэльеф, пры націсканні — «упалы»
     const retroButton = {
-        borderRadius: 0,
+        borderRadius: 'var(--radius-sm)',
         color: 'var(--r-ink)',
         backgroundColor: 'var(--r-face)',
         boxShadow: designBevel.raised,
@@ -69,7 +69,7 @@ const buildTheme = (mode: Mode) => {
         },
     };
     const retroWindow = {
-        borderRadius: 0,
+        borderRadius: 'var(--radius)',
         border: 0,
         backgroundColor: 'var(--r-face)',
         color: 'var(--r-ink)',
@@ -111,7 +111,7 @@ const buildTheme = (mode: Mode) => {
             },
         },
         typography: {
-            fontFamily: designTypography.fontFamily,
+            fontFamily: 'var(--font-ui)',
             h1: { ...designTypography.h1 },
             h2: { ...designTypography.h2 },
             h3: { ...designTypography.h3 },
@@ -140,7 +140,7 @@ const buildTheme = (mode: Mode) => {
                 },
                 styleOverrides: {
                     root: {
-                        borderRadius: 0,
+                        borderRadius: 'var(--radius-sm)',
                         minHeight: 28,
                         transition: 'none',
                     },
@@ -156,7 +156,7 @@ const buildTheme = (mode: Mode) => {
             MuiIconButton: {
                 styleOverrides: {
                     root: {
-                        borderRadius: 0,
+                        borderRadius: 'var(--radius-sm)',
                         color: 'inherit',
                         '&:hover': { backgroundColor: hover },
                     },
@@ -164,7 +164,7 @@ const buildTheme = (mode: Mode) => {
             },
             MuiChip: {
                 styleOverrides: {
-                    root: { borderRadius: 0, fontWeight: 400 },
+                    root: { borderRadius: 'var(--radius-sm)', fontWeight: 400 },
                     filled: {
                         backgroundColor: 'var(--r-face)',
                         color: 'var(--r-ink)',
@@ -198,7 +198,7 @@ const buildTheme = (mode: Mode) => {
             MuiMenuItem: {
                 styleOverrides: {
                     root: {
-                        borderRadius: 0,
+                        borderRadius: 'var(--radius-sm)',
                         fontSize: 13,
                         '&:hover': {
                             backgroundColor: 'var(--r-sel)',
@@ -232,7 +232,7 @@ const buildTheme = (mode: Mode) => {
                         color: 'var(--r-ink)',
                         backgroundColor: 'var(--r-face)',
                         boxShadow:
-                            'inset 1px 1px var(--r-hi), inset -1px 0 var(--r-dk), inset -2px 0 var(--r-lo)',
+                            'var(--bv-tab)',
                         '&.Mui-selected': {
                             minHeight: 30,
                             color: 'var(--r-ink)',
@@ -275,7 +275,7 @@ const buildTheme = (mode: Mode) => {
                         margin: 0,
                         padding: '2px 6px',
                         background: 'var(--r-title)',
-                        color: '#fff',
+                        color: 'var(--r-title-ink)',
                         fontSize: 13,
                         fontWeight: 700,
                         lineHeight: '20px',
@@ -292,9 +292,9 @@ const buildTheme = (mode: Mode) => {
             MuiAlert: {
                 styleOverrides: {
                     root: {
-                        borderRadius: 0,
+                        borderRadius: 'var(--radius-sm)',
                         border: '1px solid var(--r-dk)',
-                        boxShadow: '4px 4px 0 rgba(0, 0, 0, .25)',
+                        boxShadow: 'var(--bv-drop)',
                     },
                 },
             },
@@ -302,12 +302,12 @@ const buildTheme = (mode: Mode) => {
                 styleOverrides: {
                     root: {
                         height: 14,
-                        borderRadius: 0,
+                        borderRadius: 'var(--radius-sm)',
                         backgroundColor: 'var(--r-pane)',
                         boxShadow: designBevel.sunken,
                     },
                     bar: {
-                        borderRadius: 0,
+                        borderRadius: 'var(--radius-sm)',
                         margin: 2,
                         background:
                             'repeating-linear-gradient(90deg, var(--r-sel) 0 8px, transparent 8px 10px)',
@@ -327,7 +327,7 @@ const buildTheme = (mode: Mode) => {
             MuiTooltip: {
                 styleOverrides: {
                     tooltip: {
-                        borderRadius: 0,
+                        borderRadius: 'var(--radius-sm)',
                         fontSize: '0.75rem',
                         backgroundColor: 'var(--r-note)',
                         color: 'var(--r-ink)',
@@ -341,7 +341,7 @@ const buildTheme = (mode: Mode) => {
             MuiOutlinedInput: {
                 styleOverrides: {
                     root: {
-                        borderRadius: 0,
+                        borderRadius: 'var(--radius-sm)',
                         backgroundColor: p.backgroundPaper,
                         boxShadow: designBevel.sunken,
                         '& fieldset': { borderColor: 'transparent' },
@@ -366,7 +366,7 @@ const buildTheme = (mode: Mode) => {
                 styleOverrides: {
                     root: {
                         textTransform: 'none',
-                        borderRadius: 0,
+                        borderRadius: 'var(--radius-sm)',
                         border: 0,
                         color: 'var(--r-ink)',
                         backgroundColor: 'var(--r-face)',
@@ -424,7 +424,7 @@ const buildTheme = (mode: Mode) => {
             MuiSkeleton: {
                 styleOverrides: {
                     root: {
-                        borderRadius: 0,
+                        borderRadius: 'var(--radius-sm)',
                         backgroundColor: isDark
                             ? 'rgba(160, 175, 210, 0.08)'
                             : 'rgba(0, 0, 0, 0.08)',
@@ -434,7 +434,7 @@ const buildTheme = (mode: Mode) => {
             MuiPaginationItem: {
                 styleOverrides: {
                     root: {
-                        borderRadius: 0,
+                        borderRadius: 'var(--radius-sm)',
                         color: 'var(--r-ink)',
                         backgroundColor: 'var(--r-face)',
                         boxShadow: designBevel.raised,
