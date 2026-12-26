@@ -570,3 +570,9 @@ body:not(.light-mode) .r-check {
     outline: 1px dotted var(--r-ink);
     outline-offset: 2px;
 }
+
+// Часткі разметкі толькі для аднаго выгляду (src/modules/design)
+body.design-classic .retro-only,
+body:not(.design-classic) .classic-only {
+    display: none !important;
+}

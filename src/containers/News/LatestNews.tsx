@@ -17,19 +17,27 @@ export const LatestNews = async ({ limit = 5 }: { limit?: number }) => {
     return (
         <Win
             icon="news"
-            title="Коратка.txt — Нататнік"
+            title={
+                <>
+                    <span className="retro-only">Коратка.txt — Нататнік</span>
+                    <span className="classic-only">Коратка: апошнія навіны</span>
+                </>
+            }
             className={styles.notepad}
             collapsible
             active={false}
             menubar={
                 <>
-                    <span>
+                    <span className="retro-only">
                         <u>Ф</u>айл
                     </span>
-                    <span>
+                    <span className="retro-only">
                         <u>П</u>раўка
                     </span>
-                    <Link href="/news">Усе нататкі →</Link>
+                    <Link href="/news">
+                        <span className="retro-only">Усе нататкі →</span>
+                        <span className="classic-only">Усе навіны →</span>
+                    </Link>
                 </>
             }
         >

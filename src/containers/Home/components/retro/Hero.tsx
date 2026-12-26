@@ -37,7 +37,8 @@ export const Hero = ({ stats }: { stats: { value: number; labelKey: string }[] }
                     .filter((stat) => stat.value > 0)
                     .map((stat) => (
                         <div key={stat.labelKey} className={style.counter}>
-                            {counter(stat.value)}
+                            <span className="retro-only">{counter(stat.value)}</span>
+                            <span className="classic-only">{stat.value}</span>
                             <small>{t(stat.labelKey)}</small>
                         </div>
                     ))}

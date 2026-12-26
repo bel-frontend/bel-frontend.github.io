@@ -694,8 +694,95 @@ $a: 'a:not(.MuiButtonBase-root)';
         }
     }
 
+    // асобныя карткі замест аднаго вялікага акна: першы экран, галоўны артыкул, спіс
+    .pane {
+        display: grid;
+        gap: 16px;
+        overflow: visible;
+        border-radius: 0;
+        background: none;
+        box-shadow: none;
+    }
+
     .hero {
-        padding: 28px 28px 24px;
+        padding: 24px 28px;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius);
+        background: var(--r-pane);
+
+        h1 {
+            font-size: 28px;
+        }
+    }
+
+    .counters {
+        gap: 12px;
+    }
+
+    .counter {
+        display: flex;
+        align-items: baseline;
+        gap: 6px;
+        padding: 6px 12px;
+        font-size: 16px;
+
+        small {
+            font-size: 13px;
+        }
+    }
+
+    .viewHead {
+        margin-top: 8px;
+        padding: 0 2px;
+        border: 0;
+        background: none;
+
+        h2 {
+            font: 700 20px/1.3 var(--font-ui);
+        }
+    }
+
+    .featured {
+        overflow: hidden;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius);
+        background: var(--r-pane);
+
+        &:hover {
+            box-shadow: var(--shadow-card);
+        }
+    }
+
+    .featuredText {
+        padding: 20px 24px;
+    }
+
+    .grid {
+        padding: 0;
+    }
+
+    .pager {
+        padding: 8px 0 0;
+    }
+
+    // бакавая калонка: спачатку навіны і тэмы, потым урокі, праекты, падтрымка, супольнасць
+    // (парадак дзяцей — у src/containers/Home/index.tsx)
+    .side {
+        > :nth-child(3) {
+            order: 1;
+        }
+
+        > :nth-child(4) {
+            order: 2;
+        }
+
+        > :nth-child(2) {
+            order: 3;
+        }
+
+        > :nth-child(n + 5) {
+            order: 4;
+        }
     }
 
     // карткі артыкулаў: загаловак колерам спасылкі, як раней
@@ -762,13 +849,6 @@ $a: 'a:not(.MuiButtonBase-root)';
         background: var(--color-bg-elevated);
     }
 
-    .featured {
-        border-bottom-color: var(--color-border);
-
-        .thumb {
-            border-radius: var(--radius) 0 0 0;
-        }
-    }
 
     .dicon {
         border-radius: var(--radius-sm);
@@ -821,18 +901,83 @@ $a: 'a:not(.MuiButtonBase-root)';
 @media (max-width: 1279.98px) {
     :global(body.design-classic) {
         .desktop {
+            grid-template-columns: minmax(0, 1fr) 300px;
+            gap: 20px;
+        }
+
+        .side {
+            grid-column: 2;
             grid-template-columns: minmax(0, 1fr);
-            max-width: 900px;
+        }
+    }
+}
+
+@media (max-width: 1023.98px) {
+    :global(body.design-classic) {
+        .desktop {
+            grid-template-columns: minmax(0, 1fr);
+            max-width: 760px;
         }
 
         .side {
             grid-column: 1;
+            grid-template-columns: 1fr 1fr;
         }
     }
 }
 
 @media (max-width: 759.98px) {
-    :global(body.design-classic) .desktop {
-        padding: 12px 10px 0;
+    :global(body.design-classic) {
+        .desktop {
+            padding: 12px 10px 0;
+        }
+
+        .side {
+            grid-template-columns: 1fr;
+        }
+
+        .hero {
+            padding: 18px 16px;
+
+            h1 {
+                font-size: 24px;
+            }
+        }
+
+        .grid {
+            gap: 10px;
+            padding: 0;
+        }
+
+        // радок спіса: вокладка злева, загаловак і звесткі справа
+        .file {
+            grid-template-columns: 96px 1fr;
+            align-content: center;
+            align-items: center;
+            gap: 4px 0;
+            padding: 0;
+
+            .thumb {
+                grid-row: span 2;
+                align-self: stretch;
+                width: 96px;
+                height: 100%;
+                min-height: 96px;
+                aspect-ratio: auto;
+                border-bottom: 0;
+                border-right: 1px solid var(--color-border);
+            }
+
+            b {
+                align-self: end;
+                padding-top: 10px;
+                font-size: 15px;
+            }
+
+            small {
+                align-self: start;
+                padding-bottom: 10px;
+            }
+        }
     }
 }

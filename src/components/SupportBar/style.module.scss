@@ -50,3 +50,12 @@
         }
     }
 }
+
+// «Класічны» выгляд: на галоўнай стужка па шырыні кантэнту (на іншых старонках шырыню задае prop maxWidth)
+:global(body.design-classic) .bar {
+    max-width: 1164px;
+    margin-top: 16px;
+    border-color: var(--color-border);
+    border-radius: var(--radius);
+    box-shadow: none;
+}
