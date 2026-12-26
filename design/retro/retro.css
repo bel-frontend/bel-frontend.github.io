@@ -210,7 +210,7 @@ button { font: inherit; color: inherit; }
 
 /* ---------- Старонка артыкула ---------- */
 .reader { max-width: 1240px; margin: 0 auto; padding: 16px 18px calc(var(--taskbar) + 24px); }
-.reader .win { min-height: calc(100vh - var(--taskbar) - 40px); }
+.reader > .win { min-height: calc(100vh - var(--taskbar) - 40px); }
 .reader .body { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 3px; }
 .reader .tree { position: sticky; top: 0; align-self: start; max-height: calc(100vh - 140px); }
 .paper { padding: 28px clamp(18px, 4vw, 56px) 40px; overflow: hidden; }
