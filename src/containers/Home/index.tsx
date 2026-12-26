@@ -1,8 +1,5 @@
 // 'use client';
 import React from 'react';
-import Link from 'next/link';
-import Box from '@mui/material/Box';
-import { cookies } from 'next/headers';
 
 import { ArticleInterface } from '@/modules/artickles/types/article';
 
@@ -18,10 +15,13 @@ import { getDataWrapper } from '@/modules/apiRoutes';
 import { DEFAULT_LANG } from '@/modules/i18next';
 
 import Pagination from './components/Pagination';
-import { EpisodePreview } from './components/EpisodePreview/';
-import { TelegramLink } from './components/TelegramLink';
-import { TagsCloud } from './components/TagsCloud';
 import { LatestNews } from '@/containers/News/LatestNews';
+import { Hero } from './components/v2/Hero';
+import { Bento } from './components/v2/Bento';
+import { Showcase, SHOWCASE_PROJECTS_TOTAL } from './components/v2/Showcase';
+import { ArticleCard } from './components/v2/ArticleCard';
+import { ArticlesSection } from './components/v2/ArticlesSection';
+import { Community } from './components/v2/Community';
 
 import style from './style.module.scss';
 
@@ -112,28 +112,52 @@ const Home = async ({
 
     const { tags = [] } = tagsCloudRes || {};
 
-    const preparedArticles = [...(pinnedArticles || []), ...(articles || [])];
+    const isFiltered = Boolean(searchText || tagsFilter) || Number(page) !== DEFAULT_PAGE_NUM;
+
+    // Галоўны артыкул у bento: першы замацаваны, інакш апошні
+    const allArticles: ArticleInterface[] = [...(pinnedArticles || []), ...(articles || [])];
+    const featured = isFiltered ? undefined : allArticles[0];
+    const gridArticles = allArticles.filter((article) => article !== featured);
 
     return (
-        <>
-            <Box component={'main'} className={style.main}>
-                <TelegramLink className={style.telegram} />
+        <div className={style.home}>
+            {isFiltered ? null : (
+                <Hero
+                    articlesTotal={total}
+                    tagsTotal={tags.length}
+                    projectsTotal={SHOWCASE_PROJECTS_TOTAL}
+                />
+            )}
+            <div className={style.wrap}>
+                {isFiltered ? null : <Bento featured={featured} tags={tags} />}
+                {isFiltered ? null : <Showcase />}
 
-                <Box sx={{ mb: 3 }}><Link href="/lessons">Урокі: падрыхтоўка да AWS Certified AI Practitioner</Link></Box>
+                <ArticlesSection
+                    searchText={searchText}
+                    showTags={Boolean(tagsFilter || searchText)}
+                    empty={!allArticles.length}
+                    tags={tags}
+                >
+                    <div className={style.withSide}>
+                        <div className={style.articles}>
+                            <div className={style.cards}>
+                                {gridArticles.map((article) => (
+                                    <ArticleCard key={article.id} article={article} />
+                                ))}
+                            </div>
+                            <div className={style.pager}>
+                                <Pagination total={total} size={size} />
+                            </div>
+                        </div>
+                        <aside className={style.side}>
+                            <LatestNews />
+                        </aside>
+                    </div>
+                </ArticlesSection>
 
-                {Number(page) === 1 && !searchText && !tagsFilter ? <LatestNews /> : null}
-
-                <TagsCloud tags={tags} />
-
-                {preparedArticles &&
-                    preparedArticles.map(
-                        (i: ArticleInterface, index: number) => (
-                            <EpisodePreview key={index} article={i} />
-                        ),
-                    )}
-                <Pagination total={total} size={size} />
-            </Box>
-        </>
+                {isFiltered ? null : <Community />}
+            </div>
+        </div>
     );
 };
 

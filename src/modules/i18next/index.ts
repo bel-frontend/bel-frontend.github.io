@@ -256,6 +256,6 @@ export const useTranslation = () => {
         };
     }, []);
 
-    const { t }: { t: (str: string) => any } = i18next;
+    const { t }: { t: (str: string, options?: Record<string, unknown>) => any } = i18next;
     return { t };
 };

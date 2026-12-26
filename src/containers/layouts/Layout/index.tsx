@@ -9,7 +9,6 @@ import { currentUserIsAuth } from '@/modules/auth';
 import { getViewport } from '@/modules/viewport';
 import { useRouter, usePathname } from 'next/navigation';
 import BuyMeACofee from './components/BuyMeACoffe';
-import { Projects } from '@/containers/Home/components/Projects';
 
 export const Layout = ({ children, style = {}, ...props }: any) => {
     const { showHeader = true, showFooter = true, maxWidth = 'md' } = props;
@@ -33,23 +32,19 @@ export const Layout = ({ children, style = {}, ...props }: any) => {
                 </Suspense>
             ) : null}
             <ScrollToTop viewPort={viewPort} />
-            {isHome ? <Projects /> : null}
-            <Container
-                maxWidth={maxWidth}
-                sx={{
-                    mt: isHome ? 2 : -6,
-                    mb: 2,
-                    ...style,
-                }}
-            >
-                <Box display={'flex'} justifyContent={'center'}>
-                    <BuyMeACofee isMobile={isMobile} />
-                </Box>
-            </Container>
+            {isHome ? null : (
+                <Container maxWidth={maxWidth} sx={{ mt: -1, mb: 2, ...style }}>
+                    <Box display={'flex'} justifyContent={'center'}>
+                        <BuyMeACofee isMobile={isMobile} />
+                    </Box>
+                </Container>
+            )}
+            {/* Галоўная (v2) мае ўласную сетку на ўсю шырыню */}
             <Container
                 id="main"
                 tabIndex={-1}
-                maxWidth={maxWidth}
+                maxWidth={isHome ? false : maxWidth}
+                disableGutters={isHome}
                 sx={{ minHeight: '80vh', outline: 'none', ...style }}
             >
                 {children}

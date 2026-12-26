@@ -35,6 +35,8 @@ export interface ExternalLink {
     href: string;
     /** колер значка ў меню і футэры */
     color?: string;
+    /** кароткі подпіс для значка (TG, DC…) */
+    short?: string;
 }
 
 export const PROJECT_LINKS: ExternalLink[] = [
@@ -46,10 +48,10 @@ export const PROJECT_LINKS: ExternalLink[] = [
 ];
 
 export const SOCIAL_LINKS: ExternalLink[] = [
-    { label: 'Telegram', href: 'https://t.me/bel_frontend', color: '#229ed9' },
-    { label: 'Discord', href: 'https://discord.gg/TDuFF4kAJ4', color: '#5865f2' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/groups/14273255/', color: '#0a66c2' },
-    { label: 'GitHub', href: 'https://github.com/bel-frontend/bel-frontend.github.io', color: '#1f2328' },
+    { label: 'Telegram', short: 'TG', href: 'https://t.me/bel_frontend', color: '#229ed9' },
+    { label: 'Discord', short: 'DC', href: 'https://discord.gg/TDuFF4kAJ4', color: '#5865f2' },
+    { label: 'LinkedIn', short: 'in', href: 'https://www.linkedin.com/groups/14273255/', color: '#0a66c2' },
+    { label: 'GitHub', short: 'GH', href: 'https://github.com/bel-frontend/bel-frontend.github.io', color: '#1f2328' },
 ];
 
 export const SUPPORT_URL = 'https://www.buymeacoffee.com/gomanlivesy';

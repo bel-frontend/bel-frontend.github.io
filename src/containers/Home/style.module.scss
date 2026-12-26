@@ -1,7 +1,55 @@
-.main {
-    display: flex;
-    flex-direction: column;
+// Галоўная v2: сетка старонкі. Стылі секцый — components/v2/home.module.scss.
+.home {
+    padding-bottom: 8px;
 }
-.telegram {
-    padding-bottom: 24px;
+
+.wrap {
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: 0 var(--space);
+}
+
+// Артыкулы + вузкая калонка «Коратка». Навіны — дадатак, не аснова старонкі.
+.withSide {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 24px;
+    align-items: start;
+}
+
+.articles {
+    min-width: 0;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.side {
+    position: sticky;
+    top: 88px;
+}
+
+.pager {
+    margin-top: 28px;
+}
+
+@media (max-width: 1099.98px) {
+    .withSide {
+        grid-template-columns: minmax(0, 1fr) 260px;
+    }
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 899.98px) {
+    .withSide {
+        grid-template-columns: 1fr;
+    }
+    .side {
+        position: static;
+    }
 }

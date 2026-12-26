@@ -1,16 +1,19 @@
-.scrollToTopBtn {
+:root .scrollToTopBtn {
     position: sticky !important;
     top: calc(100svh - 100px);
     left: calc(100vw - 72px);
     z-index: 3;
     display: flex;
     width: 32px;
+    height: 40px;
+    // Кнопка sticky, але не павінна займаць месца ў патоку (інакш паласа пад шапкай)
+    margin-bottom: -40px;
     border: none;
 }
 
 // На мабільнай не перакрываем ніжнюю панэль (tabbar)
 @media (max-width: 899.98px) {
-    .scrollToTopBtn {
+    :root .scrollToTopBtn {
         top: calc(100svh - 150px);
     }
 }
