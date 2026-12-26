@@ -1,19 +1,30 @@
 /**
- * Маленькія «праграмы» на стале (напрыклад, «Сапёр»): адкрытыя вокны і іх кнопкі на панэлі задач.
- * Свой мінімальны store праз useSyncExternalStore, каб не цягнуць праграмы ў redux.
+ * Маленькія «праграмы» на стале (Сапёр, пасьянсы): адкрытыя вокны, іх парадак і кнопкі на панэлі задач.
+ * Свой мінімальны store праз useSyncExternalStore, каб не цягнуць праграмы ў redux. Спіс праграм — ./catalog.
  */
 import { useSyncExternalStore } from 'react';
 
-export type AppId = 'saper';
+import type { AppId } from './catalog';
+
+export type { AppId } from './catalog';
+export { APPS, APP_IDS, findApp } from './catalog';
 export type AppState = 'open' | 'minimized';
 
-type Apps = Partial<Record<AppId, AppState>>;
+export interface AppsSnapshot {
+    states: Partial<Record<AppId, AppState>>;
+    /** Парадак вокнаў: апошняе — наверсе */
+    order: AppId[];
+}
 
-let apps: Apps = {};
+const EMPTY: AppsSnapshot = { states: {}, order: [] };
+let snapshot: AppsSnapshot = EMPTY;
 const listeners = new Set<() => void>();
 
-const emit = (next: Apps) => {
-    apps = next;
+const emit = (
+    states: AppsSnapshot['states'],
+    order: AppId[] = snapshot.order,
+) => {
+    snapshot = { states, order };
     listeners.forEach((listener) => listener());
 };
 
@@ -22,24 +33,46 @@ const subscribe = (listener: () => void) => {
     return () => listeners.delete(listener);
 };
 
-export const openApp = (id: AppId) => emit({ ...apps, [id]: 'open' });
+const raise = (id: AppId) => [
+    ...snapshot.order.filter((item) => item !== id),
+    id,
+];
 
-export const minimizeApp = (id: AppId) => emit({ ...apps, [id]: 'minimized' });
+export const openApp = (id: AppId) =>
+    emit({ ...snapshot.states, [id]: 'open' }, raise(id));
 
-export const closeApp = (id: AppId) => {
-    const next = { ...apps };
-    delete next[id];
-    emit(next);
+/** Акно наверх (клік па акне) */
+export const focusApp = (id: AppId) => {
+    if (snapshot.order[snapshot.order.length - 1] !== id) {
+        emit(snapshot.states, raise(id));
+    }
 };
 
-/** Кнопка на панэлі задач: згарнуць або разгарнуць */
-export const toggleApp = (id: AppId) => (apps[id] === 'open' ? minimizeApp(id) : openApp(id));
+export const minimizeApp = (id: AppId) =>
+    emit({ ...snapshot.states, [id]: 'minimized' });
 
-const EMPTY: Apps = {};
+export const closeApp = (id: AppId) => {
+    const states = { ...snapshot.states };
+    delete states[id];
+    emit(
+        states,
+        snapshot.order.filter((item) => item !== id),
+    );
+};
+
+/** Кнопка на панэлі задач: актыўнае акно згарнуць, астатнія — паказаць наверсе */
+export const toggleApp = (id: AppId) => {
+    const onTop = snapshot.order[snapshot.order.length - 1] === id;
+    if (snapshot.states[id] === 'open' && onTop) {
+        minimizeApp(id);
+    } else {
+        openApp(id);
+    }
+};
 
 export const useApps = () =>
     useSyncExternalStore(
         subscribe,
-        () => apps,
+        () => snapshot,
         () => EMPTY,
     );

@@ -8,12 +8,11 @@
  * Першы раздзел адкрываецца на `/games`, астатнія — на `/games/<id>`.
  * Бэкэнд спіса раздзелаў не ведае, таму новы каталог не патрабуе змен на сэрвэры.
  */
+import type { AppId } from '@/modules/apps/catalog';
 import type { TopicFeedId } from '@/modules/topics/feeds';
 
 export type GameSectionKind = 'feed' | 'catalog';
 
-/** Убудаваныя праграмы сайта, якія можна паказаць карткай у каталогу */
-export type BuiltinCardId = 'saper';
 
 export interface GameSection {
     id: string;
@@ -25,7 +24,8 @@ export interface GameSection {
     lead: string;
     /** Тэкст, калі ў раздзеле пакуль пуста */
     empty: string;
-    builtins?: BuiltinCardId[];
+    /** Убудаваныя праграмы з рэестра APPS, якія паказаць першымі */
+    builtins?: AppId[];
     /** Для `kind: 'feed'` — якая тэматычная стужка */
     feed?: TopicFeedId;
 }
@@ -63,7 +63,7 @@ export const GAME_SECTIONS: GameSection[] = [
         title: 'Open source гульні',
         lead: 'Браўзерныя гульні з адкрытым кодам: у многія можна гуляць проста тут і паглядзець, як яны зробленыя.',
         empty: 'Гульняў пакуль няма.',
-        builtins: ['saper'],
+        builtins: ['saper', 'klondike', 'spider', 'freecell'],
     },
 ];
 

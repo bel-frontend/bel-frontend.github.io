@@ -5,14 +5,22 @@ import { usePathname } from 'next/navigation';
 import { useDispatch, useSelector } from 'react-redux';
 import useMediaQuery from '@mui/material/useMediaQuery';
 
-import { MAIN_NAV, findPageWindow, isNavItemActive } from '@/constants/navigation';
+import {
+    MAIN_NAV,
+    findPageWindow,
+    isNavItemActive,
+} from '@/constants/navigation';
 import { useTranslation } from '@/modules/i18next';
 import { LanguageToggle } from '@/components/LanguageSwitcher';
 import { PixelIcon, retro as r } from '@/components/Retro';
-import { themeModeSelector, setThemeModeAction, getEffectiveThemeMode } from '@/modules/theme';
+import {
+    themeModeSelector,
+    setThemeModeAction,
+    getEffectiveThemeMode,
+} from '@/modules/theme';
 
 import { guardLinkClick } from '@/modules/leaveGuard';
-import { toggleApp, useApps } from '@/modules/apps';
+import { APPS, toggleApp, useApps } from '@/modules/apps';
 import { toggleDesignStyle, useDesignStyle } from '@/modules/design';
 import { useLiveStreams } from '@/modules/media/live';
 import { StartMenu } from './StartMenu';
@@ -47,9 +55,17 @@ const LiveBadge = () => {
     if (!streams.length) {
         return null;
     }
-    const label = t('retro.media_live_tray', { names: streams.map((stream) => stream.channelTitle).join(', ') });
+    const label = t('retro.media_live_tray', {
+        names: streams.map((stream) => stream.channelTitle).join(', '),
+    });
     return (
-        <Link className={style.live} href="/#live" title={label} aria-label={label} onClick={guardLinkClick}>
+        <Link
+            className={style.live}
+            href="/#live"
+            title={label}
+            aria-label={label}
+            onClick={guardLinkClick}
+        >
             <span aria-hidden="true" />
             LIVE
         </Link>
@@ -60,10 +76,20 @@ const LiveBadge = () => {
 const DesignButton = () => {
     const { t } = useTranslation();
     const design = useDesignStyle();
-    const label = t(design === 'classic' ? 'retro.design_to_retro' : 'retro.design_to_classic');
+    const label = t(
+        design === 'classic'
+            ? 'retro.design_to_retro'
+            : 'retro.design_to_classic',
+    );
 
     return (
-        <button type="button" className={style.trayBtn} title={label} aria-label={label} onClick={toggleDesignStyle}>
+        <button
+            type="button"
+            className={style.trayBtn}
+            title={label}
+            aria-label={label}
+            onClick={toggleDesignStyle}
+        >
             <PixelIcon name="palette" />
         </button>
     );
@@ -83,7 +109,9 @@ const ThemeButton = () => {
             className={style.trayBtn}
             title={label}
             aria-label={label}
-            onClick={() => dispatch(setThemeModeAction(isDark ? 'light' : 'dark'))}
+            onClick={() =>
+                dispatch(setThemeModeAction(isDark ? 'light' : 'dark'))
+            }
         >
             {isDark ? '☾' : '☀'}
         </button>
@@ -102,7 +130,7 @@ export const Taskbar = ({ userIsAuth }: { userIsAuth: boolean }) => {
     }, [pathname]);
 
     const contextTask = findPageWindow(pathname);
-    const apps = useApps();
+    const { states, order } = useApps();
 
     return (
         <>
@@ -129,7 +157,8 @@ export const Taskbar = ({ userIsAuth }: { userIsAuth: boolean }) => {
 
                 <nav className={style.tasks} aria-label={t('nav.main_nav')}>
                     {MAIN_NAV.map((item) => {
-                        const active = isNavItemActive(item, pathname) && !contextTask;
+                        const active =
+                            isNavItemActive(item, pathname) && !contextTask;
                         return (
                             <Link
                                 key={item.href}
@@ -145,23 +174,30 @@ export const Taskbar = ({ userIsAuth }: { userIsAuth: boolean }) => {
                         );
                     })}
                     {contextTask ? (
-                        <span className={`${r.btn} ${style.current}`} aria-current="page">
+                        <span
+                            className={`${r.btn} ${style.current}`}
+                            aria-current="page"
+                        >
                             <PixelIcon name={contextTask.icon} />
                             <span>{t(contextTask.labelKey)}</span>
                         </span>
                     ) : null}
-                    {apps.saper ? (
+                    {APPS.filter((app) => states[app.id]).map((app) => (
                         <button
+                            key={app.id}
                             type="button"
                             className={`${r.btn} ${style.app}`}
-                            aria-pressed={apps.saper === 'open'}
-                            title={t('retro.saper_title')}
-                            onClick={() => toggleApp('saper')}
+                            aria-pressed={
+                                states[app.id] === 'open' &&
+                                order[order.length - 1] === app.id
+                            }
+                            title={t(app.titleKey)}
+                            onClick={() => toggleApp(app.id)}
                         >
-                            <PixelIcon name="mine" />
-                            <span>{t('retro.saper_title')}</span>
+                            <PixelIcon name={app.icon} />
+                            <span>{t(app.titleKey)}</span>
                         </button>
-                    ) : null}
+                    ))}
                 </nav>
 
                 <div className={style.tray}>

@@ -1,13 +1,12 @@
 'use client';
 import React from 'react';
 import Link from 'next/link';
-import { openApp } from '@/modules/apps';
 import { toggleDesignStyle, useDesignStyle } from '@/modules/design';
 import { useRouter } from 'next/navigation';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { SUPPORT_URL } from '@/constants/navigation';
-import { SITE_TREE } from '@/constants/siteTree';
+import { APPS_NODE, SITE_TREE } from '@/constants/siteTree';
 import { SiteTree } from '@/components/SiteTree';
 import { logoutAction, getCurrentUserSelector } from '@/modules/auth';
 import { checkPermission } from '@/utils/permissions';
@@ -87,7 +86,9 @@ export const StartMenu = ({
         document.addEventListener('pointerdown', onPointerDown);
         // Фокус у пошук — толькі з мышшу. На сэнсарных экранах ён адкрывае клавіятуру
         // на палову экрана, таму там фокус атрымлівае само меню (Escape і чытачы экрана працуюць).
-        const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        const finePointer = window.matchMedia(
+            '(hover: hover) and (pointer: fine)',
+        ).matches;
         if (finePointer) {
             menuRef.current?.querySelector<HTMLInputElement>('input')?.focus();
         } else {
@@ -199,17 +200,15 @@ export const StartMenu = ({
                         {t('header.menu.login')}
                     </Link>
                 )}
-                <button
-                    type="button"
-                    className={style.item}
-                    onClick={() => {
-                        onClose();
-                        openApp('saper');
-                    }}
-                >
-                    <PixelIcon name="mine" size={24} />
-                    {t('retro.saper_title')}
-                </button>
+                <SiteTree
+                    key={open ? 'apps-open' : 'apps-closed'}
+                    nodes={[APPS_NODE]}
+                    variant="menu"
+                    iconSize={24}
+                    childIconSize={16}
+                    linkClassName={style.item}
+                    onAction={onClose}
+                />
                 <button
                     type="button"
                     className={style.item}

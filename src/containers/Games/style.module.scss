@@ -47,12 +47,9 @@
     font-size: 48px;
 }
 
-:root .page .coverSaper {
-    background: repeating-linear-gradient(
-        45deg,
-        #008080 0 8px,
-        #007070 8px 16px
-    );
+:root .page .coverApp {
+    // фон задае рэестр праграм (style), тут — толькі колер значка
+    color: #fff;
 }
 
 .badge,

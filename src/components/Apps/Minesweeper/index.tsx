@@ -4,14 +4,27 @@ import React from 'react';
 import { useTranslation } from '@/modules/i18next';
 import { PixelIcon, retro as r } from '@/components/Retro';
 
-import { Cell, LEVELS, Level, Status, chord, emptyBoard, flagAll, isWon, placeMines, reveal, revealAll } from './game';
+import {
+    Cell,
+    LEVELS,
+    Level,
+    Status,
+    chord,
+    emptyBoard,
+    flagAll,
+    isWon,
+    placeMines,
+    reveal,
+    revealAll,
+} from './game';
 import style from './style.module.scss';
 
 const LEVEL_KEY = 'saper-level';
 const BEST_KEY = 'saper-best';
 const LONG_PRESS_MS = 450;
 
-const led = (value: number) => String(Math.max(-99, Math.min(999, value))).padStart(3, '0');
+const led = (value: number) =>
+    String(Math.max(-99, Math.min(999, value))).padStart(3, '0');
 
 const readBest = (): Record<string, number> => {
     try {
@@ -24,10 +37,16 @@ const readBest = (): Record<string, number> => {
 /** Клеткі дошкі. Колеры лічбаў — класічныя, дошка заўсёды шэрая (і ў начной схеме) */
 export const Minesweeper = () => {
     // падказка пра сцяжок: на сэнсарных экранах — доўгі дотык
-    const [touch] = React.useState(() => typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches);
+    const [touch] = React.useState(
+        () =>
+            typeof window !== 'undefined' &&
+            window.matchMedia('(pointer: coarse)').matches,
+    );
     const { t } = useTranslation();
     const [level, setLevel] = React.useState<Level>(LEVELS[0]);
-    const [board, setBoard] = React.useState<Cell[]>(() => emptyBoard(LEVELS[0]));
+    const [board, setBoard] = React.useState<Cell[]>(() =>
+        emptyBoard(LEVELS[0]),
+    );
     const [status, setStatus] = React.useState<Status>('ready');
     const [startedAt, setStartedAt] = React.useState<number | null>(null);
     const [elapsed, setElapsed] = React.useState(0);
@@ -36,7 +55,10 @@ export const Minesweeper = () => {
     const [focus, setFocus] = React.useState(0);
     const [best, setBest] = React.useState<Record<string, number>>({});
     const gridRef = React.useRef<HTMLDivElement>(null);
-    const longPress = React.useRef<{ timer: number; fired: boolean }>({ timer: 0, fired: false });
+    const longPress = React.useRef<{ timer: number; fired: boolean }>({
+        timer: 0,
+        fired: false,
+    });
 
     const newGame = React.useCallback((next: Level) => {
         setLevel(next);
@@ -49,7 +71,9 @@ export const Minesweeper = () => {
 
     // узровень і рэкорды з мінулага разу
     React.useEffect(() => {
-        const saved = LEVELS.find((item) => item.id === localStorage.getItem(LEVEL_KEY));
+        const saved = LEVELS.find(
+            (item) => item.id === localStorage.getItem(LEVEL_KEY),
+        );
         if (saved) {
             newGame(saved);
         }
@@ -60,7 +84,10 @@ export const Minesweeper = () => {
         if (status !== 'playing' || !startedAt) {
             return undefined;
         }
-        const timer = window.setInterval(() => setElapsed(Math.floor((Date.now() - startedAt) / 1000)), 250);
+        const timer = window.setInterval(
+            () => setElapsed(Math.floor((Date.now() - startedAt) / 1000)),
+            250,
+        );
         return () => window.clearInterval(timer);
     }, [status, startedAt]);
 
@@ -76,7 +103,10 @@ export const Minesweeper = () => {
             return;
         }
         if (isWon(next)) {
-            const seconds = Math.max(1, Math.round((Date.now() - started) / 1000));
+            const seconds = Math.max(
+                1,
+                Math.round((Date.now() - started) / 1000),
+            );
             setBoard(flagAll(next));
             setStatus('won');
             setElapsed(seconds);
@@ -103,7 +133,9 @@ export const Minesweeper = () => {
             setStartedAt(started);
             setStatus('playing');
         }
-        const result = current[index].open ? chord(level, current, index) : reveal(level, current, index);
+        const result = current[index].open
+            ? chord(level, current, index)
+            : reveal(level, current, index);
         finish(result.board, result.exploded, started);
     };
 
@@ -111,12 +143,18 @@ export const Minesweeper = () => {
         if (status === 'won' || status === 'lost' || board[index].open) {
             return;
         }
-        setBoard(board.map((cell, i) => (i === index ? { ...cell, flag: !cell.flag } : cell)));
+        setBoard(
+            board.map((cell, i) =>
+                i === index ? { ...cell, flag: !cell.flag } : cell,
+            ),
+        );
     };
 
     const moveFocus = (index: number) => {
         setFocus(index);
-        gridRef.current?.querySelectorAll<HTMLButtonElement>('button')[index]?.focus();
+        gridRef.current
+            ?.querySelectorAll<HTMLButtonElement>('button')
+            [index]?.focus();
     };
 
     const onKeyDown = (event: React.KeyboardEvent, index: number) => {
@@ -141,19 +179,30 @@ export const Minesweeper = () => {
     };
 
     const flags = board.filter((cell) => cell.flag).length;
-    const face = status === 'won' ? '😎' : status === 'lost' ? '😵' : pressing ? '😮' : '🙂';
+    const face =
+        status === 'won'
+            ? '😎'
+            : status === 'lost'
+            ? '😵'
+            : pressing
+            ? '😮'
+            : '🙂';
     const finished = status === 'won' || status === 'lost';
 
     const statusText =
         status === 'won'
             ? t('retro.saper_won', { count: elapsed })
             : status === 'lost'
-              ? t('retro.saper_lost')
-              : t(touch ? 'retro.saper_hint_touch' : 'retro.saper_hint');
+            ? t('retro.saper_lost')
+            : t(touch ? 'retro.saper_hint_touch' : 'retro.saper_hint');
 
     return (
         <div className={style.game} data-level={level.id}>
-            <div className={style.menu} role="group" aria-label={t('retro.saper_level')}>
+            <div
+                className={style.menu}
+                role="group"
+                aria-label={t('retro.saper_level')}
+            >
                 {LEVELS.map((item) => (
                     <button
                         key={item.id}
@@ -176,7 +225,11 @@ export const Minesweeper = () => {
 
             <div className={style.frame}>
                 <div className={style.panel}>
-                    <span className={style.led} aria-label={t('retro.saper_mines_left')} role="status">
+                    <span
+                        className={style.led}
+                        aria-label={t('retro.saper_mines_left')}
+                        role="status"
+                    >
                         {led(level.mines - flags)}
                     </span>
                     <button
@@ -188,7 +241,10 @@ export const Minesweeper = () => {
                     >
                         {face}
                     </button>
-                    <span className={style.led} aria-label={t('retro.saper_time')}>
+                    <span
+                        className={style.led}
+                        aria-label={t('retro.saper_time')}
+                    >
                         {led(elapsed)}
                     </span>
                 </div>
@@ -197,16 +253,21 @@ export const Minesweeper = () => {
                     <div
                         ref={gridRef}
                         className={style.grid}
-                        style={{ gridTemplateColumns: `repeat(${level.width}, var(--cell))` }}
+                        style={{
+                            gridTemplateColumns: `repeat(${level.width}, var(--cell))`,
+                        }}
                         role="grid"
                         aria-label={t('retro.saper_title')}
                         onContextMenu={(event) => event.preventDefault()}
-                        onMouseDown={(event) => event.button === 0 && !finished && setPressing(true)}
+                        onMouseDown={(event) =>
+                            event.button === 0 && !finished && setPressing(true)
+                        }
                         onMouseUp={() => setPressing(false)}
                         onMouseLeave={() => setPressing(false)}
                     >
                         {board.map((cell, index) => {
-                            const wrongFlag = finished && cell.flag && !cell.mine;
+                            const wrongFlag =
+                                finished && cell.flag && !cell.mine;
                             return (
                                 <button
                                     key={index}
@@ -217,14 +278,18 @@ export const Minesweeper = () => {
                                         cell.open ? style.open : '',
                                         cell.boom ? style.boom : '',
                                         wrongFlag ? style.wrong : '',
-                                        cell.open && cell.around ? style[`n${cell.around}`] : '',
+                                        cell.open && cell.around
+                                            ? style[`n${cell.around}`]
+                                            : '',
                                     ].join(' ')}
                                     aria-label={t('retro.saper_cell', {
                                         x: (index % level.width) + 1,
                                         y: Math.floor(index / level.width) + 1,
                                     })}
                                     onFocus={() => setFocus(index)}
-                                    onKeyDown={(event) => onKeyDown(event, index)}
+                                    onKeyDown={(event) =>
+                                        onKeyDown(event, index)
+                                    }
                                     onClick={() => {
                                         if (longPress.current.fired) {
                                             longPress.current.fired = false;
@@ -245,13 +310,22 @@ export const Minesweeper = () => {
                                             return;
                                         }
                                         longPress.current.fired = false;
-                                        longPress.current.timer = window.setTimeout(() => {
-                                            longPress.current.fired = true;
-                                            toggleFlag(index);
-                                        }, LONG_PRESS_MS);
+                                        longPress.current.timer =
+                                            window.setTimeout(() => {
+                                                longPress.current.fired = true;
+                                                toggleFlag(index);
+                                            }, LONG_PRESS_MS);
                                     }}
-                                    onPointerUp={() => window.clearTimeout(longPress.current.timer)}
-                                    onPointerLeave={() => window.clearTimeout(longPress.current.timer)}
+                                    onPointerUp={() =>
+                                        window.clearTimeout(
+                                            longPress.current.timer,
+                                        )
+                                    }
+                                    onPointerLeave={() =>
+                                        window.clearTimeout(
+                                            longPress.current.timer,
+                                        )
+                                    }
                                 >
                                     {cell.open ? (
                                         cell.mine ? (
@@ -278,4 +352,3 @@ export const Minesweeper = () => {
         </div>
     );
 };
-

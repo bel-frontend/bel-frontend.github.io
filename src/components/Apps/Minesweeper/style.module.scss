@@ -62,9 +62,7 @@ $lo: #808080;
     gap: 6px;
     padding: 6px;
     background: $face;
-    box-shadow:
-        inset 2px 2px $hi,
-        inset -2px -2px $lo;
+    box-shadow: inset 2px 2px $hi, inset -2px -2px $lo;
 }
 
 .panel {
@@ -72,9 +70,7 @@ $lo: #808080;
     align-items: center;
     justify-content: space-between;
     padding: 4px 5px;
-    box-shadow:
-        inset 2px 2px $lo,
-        inset -2px -2px $hi;
+    box-shadow: inset 2px 2px $lo, inset -2px -2px $hi;
 }
 
 .led {
@@ -85,9 +81,7 @@ $lo: #808080;
     font: 700 22px/1 var(--font-mono);
     letter-spacing: 1px;
     text-align: right;
-    box-shadow:
-        inset 1px 1px $lo,
-        inset -1px -1px $hi;
+    box-shadow: inset 1px 1px $lo, inset -1px -1px $hi;
 }
 
 .face {
@@ -101,15 +95,10 @@ $lo: #808080;
     font-size: 18px;
     line-height: 1;
     cursor: pointer;
-    box-shadow:
-        inset -2px -2px $lo,
-        inset 2px 2px $hi,
-        0 0 0 1px $lo;
+    box-shadow: inset -2px -2px $lo, inset 2px 2px $hi, 0 0 0 1px $lo;
 
     &:active {
-        box-shadow:
-            inset 2px 2px $lo,
-            0 0 0 1px $lo;
+        box-shadow: inset 2px 2px $lo, 0 0 0 1px $lo;
     }
 }
 
@@ -140,8 +129,7 @@ $lo: #808080;
     color: #000;
     font: 700 calc(var(--cell) * 0.6) / 1 var(--font-ui);
     cursor: default;
-    box-shadow:
-        inset calc(-1 * var(--bevel)) calc(-1 * var(--bevel)) $lo,
+    box-shadow: inset calc(-1 * var(--bevel)) calc(-1 * var(--bevel)) $lo,
         inset var(--bevel) var(--bevel) $hi;
 
     &:focus-visible {

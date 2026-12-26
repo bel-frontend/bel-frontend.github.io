@@ -26,7 +26,12 @@ export interface Cell {
 export type Status = 'ready' | 'playing' | 'won' | 'lost';
 
 export const emptyBoard = (level: Level): Cell[] =>
-    Array.from({ length: level.width * level.height }, () => ({ mine: false, open: false, flag: false, around: 0 }));
+    Array.from({ length: level.width * level.height }, () => ({
+        mine: false,
+        open: false,
+        flag: false,
+        around: 0,
+    }));
 
 export const neighbours = (level: Level, index: number) => {
     const x = index % level.width;
@@ -36,7 +41,13 @@ export const neighbours = (level: Level, index: number) => {
         for (let dx = -1; dx <= 1; dx += 1) {
             const nx = x + dx;
             const ny = y + dy;
-            if ((dx || dy) && nx >= 0 && ny >= 0 && nx < level.width && ny < level.height) {
+            if (
+                (dx || dy) &&
+                nx >= 0 &&
+                ny >= 0 &&
+                nx < level.width &&
+                ny < level.height
+            ) {
                 result.push(ny * level.width + nx);
             }
         }
@@ -45,12 +56,19 @@ export const neighbours = (level: Level, index: number) => {
 };
 
 /** Міны раскладваюцца пасля першага ходу: першая клетка і яе суседзі заўсёды бяспечныя */
-export const placeMines = (level: Level, safeIndex: number, random: () => number = Math.random): Cell[] => {
+export const placeMines = (
+    level: Level,
+    safeIndex: number,
+    random: () => number = Math.random,
+): Cell[] => {
     const board = emptyBoard(level);
     const safe = new Set([safeIndex, ...neighbours(level, safeIndex)]);
     // на маленькай дошцы суседзяў можа не хапіць — тады бяспечная толькі сама клетка
-    const forbidden = board.length - safe.size >= level.mines ? safe : new Set([safeIndex]);
-    const candidates = board.map((_, index) => index).filter((index) => !forbidden.has(index));
+    const forbidden =
+        board.length - safe.size >= level.mines ? safe : new Set([safeIndex]);
+    const candidates = board
+        .map((_, index) => index)
+        .filter((index) => !forbidden.has(index));
     for (let i = candidates.length - 1; i > 0; i -= 1) {
         const j = Math.floor(random() * (i + 1));
         [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
@@ -59,13 +77,19 @@ export const placeMines = (level: Level, safeIndex: number, random: () => number
         board[index].mine = true;
     });
     board.forEach((cell, index) => {
-        cell.around = neighbours(level, index).filter((n) => board[n].mine).length;
+        cell.around = neighbours(level, index).filter(
+            (n) => board[n].mine,
+        ).length;
     });
     return board;
 };
 
 /** Адкрыць клетку; пустыя клеткі адкрываюць суседзяў (абыход у шырыню) */
-export const reveal = (level: Level, board: Cell[], index: number): { board: Cell[]; exploded: boolean } => {
+export const reveal = (
+    level: Level,
+    board: Cell[],
+    index: number,
+): { board: Cell[]; exploded: boolean } => {
     const next = board.map((cell) => ({ ...cell }));
     const start = next[index];
     if (start.open || start.flag) {
@@ -96,7 +120,11 @@ export const reveal = (level: Level, board: Cell[], index: number): { board: Cel
 };
 
 /** Клік па адкрытай лічбе: калі сцяжкоў побач столькі ж, адкрываем астатніх суседзяў */
-export const chord = (level: Level, board: Cell[], index: number): { board: Cell[]; exploded: boolean } => {
+export const chord = (
+    level: Level,
+    board: Cell[],
+    index: number,
+): { board: Cell[]; exploded: boolean } => {
     const cell = board[index];
     if (!cell.open || cell.around === 0) {
         return { board, exploded: false };
@@ -109,16 +137,22 @@ export const chord = (level: Level, board: Cell[], index: number): { board: Cell
     around.forEach((n) => {
         if (!result.board[n].open && !result.board[n].flag) {
             const step = reveal(level, result.board, n);
-            result = { board: step.board, exploded: result.exploded || step.exploded };
+            result = {
+                board: step.board,
+                exploded: result.exploded || step.exploded,
+            };
         }
     });
     return result;
 };
 
-export const isWon = (board: Cell[]) => board.every((cell) => cell.mine || cell.open);
+export const isWon = (board: Cell[]) =>
+    board.every((cell) => cell.mine || cell.open);
 
 /** Пасля паразы паказаць усе міны і памылковыя сцяжкі */
-export const revealAll = (board: Cell[]) => board.map((cell) => (cell.mine ? { ...cell, open: true } : cell));
+export const revealAll = (board: Cell[]) =>
+    board.map((cell) => (cell.mine ? { ...cell, open: true } : cell));
 
 /** Пасля перамогі ўсе міны пазначаюцца сцяжкамі */
-export const flagAll = (board: Cell[]) => board.map((cell) => (cell.mine ? { ...cell, flag: true } : cell));
+export const flagAll = (board: Cell[]) =>
+    board.map((cell) => (cell.mine ? { ...cell, flag: true } : cell));

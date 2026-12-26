@@ -43,10 +43,23 @@
   `sections/CatalogSection.tsx`). Мапа рэндэраў — `src/containers/Games/sections/index.ts`.
 - Новы таб-каталог: дадаць радок з `kind: 'catalog'` у `GAME_SECTIONS`. Бэкэнд і адмінку чапаць не трэба.
   Новы від таба: дадаць `kind`, кампанент у `sections/` і радок у `SECTION_RENDERERS`.
-- Убудаваныя карткі (напрыклад, «Сапёр») — `components/builtins.ts`, падключаюцца праз `builtins` у раздзеле.
+- Убудаваныя праграмы (Сапёр, пасьянсы) паказваюцца ў раздзеле праз `builtins: AppId[]`, картка — `components/AppCard.tsx`.
 - Свая старонка гульні `/games/<section>/<id>` ёсць, калі гульня `embed` або ў яе ёсць `body` (markdown).
   Інакш картка вядзе на сайт гульні. Логіка — `hasOwnPage` / `gameHref` у `src/modules/games/api.ts`.
 - Таб «Навіны» — тэматычная стужка `feed: 'games'` (гл. ніжэй).
+
+## Праграмы ў вокнах (Сапёр, Касынка, Павук, FreeCell)
+
+- Каталог — `APPS` (`src/modules/apps/catalog.ts`): id, назва, значок, апісанне, тэгі, вокладка. Адсюль бяруцца
+  група «Праграмы» ў «Пуску» (`APPS_NODE` у `siteTree.ts`), кнопкі панэлі задач і карткі ў «Гульнях».
+- Кампаненты — `APP_COMPONENTS` (`src/components/Apps/registry.ts`), праз `next/dynamic` з `ssr: false`:
+  код гульні загружаецца, толькі калі яе адкрылі. Вокны і іх парадак — стор `src/modules/apps` (`openApp`, `toggleApp`…).
+- Новая праграма: id у `APP_IDS`, радок у `APPS`, радок у `APP_COMPONENTS`, ключ назвы ў `locales.json`.
+- Пасьянсы: агульны рухавік `src/components/Apps/Cards/cards.ts` і адзін стол `SolitaireGame.tsx`
+  (перацягванне, клік «карта → месца», двайны клік у дом, адмена, таймер, рэкорды ў `localStorage`).
+  Правілы гульні — асобны файл у `Cards/rules/`, які рэалізуе `SolitaireRules`. Новы пасьянс — новы файл правілаў
+  і радок у `Cards/games.tsx`, стол не чапаем.
+- Гульні свае: свой код, свае карты і значкі. Не браць графіку, гукі і назвы з Windows ці іншых праграм.
 
 ## Тэматычныя стужкі (`/hardware`, таб «Навіны» ў «Гульнях»)
 

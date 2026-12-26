@@ -11,6 +11,7 @@ import {
     GAME_SECTIONS,
     gameSectionHref,
 } from '@/modules/games/sections';
+import { APPS, AppId } from '@/modules/apps/catalog';
 import { MEDIA_TOPIC_LIST } from '@/modules/media/api';
 import { NEWS_CATEGORIES } from '@/modules/news/api';
 import { TOPIC_FEEDS } from '@/modules/topics/feeds';
@@ -25,7 +26,10 @@ import {
 export interface SiteNode {
     /** Унікальны ключ (для стану «раскрыта») */
     id: string;
-    href: string;
+    /** Няма href — вузел толькі раскрывае ўкладкі (група) або адкрывае праграму (`app`) */
+    href?: string;
+    /** Убудаваная праграма: адкрываецца акном без пераходу */
+    app?: AppId;
     /** Ключ i18n або гатовы подпіс */
     labelKey?: string;
     label?: string;
@@ -149,3 +153,16 @@ export const isNodeActive = (
     Boolean(
         node.children?.some((child) => isNodeActive(child, pathname, search)),
     );
+
+/** «Праграмы» ў «Пуску»: убудаваныя гульні з рэестра APPS */
+export const APPS_NODE: SiteNode = {
+    id: 'apps',
+    labelKey: 'retro.apps',
+    icon: 'cards',
+    children: APPS.map((app) => ({
+        id: `app-${app.id}`,
+        labelKey: app.titleKey,
+        icon: app.icon,
+        app: app.id,
+    })),
+};

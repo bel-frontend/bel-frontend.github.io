@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { SiteNode, isNodeActive } from '@/constants/siteTree';
 import { useTranslation } from '@/modules/i18next';
 import { PixelIcon } from '@/components/Retro';
+import { openApp } from '@/modules/apps';
 
 import style from './style.module.scss';
 
@@ -24,6 +25,8 @@ interface SiteTreeProps {
     linkClassName?: string;
     /** Выклікаецца пры пераходзе па ўнутранай спасылцы (закрыць меню, спытаць пра незахаванае) */
     onNavigate?: (event: React.MouseEvent<HTMLAnchorElement>) => void;
+    /** Пасля адкрыцця праграмы (закрыць меню) */
+    onAction?: () => void;
     /** Акардэон: адкрыццё групы згортвае суседнія (у «Пуску», каб меню змяшчалася на экране) */
     accordion?: boolean;
 }
@@ -50,6 +53,7 @@ export const SiteTree = ({
     linkClassName,
     onNavigate,
     accordion = false,
+    onAction,
 }: SiteTreeProps) => {
     const { t } = useTranslation();
     const pathname = usePathname() ?? '/';
@@ -75,7 +79,12 @@ export const SiteTree = ({
             return next;
         });
 
-    const renderLink = (node: SiteNode, label: string, size: number) => {
+    const renderLink = (
+        node: SiteNode,
+        label: string,
+        size: number,
+        siblings: SiteNode[],
+    ) => {
         const current =
             !node.external &&
             isNodeActive(node, pathname, search) &&
@@ -98,6 +107,34 @@ export const SiteTree = ({
             </>
         );
 
+        if (node.app) {
+            const app = node.app;
+            return (
+                <button
+                    type="button"
+                    className={className}
+                    onClick={() => {
+                        openApp(app);
+                        onAction?.();
+                    }}
+                >
+                    {content}
+                </button>
+            );
+        }
+        if (!node.href) {
+            // група без уласнай старонкі: назва толькі раскрывае ўкладкі
+            return (
+                <button
+                    type="button"
+                    className={className}
+                    aria-expanded={open.has(node.id)}
+                    onClick={() => toggle(node.id, siblings)}
+                >
+                    {content}
+                </button>
+            );
+        }
         if (node.external) {
             return (
                 <a
@@ -168,7 +205,12 @@ export const SiteTree = ({
                         ) : (
                             <span className={style.spacer} aria-hidden="true" />
                         )}
-                        {renderLink(node, label, level === 0 ? iconSize : childIconSize)}
+                        {renderLink(
+                            node,
+                            label,
+                            level === 0 ? iconSize : childIconSize,
+                            list,
+                        )}
                     </div>
                     {expanded ? (
                         <ul id={groupId} className={style.group}>

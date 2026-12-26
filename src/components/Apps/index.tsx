@@ -3,19 +3,42 @@ import React from 'react';
 
 import { useTranslation } from '@/modules/i18next';
 import { Win } from '@/components/Retro';
-import { closeApp, minimizeApp, useApps } from '@/modules/apps';
+import {
+    closeApp,
+    findApp,
+    focusApp,
+    minimizeApp,
+    useApps,
+} from '@/modules/apps';
 
-import { Minesweeper } from './Minesweeper';
+import { APP_COMPONENTS } from './registry';
 import style from './style.module.scss';
 
 /** Плывучае акно праграмы: перацягваецца за загаловак (на кампутары) */
-const FloatingWindow = ({ hidden, children }: { hidden: boolean; children: React.ReactNode }) => {
+const FloatingWindow = ({
+    hidden,
+    layer,
+    onFocus,
+    children,
+}: {
+    hidden: boolean;
+    /** Парадак акна: вышэй — бліжэй; новыя вокны крыху зрушаныя, каб не ляжалі адно на адным */
+    layer: number;
+    onFocus: () => void;
+    children: React.ReactNode;
+}) => {
     const ref = React.useRef<HTMLDivElement>(null);
     const [pos, setPos] = React.useState<{ x: number; y: number } | null>(null);
 
     const onPointerDown = (event: React.PointerEvent) => {
+        onFocus();
         const target = event.target as HTMLElement;
-        if (event.button !== 0 || event.pointerType === 'touch' || !target.closest('[data-win-title]') || target.closest('button')) {
+        if (
+            event.button !== 0 ||
+            event.pointerType === 'touch' ||
+            !target.closest('[data-win-title]') ||
+            target.closest('button')
+        ) {
             return;
         }
         const rect = ref.current?.getBoundingClientRect();
@@ -26,8 +49,14 @@ const FloatingWindow = ({ hidden, children }: { hidden: boolean; children: React
         const dx = event.clientX - rect.left;
         const dy = event.clientY - rect.top;
         const onMove = (move: PointerEvent) => {
-            const x = Math.min(window.innerWidth - 80, Math.max(-rect.width + 80, move.clientX - dx));
-            const y = Math.min(window.innerHeight - 60, Math.max(0, move.clientY - dy));
+            const x = Math.min(
+                window.innerWidth - 80,
+                Math.max(-rect.width + 80, move.clientX - dx),
+            );
+            const y = Math.min(
+                window.innerHeight - 60,
+                Math.max(0, move.clientY - dy),
+            );
             setPos({ x, y });
         };
         const onUp = () => {
@@ -42,7 +71,14 @@ const FloatingWindow = ({ hidden, children }: { hidden: boolean; children: React
         <div
             ref={ref}
             className={`${style.floating} ${pos ? style.moved : ''}`}
-            style={pos ? { left: pos.x, top: pos.y } : undefined}
+            style={
+                {
+                    zIndex: 1150 + layer,
+                    ...(pos
+                        ? { left: pos.x, top: pos.y }
+                        : { '--shift': `${(layer % 5) * 28}px` }),
+                } as React.CSSProperties
+            }
             hidden={hidden}
             onPointerDown={onPointerDown}
         >
@@ -51,27 +87,36 @@ const FloatingWindow = ({ hidden, children }: { hidden: boolean; children: React
     );
 };
 
-/** Усе адкрытыя праграмы (зараз — «Сапёр»). Рэндэрыцца ў раскладцы над старонкай */
+/** Усе адкрытыя праграмы з рэестра APPS. Рэндэрыцца ў раскладцы над старонкай */
 export const AppsHost = () => {
     const { t } = useTranslation();
-    const apps = useApps();
-
-    if (!apps.saper) {
-        return null;
-    }
+    const { states, order } = useApps();
 
     return (
-        <FloatingWindow hidden={apps.saper === 'minimized'}>
-            <Win
-                as="section"
-                icon="mine"
-                title={t('retro.saper_title')}
-                body="face"
-                onMinimize={() => minimizeApp('saper')}
-                onClose={() => closeApp('saper')}
-            >
-                <Minesweeper />
-            </Win>
-        </FloatingWindow>
+        <>
+            {order.map((id, index) => {
+                const app = findApp(id);
+                const Component = APP_COMPONENTS[id];
+                return (
+                    <FloatingWindow
+                        key={id}
+                        hidden={states[id] === 'minimized'}
+                        layer={index}
+                        onFocus={() => focusApp(id)}
+                    >
+                        <Win
+                            as="section"
+                            icon={app.icon}
+                            title={t(app.titleKey)}
+                            body="face"
+                            onMinimize={() => minimizeApp(id)}
+                            onClose={() => closeApp(id)}
+                        >
+                            <Component />
+                        </Win>
+                    </FloatingWindow>
+                );
+            })}
+        </>
     );
 };

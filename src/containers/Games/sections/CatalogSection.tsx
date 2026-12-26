@@ -5,7 +5,7 @@ import { GameSection, gameSectionHref } from '@/modules/games/sections';
 import news from '@/containers/News/style.module.scss';
 
 import { GameCard } from '../components/GameCard';
-import { BUILTIN_CARDS } from '../components/builtins';
+import { AppCard } from '../components/AppCard';
 import style from '../style.module.scss';
 import type { SectionProps } from './types';
 
@@ -50,10 +50,9 @@ export const CatalogSection = async ({ section, tag }: SectionProps) => {
 
             {shown.length || builtins.length ? (
                 <div className={style.grid}>
-                    {builtins.map((id) => {
-                        const Card = BUILTIN_CARDS[id];
-                        return <Card key={id} />;
-                    })}
+                    {builtins.map((id) => (
+                        <AppCard key={id} id={id} />
+                    ))}
                     {shown.map((game) => (
                         <GameCard
                             key={game._id}

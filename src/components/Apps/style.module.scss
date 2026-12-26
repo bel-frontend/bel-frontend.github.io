@@ -1,8 +1,8 @@
 .floating {
     position: fixed;
-    top: 72px;
-    left: 50%;
-    z-index: 1150;
+    --shift: 0px;
+    top: calc(72px + var(--shift));
+    left: calc(50% + var(--shift));
     max-width: calc(100vw - 16px);
     transform: translateX(-50%);
 
