@@ -13,6 +13,7 @@ import {
 } from '@/modules/games/sections';
 import { MEDIA_TOPIC_LIST } from '@/modules/media/api';
 import { NEWS_CATEGORIES } from '@/modules/news/api';
+import { TOPIC_FEEDS } from '@/modules/topics/feeds';
 
 import {
     ExternalLink,
@@ -96,6 +97,31 @@ const SECTION_CHILDREN: Record<string, SiteNode[]> = {
                     pathname.startsWith(`${href}/`)),
         };
     }),
+    // у «Жалеза» няма табаў: укладкі вядуць на навіны і відэа гэтай тэмы
+    '/hardware': [
+        {
+            id: 'hardware-news',
+            labelKey: 'nav.news',
+            href: `/news?category=${TOPIC_FEEDS.hardware.newsCategory}`,
+            icon: 'news',
+            isActive: queryActive(
+                '/news',
+                'category',
+                TOPIC_FEEDS.hardware.newsCategory,
+            ),
+        },
+        {
+            id: 'hardware-video',
+            labelKey: 'nav.media',
+            href: `/media?topic=${TOPIC_FEEDS.hardware.videoTopic}`,
+            icon: 'video',
+            isActive: queryActive(
+                '/media',
+                'topic',
+                TOPIC_FEEDS.hardware.videoTopic,
+            ),
+        },
+    ],
     '/contacts': externalNodes('social', SOCIAL_LINKS),
 };
 

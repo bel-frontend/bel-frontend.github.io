@@ -83,6 +83,7 @@ export const GamesWin = async () => {
                 {videos.length ? <Link href="/media">Усе відэа →</Link> : null}
                 <Link href="/news?category=games">Навіны пра гульні →</Link>
                 <Link href="/games">Гуляць →</Link>
+                <Link href="/hardware">Жалеза →</Link>
             </div>
         </Win>
     );

@@ -7,6 +7,7 @@ import {
 import { fetchNewsList } from '@/modules/news/api';
 import { fetchGames, gameHref, hasOwnPage } from '@/modules/games/api';
 import { GAME_SECTIONS, gameSectionHref } from '@/modules/games/sections';
+import { TOPIC_FEEDS } from '@/modules/topics/feeds';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const { articles = [] } = await getDataWrapper(
@@ -39,14 +40,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         },
         {
             url: `${url}/news`,
-            lastModified: news[0]?.createdAt ? new Date(news[0].createdAt) : new Date(),
+            lastModified: news[0]?.createdAt
+                ? new Date(news[0].createdAt)
+                : new Date(),
             changeFrequency: 'hourly',
             priority: 0.9,
         },
         ...GAME_SECTIONS.map((section) => ({
             url: `${url}${gameSectionHref(section)}`,
             lastModified: new Date(),
-            changeFrequency: section.kind === 'feed' ? ('daily' as const) : ('weekly' as const),
+            changeFrequency:
+                section.kind === 'feed'
+                    ? ('daily' as const)
+                    : ('weekly' as const),
             priority: 0.6,
         })),
         ...games.map((game) => ({
@@ -61,6 +67,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             changeFrequency: 'daily',
             priority: 0.7,
         },
+        // старонкі тэматычных стужак (зараз «Жалеза»)
+        ...Object.values(TOPIC_FEEDS).flatMap((feed) =>
+            'page' in feed
+                ? [
+                      {
+                          url: `${url}${feed.page.path}`,
+                          lastModified: new Date(),
+                          changeFrequency: 'daily' as const,
+                          priority: 0.7,
+                      },
+                  ]
+                : [],
+        ),
         ...news.map((item) => ({
             url: `${url}/news/${item._id}`,
             lastModified: new Date(item.createdAt),

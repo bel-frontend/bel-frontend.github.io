@@ -46,7 +46,15 @@
 - Убудаваныя карткі (напрыклад, «Сапёр») — `components/builtins.ts`, падключаюцца праз `builtins` у раздзеле.
 - Свая старонка гульні `/games/<section>/<id>` ёсць, калі гульня `embed` або ў яе ёсць `body` (markdown).
   Інакш картка вядзе на сайт гульні. Логіка — `hasOwnPage` / `gameHref` у `src/modules/games/api.ts`.
-- У табе «Навіны» відэа паказваюцца толькі за апошнія `FRESH_VIDEO_DAYS` (7) дзён і ідуць вышэй за навіны.
+- Таб «Навіны» — тэматычная стужка `feed: 'games'` (гл. ніжэй).
+
+## Тэматычныя стужкі (`/hardware`, таб «Навіны» ў «Гульнях»)
+
+- Рэестр — `TOPIC_FEEDS` (`src/modules/topics/feeds.ts`): тэма відэа + катэгорыя навін + подпісы, і `page`, калі ў тэмы
+  ёсць свая старонка. Адзін кампанент `TopicFeed` (`src/containers/TopicFeed`) малюе «Відэа за тыдзень» (толькі за апошнія
+  `FRESH_VIDEO_DAYS` = 7 дзён, вышэй за навіны) і «Навіны». `TopicPage` — тое ж з загалоўкам старонкі.
+- Новая тэма з уласнай старонкай: радок у `TOPIC_FEEDS` з `page`, маршрут `src/app/(non-auth)/<path>/page.tsx`
+  (`<TopicPage feed={...} />`), радок у `SECTION_LINKS` і `PAGE_WINDOWS`. Sitemap бярэ старонкі з рэестра сам.
 
 ## Дызайн
 

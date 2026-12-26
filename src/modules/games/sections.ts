@@ -2,12 +2,14 @@
  * Рэестр раздзелаў (табаў) старонкі «Гульні» — адзіная крыніца праўды.
  *
  * Каб дадаць, прыбраць або пераставіць таб, змяніце толькі гэты масіў:
- * - `kind: 'feed'`    — стужка (навіны + свежыя відэа), дадзеныя бярэ сама;
+ * - `kind: 'feed'`    — тэматычная стужка `feed` з TOPIC_FEEDS (свежыя відэа + навіны);
  * - `kind: 'catalog'` — запісы з бэкэнда з `section === id` (кіруюцца ў адмінцы).
  * Як малюецца кожны `kind`, вызначае `SECTION_RENDERERS` у `containers/Games/sections`.
  * Першы раздзел адкрываецца на `/games`, астатнія — на `/games/<id>`.
  * Бэкэнд спіса раздзелаў не ведае, таму новы каталог не патрабуе змен на сэрвэры.
  */
+import type { TopicFeedId } from '@/modules/topics/feeds';
+
 export type GameSectionKind = 'feed' | 'catalog';
 
 /** Убудаваныя праграмы сайта, якія можна паказаць карткай у каталогу */
@@ -24,12 +26,15 @@ export interface GameSection {
     /** Тэкст, калі ў раздзеле пакуль пуста */
     empty: string;
     builtins?: BuiltinCardId[];
+    /** Для `kind: 'feed'` — якая тэматычная стужка */
+    feed?: TopicFeedId;
 }
 
 export const GAME_SECTIONS: GameSection[] = [
     {
         id: 'news',
         kind: 'feed',
+        feed: 'games',
         label: 'Навіны',
         title: 'Гульні',
         lead: 'Свежыя відэа пра гульні ад нашых аўтараў і навіны гульнявой індустрыі па-беларуску.',

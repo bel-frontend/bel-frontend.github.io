@@ -1,0 +1,22 @@
+// Блокі тэматычнай стужкі («Відэа за тыдзень», «Навіны»)
+
+.block {
+    display: grid;
+    gap: 12px;
+}
+
+.title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 16px;
+    margin: 0;
+    color: var(--r-heading);
+    font-size: 1.2rem;
+
+    a {
+        font-size: 13px;
+        font-weight: 400;
+    }
+}
