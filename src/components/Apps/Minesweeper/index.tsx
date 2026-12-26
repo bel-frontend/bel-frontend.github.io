@@ -23,6 +23,8 @@ const readBest = (): Record<string, number> => {
 
 /** Клеткі дошкі. Колеры лічбаў — класічныя, дошка заўсёды шэрая (і ў начной схеме) */
 export const Minesweeper = () => {
+    // падказка пра сцяжок: на сэнсарных экранах — доўгі дотык
+    const [touch] = React.useState(() => typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches);
     const { t } = useTranslation();
     const [level, setLevel] = React.useState<Level>(LEVELS[0]);
     const [board, setBoard] = React.useState<Cell[]>(() => emptyBoard(LEVELS[0]));
@@ -147,10 +149,10 @@ export const Minesweeper = () => {
             ? t('retro.saper_won', { count: elapsed })
             : status === 'lost'
               ? t('retro.saper_lost')
-              : t('retro.saper_hint');
+              : t(touch ? 'retro.saper_hint_touch' : 'retro.saper_hint');
 
     return (
-        <div className={style.game}>
+        <div className={style.game} data-level={level.id}>
             <div className={style.menu} role="group" aria-label={t('retro.saper_level')}>
                 {LEVELS.map((item) => (
                     <button
@@ -269,10 +271,8 @@ export const Minesweeper = () => {
 
             <div className={`${r.status} ${style.status}`}>
                 <span aria-live="polite">{statusText}</span>
-                <span>
-                    {best[level.id]
-                        ? t('retro.saper_best', { count: best[level.id] })
-                        : t('retro.saper_no_best')}
+                <span title={t('retro.saper_best_title')}>
+                    {t('retro.saper_best', { count: best[level.id] || '—' })}
                 </span>
             </div>
         </div>
