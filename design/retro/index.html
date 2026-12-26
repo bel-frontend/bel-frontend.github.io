@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="be">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bel-Geek — рэтра-макет</title>
+<!--
+  Рэтра-макет Bel-Geek: эксперымент у стылі АС 90-х (асобна ад design/v2).
+  Старонкі: #home #article #error. Параметры: ?static=1 (без загрузкі і анімацый), ?start=1 (адкрыць «Пуск»).
+  Значкі намаляваныя ў retro.js (ASCII → SVG), чужых лагатыпаў і значкоў няма.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="retro.css">
+</head>
+<body>
+
+<div class="boot" aria-hidden="true">
+    <div class="logo">Bel<b>-</b>Geek</div>
+    <div class="bar"><i></i></div>
+    <small>Загружаем артыкулы… націсніце, каб прапусціць</small>
+</div>
+
+<!-- ============================ ПРАЦОЎНЫ СТОЛ ============================ -->
+<main class="page" id="home" data-title="Працоўны стол">
+<div class="desktop">
+
+    <nav class="icons" aria-label="Раздзелы">
+        <a class="dicon" href="#home" data-open="w-explorer" data-ico="computer"><span>Артыкулы</span></a>
+        <a class="dicon" href="#" data-ico="cap"><span>Урокі</span></a>
+        <a class="dicon" href="#home" data-open="w-projects" data-ico="folder"><span>Праекты</span></a>
+        <a class="dicon" href="#home" data-open="w-brief" data-ico="news"><span>Коратка</span></a>
+        <a class="dicon" href="#" data-ico="video"><span>Відэа</span></a>
+        <a class="dicon" href="#" data-ico="pencil"><span>Напісаць</span></a>
+        <a class="dicon" href="#" data-ico="mail"><span>Кантакты</span></a>
+        <a class="dicon" href="#error" data-ico="sad"><span>404.exe</span></a>
+    </nav>
+
+    <div class="col">
+        <!-- Правадыр: першы экран + артыкулы -->
+        <section class="win explorer active" id="w-explorer" data-task="computer" data-drag>
+            <div class="title" data-ico="computer"><span>C:\BEL-GEEK\Артыкулы</span><div class="title-btns"><button data-min aria-label="Згарнуць">_</button><button aria-label="Разгарнуць">□</button><button data-close aria-label="Закрыць">×</button></div></div>
+            <div class="menubar"><a href="#home"><u>А</u>ртыкулы</a><span><u>У</u>рокі</span><span><u>П</u>раекты</span><span><u>В</u>ідэа</span><span><u>Д</u>аведка</span></div>
+            <div class="toolbar">
+                <button class="btn">← Назад</button>
+                <button class="btn">↑ Вышэй</button>
+                <span class="sep"></span>
+                <div class="address">Адрас <div class="sunken"><span data-ico="folder"></span>C:\BEL-GEEK\Артыкулы\Усе</div></div>
+                <button class="btn default">Пошук</button>
+            </div>
+            <div class="body">
+                <aside class="tree sunken" aria-label="Тэмы">
+                    <ul>
+                        <li><a href="#home" data-ico="computer">Bel-Geek</a>
+                            <ul>
+                                <li><a class="on" href="#home" data-ico="folder">Артыкулы <small>137</small></a>
+                                    <ul>
+                                        <li><a href="#home" data-ico="folder">#AI <small>27</small></a></li>
+                                        <li><a href="#home" data-ico="folder">#ШІ <small>14</small></a></li>
+                                        <li><a href="#home" data-ico="folder">#js <small>11</small></a></li>
+                                        <li><a href="#home" data-ico="folder">#сумоўе <small>6</small></a></li>
+                                        <li><a href="#home" data-ico="folder">#MCP <small>4</small></a></li>
+                                        <li><a href="#home" data-ico="folder">#Youtube <small>3</small></a></li>
+                                        <li><a href="#home" data-ico="folder">#AWS <small>2</small></a></li>
+                                        <li><a href="#home" data-ico="folder">#Angular <small>2</small></a></li>
+                                    </ul>
+                                </li>
+                                <li><a href="#home" data-ico="cap">Урокі</a></li>
+                                <li><a href="#home" data-ico="folder">Праекты</a></li>
+                                <li><a href="#home" data-ico="news">Коратка</a></li>
+                                <li><a href="#home" data-ico="video">Відэа</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </aside>
+                <div class="pane sunken">
+                    <div class="hero">
+                        <h1>Пішам пра тэхналогіі <b>на роднай мове</b><span class="blink">_</span></h1>
+                        <p>Блог супольнасці: артыкулы аўтараў, бясплатныя курсы і нашы праекты. Без палітыкі, з вялікай любоўю да старых кампутараў.</p>
+                        <div class="row">
+                            <a class="btn default" href="#article">Чытаць артыкулы</a>
+                            <a class="btn" href="#">✎ Стаць аўтарам</a>
+                        </div>
+                        <div class="counters">
+                            <div class="counter">000137<small>артыкулаў</small></div>
+                            <div class="counter">000157<small>тэм</small></div>
+                            <div class="counter">000006<small>праектаў</small></div>
+                        </div>
+                    </div>
+
+                    <div class="view-head"><b>Замацаванае</b><span class="hide-m">Выгляд: <button class="btn on">Вялікія значкі</button> <button class="btn">Спіс</button></span></div>
+                    <a class="featured" href="#article">
+                        <div class="thumb"><img src="../v2/img/cover-ai.jpg" alt=""><span class="tag">📌 Замацаванае</span></div>
+                        <div class="txt">
+                            <div class="chips"><span class="chip">ШІ</span><span class="chip">Праграмаванне</span></div>
+                            <h2>Лакальныя LLM у 2026: як запусціць мадэль на сваім ноўтбуку</h2>
+                            <span>Параўноўваем Ollama, LM Studio і llama.cpp, вымяраем хуткасць на Apple Silicon і RTX.</span>
+                            <small>Алесь Каваль · 16.12.2026 · 12 хв · ♥ 128 · 💬 24</small>
+                        </div>
+                    </a>
+
+                    <div class="view-head"><b>Усе артыкулы</b><small>Сартаванне: па даце ▼</small></div>
+                    <div class="grid">
+                        <a class="file" href="#article"><div class="thumb"><img src="../v2/img/cover-react.jpg" alt=""></div><b>React 20: што змянілася ў серверных кампанентах</b><small>Марына Л. · 8 хв · ♥ 86</small></a>
+                        <a class="file" href="#article"><div class="thumb"><img src="../v2/img/cover-k8s.jpg" alt=""></div><b>Kubernetes для frontend-распрацоўшчыка: мінімум</b><small>Дзяніс С. · 14 хв · ♥ 64</small></a>
+                        <a class="file" href="#article"><div class="thumb"><img src="../v2/img/cover-rust.jpg" alt=""></div><b>Першы год з Rust: памылкі, якія я больш не паўтару</b><small>Ян Т. · 10 хв · ♥ 51</small></a>
+                        <a class="file" href="#article"><div class="thumb"><img src="../v2/img/vid-laptop.jpg" alt=""></div><b>Ноўтбук для праграміста: што выбраць да $1000</b><small>Ганна М. · 9 хв · ♥ 73</small></a>
+                        <a class="file" href="#article"><div class="thumb"><img src="../v2/img/stream-setup.jpg" alt=""></div><b>Як я сабраў хатні сервер са старога ПК</b><small>Віктар Р. · 11 хв · ♥ 92</small></a>
+                        <a class="file" href="#article"><div class="thumb"><img src="../v2/img/vid-headphones.jpg" alt=""></div><b>Устаць па тэлефон? Лепш напішам дадатак</b><small>Admin · 9 хв · ♥ 10</small></a>
+                    </div>
+                    <nav class="pager"><button class="btn">◄</button><button class="btn on">1</button><button class="btn">2</button><button class="btn">3</button><button class="btn">…</button><button class="btn">14</button><button class="btn">►</button></nav>
+                </div>
+            </div>
+            <div class="status"><span>137 аб'ектаў (6 паказана)</span><span>Апошні: 14.11.2026</span><span>🌐 Інтэрнэт</span></div>
+        </section>
+    </div>
+
+    <div class="col side">
+        <!-- Коратка: нататнік з 5 навінамі -->
+        <section class="win notepad" id="w-brief" data-task="news" data-drag>
+            <div class="title" data-ico="news"><span>Коратка.txt — Нататнік</span><div class="title-btns"><button data-min aria-label="Згарнуць">_</button><button data-close aria-label="Закрыць">×</button></div></div>
+            <div class="menubar"><span><u>Ф</u>айл</span><span><u>П</u>раўка</span><a href="#">Усе нататкі →</a></div>
+            <div class="body sunken"><pre><i>; кароткія пераказы тэх-навін з крыніцамі</i>
+
+<a href="#">&gt; У кампілятары ACO пачалі дадаваць
+  падтрымку AMD GFX13 / RDNA5</a>
+  <i>Праграмаванне · Phoronix</i>
+
+<a href="#">&gt; У Linux 7.5 палепшылі драйверы
+  гарнітур Logitech і HP HyperX</a>
+  <i>Софт · Phoronix</i>
+
+<a href="#">&gt; Месяц і Юпітэр збліжацца на начным
+  небе 26–27 снежня</a>
+  <i>Навука · Space.com</i>
+
+<a href="#">&gt; Valve адкрыла папярэднія заказы
+  на новы Steam Deck</a>
+  <i>Гульні · PC Gamer</i>
+
+<a href="#">&gt; Firefox атрымаў лакальнага
+  ШІ-памочніка</a>
+  <i>Софт · Engadget</i></pre></div>
+        </section>
+
+        <!-- Праекты -->
+        <section class="win" id="w-projects" data-task="folder" data-drag>
+            <div class="title" data-ico="folder"><span>Нашы праекты</span><div class="title-btns"><button data-min aria-label="Згарнуць">_</button><button data-close aria-label="Закрыць">×</button></div></div>
+            <div class="body sunken">
+                <div class="proj-grid">
+                    <a class="proj" href="#" data-ico="globe"><span>Goman</span><small>goman.live</small></a>
+                    <a class="proj" href="#" data-ico="dice"><span>DnD</span><small>dnd.bel-geek.com</small></a>
+                    <a class="proj" href="#" data-ico="bottle"><span>Zaspa</span><small>zaspa.online</small></a>
+                    <a class="proj" href="#" data-ico="pencil"><span>Composer</span><small>composer</small></a>
+                    <a class="proj" href="#" data-ico="doc"><span>PassCV</span><small>passcv.app</small></a>
+                    <a class="proj" href="#" data-ico="chat"><span>Discord</span><small>супольнасць</small></a>
+                </div>
+            </div>
+            <div class="status"><span>6 праектаў</span><span>зроблена супольнасцю</span></div>
+        </section>
+
+        <!-- Тэмы -->
+        <section class="win" data-drag>
+            <div class="title" data-ico="star"><span>Папулярныя тэмы</span><div class="title-btns"><button data-close aria-label="Закрыць">×</button></div></div>
+            <div class="body sunken"><div class="topics">
+                <a href="#">#AI <small>27</small></a><a href="#">#ШІ <small>14</small></a><a href="#">#js <small>11</small></a><a href="#">#сумоўе <small>6</small></a><a href="#">#fun <small>5</small></a><a href="#">#MCP <small>4</small></a><a href="#">#Youtube <small>3</small></a><a href="#">#2024 <small>2</small></a><a href="#">#AWS <small>2</small></a>
+            </div></div>
+        </section>
+
+        <!-- Курс -->
+        <section class="win dialog" data-drag>
+            <div class="title" data-ico="cap"><span>Урокі — AWS AI Practitioner</span><div class="title-btns"><button data-close aria-label="Закрыць">×</button></div></div>
+            <div class="body">
+                <span data-ico="cap"></span>
+                <div>
+                    <p><b>Капіраванне ведаў у галаву…</b></p>
+                    <p>Тэорыя, трэнажор і сімуляцыя экзамену AIF-C01. Без рэгістрацыі.</p>
+                    <div class="progress sunken" style="--p:42%"><i></i></div>
+                    <small>Засталося: 7 модуляў з 12</small>
+                </div>
+                <div class="actions"><a class="btn default" href="#">Працягнуць</a><button class="btn">Скасаваць</button></div>
+            </div>
+        </section>
+
+        <!-- Падтрымка -->
+        <section class="win dialog" data-drag>
+            <div class="title" data-ico="coffee"><span>Падтрымаць праект</span><div class="title-btns"><button data-close aria-label="Закрыць">×</button></div></div>
+            <div class="body">
+                <span data-ico="coffee"></span>
+                <div><p>Сайт робіцца валанцёрамі. Ці хочаце вы купіць камандзе каву?</p></div>
+                <div class="actions"><a class="btn default" href="#">Так</a><a class="btn" href="#">Вядома</a></div>
+            </div>
+        </section>
+    </div>
+</div>
+</main>
+
+<!-- ============================ АРТЫКУЛ ============================ -->
+<main class="page" id="article" data-title="Лакальныя LLM у 2026">
+<div class="reader">
+    <article class="win active" data-task="doc">
+        <div class="title" data-ico="doc"><span>Лакальныя LLM у 2026.txt — Чытанка</span><div class="title-btns"><button data-min aria-label="Згарнуць">_</button><button aria-label="Разгарнуць">□</button><a class="btn" href="#home" style="min-width:18px;min-height:16px;padding:0;font:700 10px var(--ui)" aria-label="Закрыць">×</a></div></div>
+        <div class="menubar"><span><u>Ф</u>айл</span><span><u>П</u>раўка</span><span><u>В</u>ыгляд</span><span><u>З</u>акладкі</span><span><u>Д</u>аведка</span></div>
+        <div class="toolbar">
+            <a class="btn" href="#home">← Назад</a>
+            <span class="sep hide-m"></span>
+            <button class="btn">♥ 128</button>
+            <button class="btn">💬 24</button>
+            <button class="btn hide-m">★ У закладкі</button>
+            <button class="btn hide-m">↗ Падзяліцца</button>
+            <span class="sep hide-m"></span>
+            <div class="address hide-m">Адрас <div class="sunken">https://bel-geek.com/article/lokalnyja-llm-2026</div></div>
+        </div>
+        <div class="body">
+            <aside class="tree sunken" aria-label="Змест">
+                <ul>
+                    <li><a class="on" href="#article" data-ico="doc">Змест</a>
+                        <ul>
+                            <li><a href="#article" data-ico="doc">Навошта гэта</a></li>
+                            <li><a href="#article" data-ico="doc">Што паставіць</a></li>
+                            <li><a href="#article" data-ico="doc">Квантызацыя</a></li>
+                            <li><a href="#article" data-ico="doc">Вымярэнні</a></li>
+                            <li><a href="#article" data-ico="doc">Вывады</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </aside>
+            <div class="paper sunken">
+                <div class="doc">
+                    <div class="crumbs">C:\ › Артыкулы › ШІ</div>
+                    <h1>Лакальныя LLM у 2026: як запусціць мадэль на сваім ноўтбуку і не пашкадаваць</h1>
+                    <p class="lead">Параўноўваем Ollama, LM Studio і llama.cpp, вымяраем хуткасць на Apple Silicon і RTX і разбіраемся, якую квантызацыю выбраць.</p>
+                    <div class="byline"><span class="ava">АК</span><b>Алесь Каваль</b><span>16 снежня 2026</span><span>12 хв чытання</span><span>3 200 праглядаў</span><span class="chips"><span class="chip">#ШІ</span><span class="chip">#LLM</span></span></div>
+
+                    <figure><div class="thumb"><img src="../v2/img/cover-ai.jpg" alt=""></div><figcaption>Мал. 1. Мадэль ужо на ноўтбуку, а вентылятар яшчэ спіць.</figcaption></figure>
+
+                    <h2>Навошта гэта</h2>
+                    <p>Год таму лакальная мадэль была цацкай для энтузіястаў. Цяпер 8-мільярдная мадэль на звычайным ноўтбуку піша код, перакладае і сумуе дакументы без інтэрнэту і без падпіскі.</p>
+                    <p>Галоўныя плюсы — прыватнасць і прадказальны кошт. Мінус — трэба крыху пакапацца ў наладах. Гэтым і зоймемся.</p>
+
+                    <h2>Што паставіць</h2>
+                    <p>Самы просты шлях — <code>ollama</code>. Адна каманда, і мадэль працуе:</p>
+                    <div class="win dos">
+                        <div class="title"><span>C:\&gt; Тэрмінал</span><div class="title-btns"><button data-close aria-label="Закрыць">×</button></div></div>
+<pre><b>C:\&gt;</b> ollama pull qwen3:8b
+<i>pulling manifest ... 100% ████████████</i>
+<b>C:\&gt;</b> ollama run qwen3:8b "Прывітанне! Як справы?"
+Прывітанне! Усё добра, дзякуй. Чым дапамагчы?
+<b>C:\&gt;</b> _</pre>
+                    </div>
+
+                    <div class="tip"><span data-ico="info"></span><div><b>Падказка.</b> На Mac з 16 ГБ памяці бярыце мадэлі да 8B у квантызацыі Q4_K_M. Большыя будуць пачуваць сябе як Windows 95 на 4 МБ памяці.</div></div>
+
+                    <h2>Квантызацыя</h2>
+                    <p>Квантызацыя сціскае вагі мадэлі з 16 біт да 4–8. Якасць падае менш, чым здаецца, а памяці трэба ў 2–4 разы менш.</p>
+
+                    <div class="win props raised">
+                        <span data-ico="user"></span>
+                        <div><b>Уласцівасці: Алесь Каваль</b><p>Backend-распрацоўшчык, пiша пра ШІ і жалеза. 14 артыкулаў на Bel-Geek.</p><a class="btn" href="#">Усе артыкулы аўтара</a></div>
+                    </div>
+
+                    <section class="guest">
+                        <h3>Гасцявая кніга · 24 каментары</h3>
+                        <div class="post sunken"><b>Ганна Мароз</b> <span class="when">20 хв таму</span><p>Нарэшце хтосьці параўнаў нармальна! А на Windows з RTX 3060 што лепш — llama.cpp ці LM Studio?</p><div class="votes"><button class="btn">▲ 12</button><button class="btn">▼</button><button class="btn">Адказаць</button></div></div>
+                        <div class="post sunken reply"><b>Алесь Каваль</b> <span class="chip">Аўтар</span> <span class="when">10 хв таму</span><p>LM Studio прасцейшы, llama.cpp хутчэйшы на 10–15%. Я б пачаў з LM Studio.</p><div class="votes"><button class="btn">▲ 8</button><button class="btn">▼</button><button class="btn">Адказаць</button></div></div>
+                        <textarea class="sunken" placeholder="Напісаць у гасцявую кнігу… (Markdown падтрымліваецца)"></textarea>
+                        <div style="display:flex;justify-content:flex-end;margin-top:6px"><button class="btn default">Адправіць</button></div>
+                    </section>
+                </div>
+            </div>
+        </div>
+        <div class="status"><span>Старонка 1 з 1</span><span>12 хв чытання</span><span data-read>Прачытана 0%</span></div>
+    </article>
+</div>
+<div class="reader-actions raised"><a class="btn" href="#home">←</a><button class="btn">♥ 128</button><button class="btn">💬 24</button><button class="btn">Змест</button><button class="btn">★</button></div>
+</main>
+
+<!-- ============================ 404 ============================ -->
+<main class="page" id="error" data-title="Памылка 404">
+<div class="bsod">
+    <div>
+        <p style="text-align:center"><span class="hd">BEL-GEEK</span></p>
+        <p>Узнікла памылка <b>404</b> у модулі BELGEEK.EXE. Старонку, якую вы шукаеце, перанеслі, выдалілі або яе ніколі не было.</p>
+        <p>* Націсніце <a href="#home">сюды</a>, каб вярнуцца на працоўны стол.<br>* Або пашукайце артыкул праз «Пуск» → «Пошук».</p>
+        <p style="text-align:center">Націсніце любую спасылку, каб працягнуць <span class="blink">_</span></p>
+    </div>
+</div>
+</main>
+
+<!-- «Пуск» і панэль задач -->
+<div class="startmenu" role="menu" aria-label="Пуск">
+    <div class="band"><b>Bel</b>-Geek</div>
+    <nav>
+        <a href="#home" data-ico="computer">Артыкулы</a>
+        <a href="#" data-ico="cap">Урокі</a>
+        <a href="#home" data-ico="folder">Праекты</a>
+        <a href="#" data-ico="video">Відэа і стрымы</a>
+        <a href="#home" data-ico="news">Коратка</a>
+        <a href="#" data-ico="mail">Кантакты</a>
+        <hr>
+        <a href="#" data-ico="pencil">Напісаць артыкул…</a>
+        <a href="#" data-ico="star">Пошук…</a>
+        <a href="../v2/index.html" data-ico="globe">Сучасны выгляд</a>
+        <hr>
+        <a href="#" data-ico="user">Увайсці…</a>
+    </nav>
+</div>
+<footer class="taskbar">
+    <button class="btn start"><span class="logo">BG</span>Пуск</button>
+    <div class="tasks"></div>
+    <div class="tray"><a class="onair" href="#">● эфір</a><span class="lang">BE</span><span class="date">26.12.2026</span><span data-clock>12:00</span></div>
+</footer>
+
+<script src="retro.js"></script>
+</body>
+</html>
