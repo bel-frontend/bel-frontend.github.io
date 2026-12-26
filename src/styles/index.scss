@@ -1,95 +1,153 @@
-// Design token CSS custom properties
+// =========================================================
+// Дызайн-токены v2 (крыніца — design/v2/styles.css, src/styles/tokens.ts).
+// Цёмная тэма — па змаўчанні (:root), светлая — body.light-mode.
+// Старыя імёны --color-* захаваныя, каб не ламаць існуючыя старонкі.
+// =========================================================
 :root {
-    --color-primary: #2563eb;
-    --color-primary-hover: #1d4ed8;
-    --color-secondary: #0f766e;
-    --color-link: #1d4ed8;
-    --color-link-hover: #1e40af;
-    --color-error: #dc3d62;
-    --color-bg: #f8fafc;
-    --color-bg-paper: #ffffff;
-    --color-bg-elevated: #f1f5f9;
-    --color-text: #0f172a;
-    --color-text-secondary: #475569;
-    --color-border: rgba(15, 23, 42, 0.12);
-    --color-selection: #2563eb;
-    --color-code: #d63384;
-    --shadow-card: 0px 8px 24px rgba(15, 23, 42, 0.08);
+    color-scheme: dark;
+
+    // палітра (цёмная)
+    --color-primary: #7b9cff;
+    --color-primary-hover: #9cb4ff;
+    --color-secondary: #2dd4bf;
+    --color-accent: #f59e0b;
+    --color-link: #7b9cff;
+    --color-link-hover: #a9bfff;
+    --color-error: #fb7185;
+    --color-bg: #070b16;
+    --color-bg-paper: #0e1424;
+    --color-bg-elevated: #161e32;
+    --color-text: #e8ecf5;
+    --color-text-secondary: #97a1b6;
+    --color-border: rgba(160, 175, 210, 0.13);
+    --color-selection: #2dd4bf;
+    --color-code: #f9a8d4;
+    --color-code-bg: #0b1020;
+    --color-header: rgba(7, 11, 22, 0.72);
+    --color-brand-soft: rgba(123, 156, 255, 0.14);
+    --color-secondary-soft: rgba(45, 212, 191, 0.14);
+    --gradient-brand: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+
+    // цені
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.35);
+    --shadow-card-lg: 0 2px 6px rgba(0, 0, 0, 0.35), 0 26px 60px rgba(0, 0, 0, 0.5);
+
+    // форма, рух, тыпаграфіка, адступы
+    --radius-sm: 10px;
+    --radius: 14px;
+    --radius-lg: 22px;
+    --radius-xl: 28px;
+    --radius-pill: 999px;
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --duration-fast: 150ms;
+    --duration: 250ms;
+    --duration-slow: 450ms;
+    --font-sans: var(--font-inter), 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI',
+        Roboto, sans-serif;
+    --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace;
+    --space: clamp(16px, 2.4vw, 28px);
+    --content-width: 1200px;
+    --prose-width: 70ch;
+
+    // брэнд-колеры праектаў і платформаў
+    --color-goman: #10b981;
+    --color-dnd: #f97316;
+    --color-zaspa: #f59e0b;
+    --color-youtube: #ff0033;
+    --color-twitch: #9146ff;
+
     // Pre-computed RGBA variants for fade gradients (cannot inline CSS var into rgba())
     --gradient-bg-fade: linear-gradient(
         to bottom,
-        rgba(248, 250, 252, 0) 0%,
-        rgba(248, 250, 252, 0.7) 50%,
-        rgba(248, 250, 252, 1)
+        rgba(7, 11, 22, 0) 0%,
+        rgba(7, 11, 22, 0.7) 50%,
+        rgba(7, 11, 22, 1)
     );
 }
 
-body.dark-mode {
-    --color-primary: #7c9dff;
-    --color-primary-hover: #9db4ff;
-    --color-secondary: #4db6ac;
-    --color-link: #80cbc4;
-    --color-link-hover: #b2dfdb;
-    --color-error: #f48fb1;
-    --color-bg: #0b1220;
-    --color-bg-paper: #111a2c;
-    --color-bg-elevated: #1a2540;
-    --color-text: #e2e8f0;
-    --color-text-secondary: #a8b6cc;
-    --color-border: rgba(148, 163, 184, 0.35);
-    --color-selection: #4db6ac;
-    --color-code: #f48fb1;
-    --shadow-card: 0px 8px 24px rgba(2, 6, 23, 0.45);
+body.light-mode {
+    color-scheme: light;
+
+    --color-primary: #2f5bea;
+    --color-primary-hover: #2449c8;
+    --color-secondary: #0d9488;
+    --color-link: #2f5bea;
+    --color-link-hover: #2449c8;
+    --color-error: #dc3d62;
+    --color-bg: #f6f7fb;
+    --color-bg-paper: #ffffff;
+    --color-bg-elevated: #eef1f7;
+    --color-text: #0d1324;
+    --color-text-secondary: #5b6478;
+    --color-border: rgba(13, 19, 36, 0.09);
+    --color-selection: #2f5bea;
+    --color-code: #d63384;
+    --color-header: rgba(246, 247, 251, 0.75);
+    --color-brand-soft: rgba(47, 91, 234, 0.11);
+    --color-secondary-soft: rgba(13, 148, 136, 0.12);
+    --shadow-card: 0 1px 2px rgba(13, 19, 36, 0.04), 0 8px 28px rgba(13, 19, 36, 0.06);
+    --shadow-card-lg: 0 2px 4px rgba(13, 19, 36, 0.05), 0 22px 50px rgba(13, 19, 36, 0.12);
     --gradient-bg-fade: linear-gradient(
         to bottom,
-        rgba(11, 18, 32, 0) 0%,
-        rgba(11, 18, 32, 0.7) 50%,
-        rgba(11, 18, 32, 1)
+        rgba(246, 247, 251, 0) 0%,
+        rgba(246, 247, 251, 0.7) 50%,
+        rgba(246, 247, 251, 1)
     );
 }
 
-// Prevent flash of unstyled content - apply dark mode immediately if class is set
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
 body {
     margin: 0;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
-        'Helvetica Neue', Arial, sans-serif;
+    font-family: var(--font-sans);
     font-size: 16px;
+    line-height: 1.6;
     color: var(--color-text);
     background-color: var(--color-bg);
-    -webkit-tap-highlight-color: var(--color-primary);
+    -webkit-tap-highlight-color: transparent;
     // Only apply transition after initial load to prevent flash
     &.theme-loaded {
         transition: background-color 0.3s ease, color 0.3s ease;
     }
 }
 
-// Fallback for system dark mode preference before JS loads
-// This is overridden by .dark-mode or .light-mode classes once JS initializes
-@media (prefers-color-scheme: dark) {
-    body:not(.light-mode):not(.dark-mode) {
-        --color-primary: #7c9dff;
-        --color-primary-hover: #9db4ff;
-        --color-link: #80cbc4;
-        --color-link-hover: #b2dfdb;
-        --color-bg: #0b1220;
-        --color-bg-paper: #111a2c;
-        --color-bg-elevated: #1a2540;
-        --color-text: #e2e8f0;
-        --color-text-secondary: #a8b6cc;
-        --color-border: rgba(148, 163, 184, 0.35);
-        --color-selection: #4db6ac;
-        --color-code: #f48fb1;
-        --shadow-card: 0px 8px 24px rgba(2, 6, 23, 0.45);
-        --gradient-bg-fade: linear-gradient(
-            to bottom,
-            rgba(11, 18, 32, 0) 0%,
-            rgba(11, 18, 32, 0.7) 50%,
-            rgba(11, 18, 32, 1)
-        );
-        color: var(--color-text);
-        background-color: var(--color-bg);
+// Мацнейшае за CssBaseline (`body`): SSR аддае глабальныя стылі MUI для тэмы па змаўчанні,
+// і пасля пераключэння тэмы на кліенце яны застаюцца на старонцы
+body.light-mode,
+body.dark-mode {
+    color: var(--color-text);
+    background-color: var(--color-bg);
+}
+
+::selection {
+    background: var(--color-brand-soft);
+}
+
+// Бачны фокус толькі пры навігацыі з клавіятуры (WCAG 2.2)
+:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+code,
+kbd,
+pre,
+samp {
+    font-family: var(--font-mono);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
     }
 }
 
@@ -125,11 +183,11 @@ body.dark-mode {
 
     // React Markdown Editor Lite dark mode
     .rc-md-editor {
-        background-color: #1a2540 !important;
+        background-color: var(--color-bg-elevated) !important;
         border-color: var(--color-border) !important;
 
         .rc-md-navigation {
-            background-color: #0b1220 !important;
+            background-color: var(--color-bg) !important;
             border-color: var(--color-border) !important;
 
             .button-wrap {
@@ -148,7 +206,7 @@ body.dark-mode {
                 border-color: var(--color-border) !important;
 
                 .input {
-                    background-color: #1a2540 !important;
+                    background-color: var(--color-bg-elevated) !important;
                     color: var(--color-text) !important;
 
                     &::placeholder {
@@ -158,20 +216,20 @@ body.dark-mode {
             }
 
             .sec-html {
-                background-color: #1a2540 !important;
+                background-color: var(--color-bg-elevated) !important;
                 color: var(--color-text) !important;
             }
         }
 
         .drop-wrap {
-            background-color: #0b1220 !important;
+            background-color: var(--color-bg) !important;
             border-color: var(--color-border) !important;
 
             .list-item {
                 color: var(--color-text) !important;
 
                 &:hover {
-                    background-color: rgba(124, 157, 255, 0.15) !important;
+                    background-color: var(--color-brand-soft) !important;
                 }
             }
         }
@@ -226,7 +284,7 @@ body.dark-mode {
         color: var(--color-text) !important;
 
         &:hover {
-            background-color: rgba(124, 157, 255, 0.15) !important;
+            background-color: var(--color-brand-soft) !important;
         }
 
         &.Mui-selected {

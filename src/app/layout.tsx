@@ -9,15 +9,17 @@ import Notifications from '@/containers/Notifications';
 import { useSelector } from 'react-redux';
 import { localeSelector, DEFAULT_LANG } from '@/modules/i18next';
 
-const inter = Inter({ subsets: ['latin'] });
+// Кірыліца патрэбная для беларускага тэксту; зменная --font-inter выкарыстоўваецца ў --font-sans
+const inter = Inter({ subsets: ['latin', 'cyrillic'], display: 'swap', variable: '--font-inter' });
 
 // Script to prevent theme flash - runs before React hydration
 const themeInitScript = `
 (function() {
     try {
+        // па змаўчанні — цёмная тэма; 'system' — толькі калі карыстальнік выбраў сам
         var stored = localStorage.getItem('theme-mode');
-        var mode = stored === 'dark' ? 'dark' : stored === 'light' ? 'light' : null;
-        if (!mode) {
+        var mode = stored === 'light' ? 'light' : 'dark';
+        if (stored === 'system') {
             mode = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         }
         document.body.classList.add(mode + '-mode');
@@ -61,7 +63,7 @@ function RootLayout({
     return (
         <html lang="be" suppressHydrationWarning>
             <head />
-            <body className={inter.className} suppressHydrationWarning>
+            <body className={`${inter.className} ${inter.variable}`} suppressHydrationWarning>
                 <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
                 <ReduxProvider>
                     <LayoutContent>{children}</LayoutContent>

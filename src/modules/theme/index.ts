@@ -8,19 +8,22 @@ interface ThemeState {
 
 const THEME_STORAGE_KEY = 'theme-mode';
 
+// Цёмная тэма — па змаўчанні (REQUIREMENTS.md, GEN-4)
+export const DEFAULT_THEME_MODE: ThemeMode = 'dark';
+
 const getInitialThemeMode = (): ThemeMode => {
     if (typeof window === 'undefined') {
-        return 'system';
+        return DEFAULT_THEME_MODE;
     }
     const stored = localStorage.getItem(THEME_STORAGE_KEY);
     if (stored === 'light' || stored === 'dark' || stored === 'system') {
         return stored;
     }
-    return 'system';
+    return DEFAULT_THEME_MODE;
 };
 
 const initialState: ThemeState = {
-    mode: 'system',
+    mode: DEFAULT_THEME_MODE,
 };
 
 const modules = 'theme';
@@ -37,7 +40,7 @@ export const themeReducer = (
 ): ThemeState => {
     switch (action.type) {
         case SET_THEME_MODE: {
-            const mode = action.payload || 'system';
+            const mode = action.payload || DEFAULT_THEME_MODE;
             if (typeof window !== 'undefined') {
                 localStorage.setItem(THEME_STORAGE_KEY, mode);
             }
@@ -52,7 +55,7 @@ export const themeReducer = (
 };
 
 export const themeModeSelector = (state: { theme: ThemeState }): ThemeMode =>
-    state?.theme?.mode || 'system';
+    state?.theme?.mode || DEFAULT_THEME_MODE;
 
 /**
  * Returns the effective theme mode, resolving 'system' to actual 'light' or 'dark'

@@ -1,392 +1,197 @@
-import { createTheme, ThemeOptions } from '@mui/material/styles';
+import { createTheme, Shadows, ThemeOptions } from '@mui/material/styles';
 import {
     designBreakpoints,
+    designMotion,
     designPalette,
     designShape,
     designShadows,
     designTypography,
 } from './tokens';
 
-const lp = designPalette.light;
-const dp = designPalette.dark;
+type Mode = 'light' | 'dark';
 
-// Elevated surface for dark mode (one step above background.paper)
-const darkElevated = '#1a2540';
-const darkPrimaryAlpha20 = 'rgba(124, 157, 255, 0.2)';
-const darkPrimaryAlpha30 = 'rgba(124, 157, 255, 0.3)';
+const makeShadows = (card: string, cardLg: string): Shadows =>
+    ['none', card, card, card, card, cardLg, ...Array(19).fill(cardLg)] as Shadows;
 
-const baseThemeOptions: ThemeOptions = {
-    breakpoints: {
-        values: { ...designBreakpoints },
-    },
-    shape: {
-        borderRadius: designShape.borderRadius,
-    },
-    typography: {
-        fontFamily: designTypography.fontFamily,
-        h1: {
-            fontSize: designTypography.h1.fontSize,
-            fontWeight: designTypography.h1.fontWeight,
-            lineHeight: designTypography.h1.lineHeight,
-            letterSpacing: designTypography.h1.letterSpacing,
+const buildTheme = (mode: Mode) => {
+    const p = designPalette[mode];
+    const isDark = mode === 'dark';
+    const brandSoft = isDark ? 'rgba(123, 156, 255, 0.14)' : 'rgba(47, 91, 234, 0.10)';
+    const brandSoftStrong = isDark ? 'rgba(123, 156, 255, 0.24)' : 'rgba(47, 91, 234, 0.16)';
+    const hover = isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(13, 19, 36, 0.04)';
+
+    const options: ThemeOptions = {
+        breakpoints: { values: { ...designBreakpoints } },
+        shape: { borderRadius: designShape.borderRadius },
+        palette: {
+            mode,
+            primary: {
+                main: p.primary,
+                // светлы #7b9cff у цёмнай тэме: MUI выбраў бы светлы тэкст (кантраст 2:1)
+                ...(isDark ? { contrastText: '#070b16' } : {}),
+            },
+            secondary: { main: p.secondary, ...(isDark ? { contrastText: '#04201c' } : {}) },
+            warning: { main: p.accent },
+            error: { main: p.error },
+            background: { default: p.backgroundDefault, paper: p.backgroundPaper },
+            text: { primary: p.textPrimary, secondary: p.textSecondary },
+            divider: p.border,
         },
-        h2: {
-            fontSize: designTypography.h2.fontSize,
-            fontWeight: designTypography.h2.fontWeight,
-            lineHeight: designTypography.h2.lineHeight,
-            letterSpacing: designTypography.h2.letterSpacing,
-        },
-        h3: {
-            fontSize: designTypography.h3.fontSize,
-            fontWeight: designTypography.h3.fontWeight,
-            lineHeight: designTypography.h3.lineHeight,
-            letterSpacing: designTypography.h3.letterSpacing,
-        },
-        h4: {
-            fontSize: designTypography.h4.fontSize,
-            fontWeight: designTypography.h4.fontWeight,
-            lineHeight: designTypography.h4.lineHeight,
-        },
-        subtitle1: {
-            fontSize: '1.1rem',
-            fontWeight: designTypography.fontWeightSemibold,
-        },
-        subtitle2: {
-            fontSize: '1.1rem',
-            fontWeight: designTypography.fontWeightMedium,
-            lineHeight: 1,
-        },
-    },
-    components: {
-        MuiAvatar: {
-            styleOverrides: {
-                root: {},
+        shadows: isDark
+            ? makeShadows(designShadows.cardDark, designShadows.cardDarkLg)
+            : makeShadows(designShadows.card, designShadows.cardLg),
+        transitions: {
+            easing: {
+                easeInOut: designMotion.ease,
+                easeOut: designMotion.ease,
+                easeIn: 'cubic-bezier(.4, 0, 1, 1)',
+                sharp: 'cubic-bezier(.4, 0, .6, 1)',
             },
         },
-        MuiButton: {
-            defaultProps: {
-                disableRipple: true,
-                color: 'secondary',
-            },
+        typography: {
+            fontFamily: designTypography.fontFamily,
+            h1: { ...designTypography.h1 },
+            h2: { ...designTypography.h2 },
+            h3: { ...designTypography.h3 },
+            h4: { ...designTypography.h4 },
+            subtitle1: { fontSize: '1.1rem', fontWeight: designTypography.fontWeightSemibold },
+            subtitle2: { fontSize: '1.1rem', fontWeight: designTypography.fontWeightMedium, lineHeight: 1 },
+            button: { textTransform: 'none', fontWeight: designTypography.fontWeightSemibold, letterSpacing: 0 },
         },
-        MuiInputAdornment: {
-            styleOverrides: {
-                root: {
-                    marginRight: 0,
+        components: {
+            MuiButton: {
+                defaultProps: { disableRipple: true, disableElevation: true, color: 'secondary' },
+                styleOverrides: {
+                    root: {
+                        borderRadius: 12,
+                        transition: `transform ${designMotion.fast} ${designMotion.ease}, background-color ${designMotion.base}, box-shadow ${designMotion.base}, border-color ${designMotion.base}`,
+                        '&:active': { transform: 'scale(0.97)' },
+                    },
+                    sizeLarge: { borderRadius: 14, padding: '10px 22px', fontSize: '1rem' },
+                    outlined: { borderColor: p.border, color: p.textPrimary, '&:hover': { borderColor: p.primary, backgroundColor: hover } },
                 },
             },
-        },
-        MuiFormControlLabel: {
-            styleOverrides: {
-                root: {
-                    marginRight: 4,
-                    alignItems: 'baseline',
+            MuiIconButton: {
+                styleOverrides: { root: { borderRadius: 12, '&:hover': { backgroundColor: hover } } },
+            },
+            MuiChip: {
+                styleOverrides: {
+                    root: { borderRadius: designShape.pill, fontWeight: 600 },
+                    filled: { backgroundColor: brandSoft, color: p.primary },
+                    outlined: { borderColor: p.border },
                 },
             },
+            MuiPaper: {
+                styleOverrides: {
+                    root: { backgroundImage: 'none', backgroundColor: p.backgroundPaper },
+                    rounded: { borderRadius: designShape.borderRadius },
+                },
+            },
+            MuiCard: {
+                styleOverrides: {
+                    root: {
+                        backgroundColor: p.backgroundPaper,
+                        border: `1px solid ${p.border}`,
+                        borderRadius: designShape.borderRadiusLg,
+                    },
+                },
+            },
+            // Светлая шапка застаецца сіняй да рэдызайну шапкі (этап 2): лагатып белы
+            MuiAppBar: isDark
+                ? {
+                      styleOverrides: {
+                          colorPrimary: {
+                              // шкляная шапка: напаўпразрысты фон + blur
+                              backgroundColor: p.header,
+                              backdropFilter: 'saturate(160%) blur(16px)',
+                              color: p.textPrimary,
+                              borderBottom: `1px solid ${p.border}`,
+                          },
+                      },
+                  }
+                : {},
+            MuiMenu: {
+                styleOverrides: {
+                    paper: { backgroundColor: isDark ? p.backgroundElevated : p.backgroundPaper, border: `1px solid ${p.border}` },
+                },
+            },
+            MuiMenuItem: {
+                styleOverrides: {
+                    root: {
+                        borderRadius: designShape.borderRadiusSm,
+                        margin: '0 6px',
+                        '&:hover': { backgroundColor: brandSoft },
+                        '&.Mui-selected': { backgroundColor: brandSoftStrong },
+                    },
+                },
+            },
+            MuiTabs: {
+                styleOverrides: { root: { borderColor: p.border }, indicator: { height: 2, borderRadius: 2 } },
+            },
+            MuiTab: {
+                styleOverrides: { root: { textTransform: 'none', fontWeight: 600 } },
+            },
+            MuiTableCell: { styleOverrides: { root: { borderColor: p.border } } },
+            MuiTableRow: { styleOverrides: { root: { '&:hover': { backgroundColor: hover } } } },
+            MuiTooltip: {
+                styleOverrides: { tooltip: { borderRadius: designShape.borderRadiusSm, fontSize: '0.8rem' } },
+            },
+            MuiDialog: {
+                styleOverrides: { paper: { borderRadius: designShape.borderRadiusLg, border: `1px solid ${p.border}` } },
+            },
+            MuiOutlinedInput: {
+                styleOverrides: {
+                    root: {
+                        borderRadius: 12,
+                        backgroundColor: isDark ? p.backgroundElevated : p.backgroundPaper,
+                        '& fieldset': { borderColor: p.border },
+                        '&:hover fieldset': { borderColor: p.textSecondary },
+                        '&.Mui-focused fieldset': { borderColor: p.primary },
+                    },
+                    input: { color: p.textPrimary },
+                },
+            },
+            MuiInputLabel: {
+                styleOverrides: { root: { color: p.textSecondary, '&.Mui-focused': { color: p.primary } } },
+            },
+            MuiSelect: {
+                styleOverrides: { icon: { color: p.textSecondary } },
+            },
+            MuiToggleButton: {
+                styleOverrides: {
+                    root: {
+                        textTransform: 'none',
+                        color: p.textSecondary,
+                        borderColor: p.border,
+                        '&.Mui-selected': { backgroundColor: brandSoftStrong, color: p.primary, '&:hover': { backgroundColor: brandSoft } },
+                        '&:hover': { backgroundColor: hover },
+                    },
+                },
+            },
+            MuiSwitch: {
+                styleOverrides: { track: isDark ? { backgroundColor: '#2a3550' } : {} },
+            },
+            MuiCheckbox: { styleOverrides: { root: { color: p.textSecondary } } },
+            MuiLink: { styleOverrides: { root: { color: p.link } } },
+            MuiInputAdornment: { styleOverrides: { root: { marginRight: 0 } } },
+            MuiFormControlLabel: {
+                styleOverrides: { root: { marginRight: 4, alignItems: 'baseline' }, label: { color: p.textPrimary } },
+            },
+            MuiTypography: isDark ? { styleOverrides: { root: { color: p.textPrimary } } } : {},
+            MuiSkeleton: {
+                styleOverrides: { root: { backgroundColor: isDark ? 'rgba(160, 175, 210, 0.08)' : 'rgba(13, 19, 36, 0.06)' } },
+            },
         },
-    },
+    };
+
+    return createTheme(options);
 };
 
-export const lightTheme = createTheme({
-    ...baseThemeOptions,
-    palette: {
-        mode: 'light',
-        primary: {
-            main: lp.primary,
-        },
-        secondary: {
-            main: lp.secondary,
-        },
-        error: {
-            main: lp.error,
-        },
-        background: {
-            default: lp.backgroundDefault,
-            paper: lp.backgroundPaper,
-        },
-        text: {
-            primary: lp.textPrimary,
-            secondary: lp.textSecondary,
-        },
-    },
-    shadows: [
-        'none',
-        designShadows.card,
-        designShadows.card,
-        designShadows.card,
-        designShadows.card,
-        designShadows.card,
-        designShadows.card,
-        designShadows.card,
-        designShadows.card,
-        designShadows.card,
-        designShadows.card,
-        designShadows.card,
-        designShadows.card,
-        designShadows.card,
-        designShadows.card,
-        designShadows.card,
-        designShadows.card,
-        designShadows.card,
-        designShadows.card,
-        designShadows.card,
-        designShadows.card,
-        designShadows.card,
-        designShadows.card,
-        designShadows.card,
-        designShadows.card,
-    ],
-});
+export const darkTheme = buildTheme('dark');
+export const lightTheme = buildTheme('light');
 
-export const darkTheme = createTheme({
-    ...baseThemeOptions,
-    palette: {
-        mode: 'dark',
-        primary: {
-            main: dp.primary,
-            // #7c9dff is a light color (luminance 0.36) — MUI would assign light text.primary
-            // (#e2e8f0) as contrastText, giving only 2:1. Force dark text for contained buttons.
-            contrastText: 'rgba(0, 0, 0, 0.87)',
-        },
-        secondary: {
-            main: dp.secondary,
-        },
-        error: {
-            main: dp.error,
-        },
-        background: {
-            default: dp.backgroundDefault,
-            paper: dp.backgroundPaper,
-        },
-        text: {
-            primary: dp.textPrimary,
-            secondary: dp.textSecondary,
-        },
-    },
-    shadows: [
-        'none',
-        designShadows.cardDark,
-        designShadows.cardDark,
-        designShadows.cardDark,
-        designShadows.cardDark,
-        designShadows.cardDark,
-        designShadows.cardDark,
-        designShadows.cardDark,
-        designShadows.cardDark,
-        designShadows.cardDark,
-        designShadows.cardDark,
-        designShadows.cardDark,
-        designShadows.cardDark,
-        designShadows.cardDark,
-        designShadows.cardDark,
-        designShadows.cardDark,
-        designShadows.cardDark,
-        designShadows.cardDark,
-        designShadows.cardDark,
-        designShadows.cardDark,
-        designShadows.cardDark,
-        designShadows.cardDark,
-        designShadows.cardDark,
-        designShadows.cardDark,
-        designShadows.cardDark,
-    ],
-    components: {
-        ...baseThemeOptions.components,
-        MuiAppBar: {
-            styleOverrides: {
-                colorPrimary: {
-                    // Prevent light primary (#7c9dff) from being used as AppBar bg in dark mode.
-                    // Use a dark surface so white logos and icons remain readable.
-                    backgroundColor: '#0d1629',
-                    color: dp.textPrimary,
-                },
-            },
-        },
-        MuiCard: {
-            styleOverrides: {
-                root: {
-                    backgroundColor: dp.backgroundPaper,
-                },
-            },
-        },
-        MuiTableCell: {
-            styleOverrides: {
-                root: {
-                    borderColor: dp.border,
-                },
-            },
-        },
-        MuiTableRow: {
-            styleOverrides: {
-                root: {
-                    '&:hover': {
-                        backgroundColor: 'rgba(255, 255, 255, 0.05)',
-                    },
-                },
-            },
-        },
-        MuiTabs: {
-            styleOverrides: {
-                root: {
-                    borderColor: dp.border,
-                },
-            },
-        },
-        MuiCheckbox: {
-            styleOverrides: {
-                root: {
-                    color: dp.textSecondary,
-                },
-            },
-        },
-        MuiLink: {
-            styleOverrides: {
-                root: {
-                    color: dp.link,
-                },
-            },
-        },
-        MuiTextField: {
-            styleOverrides: {
-                root: {
-                    '& .MuiOutlinedInput-root': {
-                        backgroundColor: darkElevated,
-                        '& fieldset': {
-                            borderColor: dp.border,
-                        },
-                        '&:hover fieldset': {
-                            borderColor: dp.textSecondary,
-                        },
-                        '&.Mui-focused fieldset': {
-                            borderColor: dp.primary,
-                        },
-                    },
-                    '& .MuiInputBase-input': {
-                        color: dp.textPrimary,
-                    },
-                    '& .MuiInputLabel-root': {
-                        color: dp.textSecondary,
-                    },
-                    '& .MuiInputLabel-root.Mui-focused': {
-                        color: dp.primary,
-                    },
-                },
-            },
-        },
-        MuiOutlinedInput: {
-            styleOverrides: {
-                root: {
-                    backgroundColor: darkElevated,
-                    '& fieldset': {
-                        borderColor: dp.border,
-                    },
-                    '&:hover fieldset': {
-                        borderColor: dp.textSecondary,
-                    },
-                    '&.Mui-focused fieldset': {
-                        borderColor: dp.primary,
-                    },
-                },
-                input: {
-                    color: dp.textPrimary,
-                },
-            },
-        },
-        MuiInputLabel: {
-            styleOverrides: {
-                root: {
-                    color: dp.textSecondary,
-                    '&.Mui-focused': {
-                        color: dp.primary,
-                    },
-                },
-            },
-        },
-        MuiSelect: {
-            styleOverrides: {
-                select: {
-                    backgroundColor: darkElevated,
-                },
-                icon: {
-                    color: dp.textSecondary,
-                },
-            },
-        },
-        MuiMenu: {
-            styleOverrides: {
-                paper: {
-                    backgroundColor: darkElevated,
-                },
-            },
-        },
-        MuiMenuItem: {
-            styleOverrides: {
-                root: {
-                    '&:hover': {
-                        backgroundColor: darkPrimaryAlpha20,
-                    },
-                    '&.Mui-selected': {
-                        backgroundColor: darkPrimaryAlpha30,
-                    },
-                },
-            },
-        },
-        MuiToggleButton: {
-            styleOverrides: {
-                root: {
-                    color: dp.textSecondary,
-                    borderColor: dp.border,
-                    '&.Mui-selected': {
-                        backgroundColor: darkPrimaryAlpha30,
-                        color: dp.primary,
-                        '&:hover': {
-                            backgroundColor: darkPrimaryAlpha20,
-                        },
-                    },
-                    '&:hover': {
-                        backgroundColor: 'rgba(255, 255, 255, 0.05)',
-                    },
-                },
-            },
-        },
-        MuiSwitch: {
-            styleOverrides: {
-                track: {
-                    backgroundColor: '#3a4a6b',
-                },
-            },
-        },
-        MuiFormControlLabel: {
-            styleOverrides: {
-                root: {
-                    marginRight: 4,
-                    alignItems: 'baseline',
-                },
-                label: {
-                    color: dp.textPrimary,
-                },
-            },
-        },
-        MuiTypography: {
-            styleOverrides: {
-                root: {
-                    color: dp.textPrimary,
-                },
-            },
-        },
-        MuiPaper: {
-            styleOverrides: {
-                root: {
-                    backgroundColor: dp.backgroundPaper,
-                },
-            },
-        },
-    },
-});
+export const getTheme = (mode: Mode) => (mode === 'dark' ? darkTheme : lightTheme);
 
-export const getTheme = (mode: 'light' | 'dark') => {
-    return mode === 'dark' ? darkTheme : lightTheme;
-};
-
-const theme = lightTheme;
+// Цёмная тэма — па змаўчанні (REQUIREMENTS.md, GEN-4)
+const theme = darkTheme;
 export default theme;
