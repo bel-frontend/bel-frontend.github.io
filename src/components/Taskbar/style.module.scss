@@ -183,6 +183,11 @@
         display: none;
     }
 
+    // фокус на самім меню (на сэнсарных экранах) — без рамкі
+    &:focus {
+        outline: none;
+    }
+
     hr {
         width: 100%;
         margin: 3px 0;

@@ -85,7 +85,14 @@ export const StartMenu = ({
         };
         document.addEventListener('keydown', onKeyDown);
         document.addEventListener('pointerdown', onPointerDown);
-        menuRef.current?.querySelector<HTMLInputElement>('input')?.focus();
+        // Фокус у пошук — толькі з мышшу. На сэнсарных экранах ён адкрывае клавіятуру
+        // на палову экрана, таму там фокус атрымлівае само меню (Escape і чытачы экрана працуюць).
+        const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        if (finePointer) {
+            menuRef.current?.querySelector<HTMLInputElement>('input')?.focus();
+        } else {
+            menuRef.current?.focus();
+        }
         return () => {
             document.removeEventListener('keydown', onKeyDown);
             document.removeEventListener('pointerdown', onPointerDown);
@@ -108,6 +115,7 @@ export const StartMenu = ({
         <div
             ref={menuRef}
             id="start-menu"
+            tabIndex={-1}
             className={style.startmenu}
             hidden={!open}
             role="dialog"
