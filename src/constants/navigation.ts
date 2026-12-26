@@ -22,7 +22,7 @@ const isArticles = (pathname: string) =>
 
 /** Галоўныя раздзелы: кнопкі на панэлі задач */
 export const MAIN_NAV: NavItem[] = [
-    { href: '/', labelKey: 'nav.articles', icon: 'computer', isActive: isArticles },
+    { href: '/', labelKey: 'nav.home', icon: 'computer', isActive: isArticles },
     { href: '/lessons', labelKey: 'nav.lessons', icon: 'cap', isActive: startsWith('/lessons') },
 ];
 
