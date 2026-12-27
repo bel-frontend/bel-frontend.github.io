@@ -2,6 +2,7 @@
  * Даныя для картак артыкулаў, вылічаныя з markdown.
  * У спісе API аддае поўны `content`, асобнага поля вокладкі часта няма.
  */
+import { toHttps } from '@/utils/toHttps';
 import { ArticleInterface } from './types/article';
 
 const MD_IMAGE = /!\[[^\]]*\]\(\s*([^)\s]+)[^)]*\)/;
@@ -11,7 +12,7 @@ const WORDS_PER_MINUTE = 200;
 export const getArticleCover = (article: ArticleInterface): string | undefined => {
     const { meta, content } = article;
     const url = meta?.cover || meta?.previewImage || meta?.image || content?.match(MD_IMAGE)?.[1];
-    return url?.replace(/^http:\/\//, 'https://');
+    return url && toHttps(url);
 };
 
 /** Тэкст без markdown-разметкі */

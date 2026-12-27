@@ -9,6 +9,7 @@ import {
 import { getDataWrapper } from '@/modules/apiRoutes';
 import ArticleView from './components/Article';
 import { ArticleInterface } from '@/modules/artickles/types/article';
+import { toHttps } from '@/utils/toHttps';
 
 type Props = {
     params: { id: string };
@@ -35,7 +36,7 @@ const normalizeUrl = (url?: string | null) => {
             return undefined;
         }
 
-        return parsed.toString();
+        return toHttps(parsed.toString());
     } catch (error) {
         return undefined;
     }

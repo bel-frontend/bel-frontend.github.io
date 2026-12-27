@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { useTranslation } from '@/modules/i18next';
+import { toHttps } from '@/utils/toHttps';
 import { remarkSpoilers } from './remarkSpoilers';
 import { CodeBlock } from './CodeBlock';
 import { Popup } from '../Popup';
@@ -73,14 +74,16 @@ export const MD = memo(({ children, className = '' }: any) => {
                     </a>
                 );
             },
-            img({ node, src, alt, ...props }: any) {
+            img({ node, src: rawSrc = '', alt, ...props }: any) {
+                const src = toHttps(rawSrc);
+
                 return (
                     <img
                         src={src}
                         alt={alt}
                         {...props}
                         className={style.clickableImage}
-                        onClick={() => handleImageClick(src || '', alt || '')}
+                        onClick={() => handleImageClick(src, alt || '')}
                         style={{ cursor: 'pointer' }}
                     />
                 );

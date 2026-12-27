@@ -1,5 +1,6 @@
 import MarkdownIt from 'markdown-it';
 import { SPOILER_MARKER } from '@/utils/spoiler';
+import { toHttps } from '@/utils/toHttps';
 
 const parser = new MarkdownIt({ typographer: true });
 
@@ -39,6 +40,18 @@ parser.core.ruler.after('inline', 'spoilers', (state) => {
         paragraphEnd.tag = 'summary';
         marker.content = state.env.spoilerLabel;
     });
+
+    return true;
+});
+
+parser.core.ruler.after('inline', 'https-images', (state) => {
+    state.tokens.forEach(({ children }) =>
+        children?.forEach((token) => {
+            if (token.type === 'image') {
+                token.attrSet('src', toHttps(token.attrGet('src') ?? ''));
+            }
+        }),
+    );
 
     return true;
 });
