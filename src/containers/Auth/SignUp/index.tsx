@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { useFormik } from 'formik';
 import * as yup from 'yup';
 import { useTranslation } from '@/modules/i18next';
+import { AUTH_PATHS, goBackOrHome } from '@/helpers/goBack';
 import { useDispatch } from 'react-redux';
 import { useRouter } from 'next/navigation';
 
@@ -63,7 +64,7 @@ const SignUp = () => {
                     { email, password },
                     {
                         onSuccess: () => {
-                            history.back();
+                            goBackOrHome(history, AUTH_PATHS);
                         },
                         onFailure: ({ response: { data: err } }: any) => {
                             console.error(err);

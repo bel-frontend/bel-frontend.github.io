@@ -6,6 +6,7 @@ import * as yup from 'yup';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useTranslation } from '@/modules/i18next';
+import { AUTH_PATHS, goBackOrHome } from '@/helpers/goBack';
 
 import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField';
@@ -36,7 +37,7 @@ const Auth = () => {
                         { email, password },
                         {
                             onSuccess: () => {
-                                history.back();
+                                goBackOrHome(history, AUTH_PATHS);
                             },
                             onFailure: ({ response: { data: err } }: any) => {
                                 // ban error is an object with message

@@ -36,3 +36,4 @@ export const parseMD = (text: string) => {
 };
 
 export * from './localization';
+export * from './goBack';
