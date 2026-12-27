@@ -55,6 +55,7 @@ export const PAGE_WINDOWS: PageWindow[] = [
     { prefix: '/hardware', labelKey: 'nav.hardware', icon: 'chip' },
     { prefix: '/contacts', labelKey: 'nav.contacts', icon: 'mail' },
     { prefix: '/profile', labelKey: 'retro.profile', icon: 'user' },
+    { prefix: '/author', labelKey: 'author.window', icon: 'user' },
     { prefix: '/editor', labelKey: 'retro.editor', icon: 'pencil' },
     { prefix: '/draft', labelKey: 'retro.reader', icon: 'doc', ownWindow: true },
     { prefix: '/admin', labelKey: 'retro.admin', icon: 'computer' },

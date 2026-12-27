@@ -8,17 +8,13 @@ import { getCurrentUserSelector } from '@/modules/auth';
 import { useTranslation } from '@/modules/i18next';
 import { checkPermission } from '@/utils/permissions';
 import { USER_ROLES } from '@/constants/users';
-import { UsersTab } from './components/UsersTab';
-import { ModerationTab } from './components/ModerationTab';
-import { NewsTab } from './components/NewsTab';
-import { MediaTab } from './components/MediaTab';
-import { GamesTab } from './components/GamesTab';
+import { ADMIN_TABS } from './tabs';
 
 export default function Admin() {
     const { t } = useTranslation();
     const router = useRouter();
     const currentUser: any = useSelector(getCurrentUserSelector);
-    const [tab, setTab] = React.useState(0);
+    const [tab, setTab] = React.useState(ADMIN_TABS[0].key);
     const isLoaded = Boolean(currentUser?.user_id);
     const isAdmin = checkPermission(currentUser, [
         USER_ROLES.ADMIN,
@@ -32,6 +28,8 @@ export default function Admin() {
 
     if (!isAdmin) return null;
 
+    const ActiveTab = ADMIN_TABS.find(({ key }) => key === tab)?.Component;
+
     return (
         <Box>
             <Typography variant="h3" component="h1" fontWeight={700} mb={2}>
@@ -43,24 +41,20 @@ export default function Admin() {
                     onChange={(_, value) => setTab(value)}
                     textColor="secondary"
                     indicatorColor="secondary"
+                    variant="scrollable"
+                    allowScrollButtonsMobile
                     sx={{ mb: 2 }}
                 >
-                    <Tab label={t('admin.tabs.users')} />
-                    <Tab label={t('admin.tabs.moderation')} />
-                    <Tab label={t('admin.tabs.news')} />
-                    <Tab label={t('admin.tabs.media')} />
-                    <Tab label={t('admin.tabs.games')} />
+                    {ADMIN_TABS.map(({ key, labelKey }) => (
+                        <Tab key={key} value={key} label={t(labelKey)} />
+                    ))}
                 </Tabs>
-                {tab === 0 ? (
-                    <UsersTab
+                {ActiveTab ? (
+                    <ActiveTab
                         currentUserId={currentUser?.user_id}
                         currentUserRole={currentUser?.role}
                     />
                 ) : null}
-                {tab === 1 ? <ModerationTab /> : null}
-                {tab === 2 ? <NewsTab /> : null}
-                {tab === 3 ? <MediaTab /> : null}
-                {tab === 4 ? <GamesTab /> : null}
             </Card>
         </Box>
     );

@@ -44,10 +44,12 @@ if (process.env.NODE_ENV == 'development') {
 // TODO:  need refactoring
 
 // requests whose result is visible immediately: no success toast
-const SILENT_URLS = /\/like\/[^/?]+(?:\?[^#]*)?$|\/comment\/[^/]+\/vote$/;
+const SILENT_URLS = /\/like\/[^/?]+(?:\?[^#]*)?$|\/comment\/[^/]+\/vote$|\/artickles\/[^/]+\/view$/;
 // background requests: their errors are not shown to user
 const isSilentBackgroundRequest = (config: any = {}) =>
-    config.method === 'get' && /\/like\/[^/?]+(?:\?[^#]*)?$/.test(config.url || '');
+    (config.method === 'get' && /\/like\/[^/?]+(?:\?[^#]*)?$/.test(config.url || '')) ||
+    // лічыльнік праглядаў (кабінет аўтара)
+    (config.method === 'post' && /\/artickles\/[^/]+\/view$/.test(config.url || ''));
 
 function* rootSaga(dispatch: any) {
     yield all([
@@ -105,8 +107,8 @@ function* rootSaga(dispatch: any) {
                         yield put(showError({ message: error.message }));
                         return;
                     }
-                    // moderation rejection is shown by the form itself
-                    if (error?.type === 'moderation') return;
+                    // moderation rejection / form validation is shown by the form itself
+                    if (error?.type === 'moderation' || error?.type === 'form') return;
                     switch (true) {
                         case dataStatus === 400: {
                             yield put(

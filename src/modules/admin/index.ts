@@ -216,3 +216,44 @@ apiRoutes.add(UPDATE_GAME_REQUEST, ({ id, ...data }: any = {}) => ({ url: `/admi
 apiRoutes.add(DELETE_GAME_REQUEST, ({ id }: any = {}) => ({ url: `/admin/games/${id}`, method: 'delete' }));
 
 export const getGamesAdminSelector = apiSelector(GET_GAMES_ADMIN_REQUEST);
+
+// ---------- Рэестр (bf_backend: src/routes/registry_watch.ts) ----------
+export interface RegistryMatch {
+    _id: string;
+    direction: 'us_in_list' | 'link_on_site';
+    confidence: 'exact' | 'possible';
+    target: { kind: string; id: string; title: string; url: string };
+    matched: string;
+    entryText: string;
+    decision: string;
+    status: 'open' | 'ignored';
+    firstSeenAt: string;
+    notifiedAt?: string | null;
+    resolvedAt?: string | null;
+}
+
+export interface RegistryState {
+    lastCheckAt?: string;
+    lastSuccessAt?: string;
+    lastError?: string | null;
+    file?: { url: string; modifiedAt?: string };
+    entries?: number;
+}
+
+export const GET_REGISTRY_REQUEST = `${modules}/GET_REGISTRY_REQUEST`;
+export const CHECK_REGISTRY_REQUEST = `${modules}/CHECK_REGISTRY_REQUEST`;
+export const UPDATE_REGISTRY_MATCH_REQUEST = `${modules}/UPDATE_REGISTRY_MATCH_REQUEST`;
+
+export const getRegistryRequest = actionCreator(GET_REGISTRY_REQUEST);
+export const checkRegistryRequest = actionCreator(CHECK_REGISTRY_REQUEST);
+export const updateRegistryMatchRequest = actionCreator(UPDATE_REGISTRY_MATCH_REQUEST);
+
+apiRoutes.add(GET_REGISTRY_REQUEST, () => ({ url: `/admin/registry`, method: 'get' }));
+apiRoutes.add(CHECK_REGISTRY_REQUEST, () => ({ url: `/admin/registry/check`, method: 'post' }));
+apiRoutes.add(UPDATE_REGISTRY_MATCH_REQUEST, ({ id, status }: any = {}) => ({
+    url: `/admin/registry/matches/${id}`,
+    method: 'patch',
+    data: { status },
+}));
+
+export const getRegistrySelector = apiSelector(GET_REGISTRY_REQUEST);

@@ -136,6 +136,7 @@ $a: 'a:not(.MuiButtonBase-root)';
 .ava {
     display: inline-grid;
     place-items: center;
+    object-fit: cover;
     width: 24px;
     height: 24px;
     background: #000080;

@@ -1,244 +1,59 @@
 'use client';
+/**
+ * Кабінет аўтара (/profile). Укладкі — з рэестра ./tabs.ts, выбраная ўкладка — у адрасе (?tab=…).
+ * Аўтар — любы зарэгістраваны карыстальнік (bf_backend authors).
+ */
 import * as React from 'react';
-import Link from 'next/link';
-import Tabs from '@mui/material/Tabs';
-import Tab from '@mui/material/Tab';
-import Typography from '@mui/material/Typography';
-import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
-import { FormControlLabel, Checkbox, FormGroup } from '@mui/material';
-import { useDispatch, useSelector } from 'react-redux';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { useSelector } from 'react-redux';
+import { Box, Tab, Tabs, Typography } from '@mui/material';
 import { useTranslation } from '@/modules/i18next';
-import i18next from '@/modules/i18next';
 import { Card } from '@/components';
-import {
-    getMyArticklesSelector,
-    getMyArticlesRequest,
-    getUnactiveArticklesSelector,
-    getUnactiveArticklesRequest,
-} from '@/modules/artickles';
-import { useViewport } from '@/modules/viewport';
 import { getCurrentUserSelector } from '@/modules/auth';
-import { MyArtickles } from './components/MyArtickles';
-import { checkPermission } from '@/utils/permissions';
 import { UserInterface } from '@/modules/auth/types/user';
-import { USER_ROLES } from '@/constants/users';
-import { ArticleInterface } from '@/modules/artickles/types/article';
-import {
-    addSubscribeRequest,
-    deleteSubscribeRequest,
-    getSubscribeRequest,
-    getSubsribtionStatusSelector,
-} from '@/modules/user';
+import { CABINET_TABS, CabinetTabId, findCabinetTab } from './tabs';
 
-import { useGetNews } from '@/modules/news';
-
-function a11yProps(index: number) {
-    return {
-        id: `vertical-tab-${index}`,
-        'aria-controls': `vertical-tabpanel-${index}`,
-    };
-}
-
-export default function Profile({ history }: any) {
-    const [value, setValue] = React.useState<string | number>(0);
-    const { articles, total }: any = useSelector(getMyArticklesSelector);
-    const currentUser: UserInterface = useSelector(getCurrentUserSelector);
+export default function Profile() {
     const { t } = useTranslation();
+    const router = useRouter();
+    const pathname = usePathname();
+    const searchParams = useSearchParams();
+    const currentUser: UserInterface = useSelector(getCurrentUserSelector);
 
-    const {
-        getOpenAiNews,
-        getGeminiNews,
-        isLoadingGeminiNews,
-        isLoadingOpenAiNews,
-    } = useGetNews();
-
-    const dispatch = useDispatch();
-    React.useEffect(() => {
-        const currentLang = i18next.language;
-        dispatch(getMyArticlesRequest({ lang: currentLang }));
-        dispatch(getSubscribeRequest());
-    }, []);
-    const { viewPort } = useViewport();
-    const isMobile = viewPort?.isMobile;
-
-    const { enabled: subscribeStatus = false } = useSelector<
-        any,
-        { enabled: boolean }
-    >(getSubsribtionStatusSelector);
-    console.log('subscribeStatus', subscribeStatus);
-
-    const handleSubscribe = () => {
-        if (subscribeStatus) {
-            dispatch(
-                deleteSubscribeRequest(
-                    {},
-                    {
-                        onSuccess: () => {
-                            dispatch(getSubscribeRequest());
-                        },
-                    },
-                ),
-            );
-        } else {
-            dispatch(
-                addSubscribeRequest(
-                    {},
-                    {
-                        onSuccess: () => {
-                            dispatch(getSubscribeRequest());
-                        },
-                    },
-                ),
-            );
-        }
-    };
-
-    const { preparedArticles, likes, articleWithMostLikes } =
-        React.useMemo(() => {
-            const articleWithMostLikes = articles?.reduce(
-                (max: any, article: any) => {
-                    return (max?.likes || 0) > (article?.likes || 0)
-                        ? max
-                        : article;
-                },
-                null,
-            );
-
-            return {
-                preparedArticles: articles || [],
-                likes: articles?.reduce((acc: any, article: any) => {
-                    return acc + article?.likes;
-                }, 0),
-                articleWithMostLikes,
-            };
-        }, [articles]);
-
-    const handleChange = (
-        event: React.SyntheticEvent,
-        newValue: string | number,
-    ) => {
-        setValue(newValue);
-    };
-
-    const isAdmin = checkPermission(currentUser, [
-        USER_ROLES.ADMIN,
-        USER_ROLES.SUPERADMIN,
-    ]);
-
-    React.useEffect(() => {
-        if (isAdmin) {
-            const currentLang = i18next.language;
-            dispatch(getUnactiveArticklesRequest({ lang: currentLang }));
-        }
-    }, []);
-
-    const { articles: unactiveArticles = [] } = useSelector<
-        unknown,
-        { articles: ArticleInterface[] }
-    >(getUnactiveArticklesSelector);
+    const active = findCabinetTab(searchParams?.get('tab'));
+    const openTab = React.useCallback(
+        (id: CabinetTabId) => router.replace(`${pathname}?tab=${id}`, { scroll: false }),
+        [router, pathname],
+    );
+    const { Component } = active;
 
     return (
-        <Box sx={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 3 }}>
-            {/* Stats row */}
-            <Box
-                sx={{
-                    display: 'grid',
-                    gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' },
-                    gap: 3,
-                }}
-            >
-                <Card>
-                    <Typography variant="subtitle1">
-                        {t('profile.total_likes')}
+        <Box sx={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 2 }}>
+            <Box>
+                <Typography variant="h4" component="h1" fontWeight={700}>
+                    {t('cabinet.title')}
+                </Typography>
+                {currentUser?.email ? (
+                    <Typography variant="body2" color="text.secondary">
+                        {currentUser.email}
                     </Typography>
-                    <Typography>{likes}</Typography>
-                </Card>
-
-                <Card>
-                    <Typography variant="subtitle1">
-                        {t('profile.most_popular_article')}
-                    </Typography>
-                    <Typography>
-                        <Link href={`/article/${articleWithMostLikes?.id}`}>
-                            {articleWithMostLikes?.meta?.title ||
-                                t('profile.no_articles')}
-                        </Link>
-                    </Typography>
-                </Card>
-
-                <Card>
-                    <FormControlLabel
-                        checked={subscribeStatus}
-                        control={
-                            <Checkbox
-                                onChange={handleSubscribe}
-                                checked={subscribeStatus}
-                            />
-                        }
-                        label={t('profile.subscribe_news')}
-                    />
-                    <Typography variant="body2">
-                        {t('profile.subscribe_description')}
-                    </Typography>
-                    {isAdmin && (
-                        <Box display="flex" flexDirection="column" gap="10px">
-                            <Button
-                                onClick={getOpenAiNews}
-                                disabled={isLoadingOpenAiNews}
-                            >
-                                {isLoadingOpenAiNews
-                                    ? t('profile.loading')
-                                    : t('profile.send_openai_news')}
-                            </Button>
-                            <Button
-                                onClick={getGeminiNews}
-                                disabled={isLoadingGeminiNews}
-                            >
-                                {isLoadingGeminiNews
-                                    ? t('profile.loading')
-                                    : t('profile.send_gemini_news')}
-                            </Button>
-                        </Box>
-                    )}
-                </Card>
-            </Box>
-
-            {/* Articles table */}
-            <Card sx={{ height: 'auto', maxWidth: 'calc(100vw - 32px)' }}>
-                {isAdmin ? (
-                    <Box sx={{ paddingBottom: 2 }}>
-                        <Tabs
-                            value={value}
-                            onChange={handleChange}
-                            aria-label="basic tabs example"
-                            textColor="secondary"
-                            indicatorColor="secondary"
-                        >
-                            <Tab
-                                label={t('profile.tab_my_articles')}
-                                {...a11yProps(0)}
-                            />
-                            <Tab
-                                label={t('profile.tab_all_drafts')}
-                                {...a11yProps(1)}
-                            />
-                        </Tabs>
-                    </Box>
                 ) : null}
-                <Box>
-                    <Typography variant="h5">
-                        {value === 1
-                            ? t('profile.drafts_all_authors')
-                            : t('profile.tab_my_articles')}
-                    </Typography>
-                    <MyArtickles
-                        history={history}
-                        articles={
-                            value === 1 ? unactiveArticles : preparedArticles
-                        }
-                    />
-                </Box>
+            </Box>
+            <Card sx={{ height: 'auto', maxWidth: 'calc(100vw - 32px)' }}>
+                <Tabs
+                    value={active.id}
+                    onChange={(_, id: CabinetTabId) => openTab(id)}
+                    textColor="secondary"
+                    indicatorColor="secondary"
+                    variant="scrollable"
+                    allowScrollButtonsMobile
+                    sx={{ mb: 2 }}
+                >
+                    {CABINET_TABS.map((tab) => (
+                        <Tab key={tab.id} value={tab.id} label={t(tab.labelKey)} />
+                    ))}
+                </Tabs>
+                <Component openTab={openTab} />
             </Card>
         </Box>
     );

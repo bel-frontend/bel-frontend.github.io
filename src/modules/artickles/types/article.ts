@@ -16,6 +16,8 @@ export interface MetaDataInterface {
     previewImage?: string;
     cover?: string;
     images?: string[];
+    /** Профіль аўтара — толькі ў GET /artickles/:id (bf_backend AR-11) */
+    authorProfile?: { slug: string; displayName: string; avatar?: string };
 }
 
 export interface ArticleFile {

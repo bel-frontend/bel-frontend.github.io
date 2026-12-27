@@ -69,7 +69,8 @@ Bel-Geek — **блог супольнасці** пра тэхналогіі н�
 | Жалеза | `/hardware` | ёсць | P1 | `src/containers/TopicFeed` |
 | Кантакты | `/contacts` | змяняецца | P0 | — |
 | Уваход / Рэгістрацыя | `/login`, `/register` | змяняецца | P0 | `src/containers/Auth` |
-| Профіль | `/profile` | змяняецца | P0 | `src/containers/Profile` |
+| Кабінет аўтара | `/profile` | змяняецца | P0 | `src/containers/Profile` |
+| Старонка аўтара | `/author/[slug]` | новае | P0 | `src/containers/Author` |
 | Рэдактар / Чарнавік | `/editor/[id]`, `/draft/[id]` | змяняецца | P0 | `src/containers/Editor` |
 | Адмінка | `/admin` | змяняецца | P1 | `src/containers/Admin` |
 | Праекты | `/projects` (зараз блок `/#projects`) | новае | P0 | `src/containers/Home` |
@@ -101,12 +102,12 @@ bel-frontend.github.io/
     │
     ├── containers/<Фіча>/    UI ФІЧ — кожная з SPEC.md (і AGENTS.md, калі ёсць пасткі)
     │   ├── Home  Article  News  Media  Games  TopicFeed
-    │   ├── Editor  Profile  Auth  Admin  Contacts
+    │   ├── Editor  Profile (кабінет)  Author  Auth  Admin  Contacts
     │   └── layouts/          АБАЛОНКА: Layout (панэль задач, акно старонкі), EmptyLayout — SPEC.md абалонкі
     │
     ├── modules/
     │   ├── <фіча>/           ДАНЫЯ ФІЧ: api.ts, рэестры, стор, тыпы
-    │   │                     admin, apps, artickles, chat, comments, files, games, media, news, topics
+    │   │                     admin, apps, artickles, authors, chat, comments, files, games, media, news, topics
     │   └── <інфраструктура>/ ГЛАБАЛЬНАЕ: apiRoutes, auth, user, i18next, store, redux, reducers, saga.ts,
     │                         theme, design, viewport, cookies, popups, notification, init, firebase, leaveGuard.ts
     │
@@ -138,7 +139,8 @@ bel-frontend.github.io/
 | [Тэматычныя стужкі](src/containers/TopicFeed/SPEC.md) · [AGENTS](src/containers/TopicFeed/AGENTS.md) | `/hardware`, таб «Навіны» ў «Гульнях» | media, news_bot |
 | [Урокі](src/app/(non-auth)/lessons/SPEC.md) | LES | — |
 | [Рэдактар](src/containers/Editor/SPEC.md) | EDT, выхад з рэдактара (DS-R8) | articles, files, chat |
-| [Профіль](src/containers/Profile/SPEC.md) | USR | articles, subscribers |
+| [Кабінет аўтара](src/containers/Profile/SPEC.md) · [AGENTS](src/containers/Profile/AGENTS.md) | USR: укладкі, профіль аўтара, артыкулы, статыстыка | authors, articles, subscribers, files |
+| [Старонка аўтара](src/containers/Author/SPEC.md) | APG | authors |
 | [Уваход](src/containers/Auth/SPEC.md) | AUTH | auth |
 | [Адмінка](src/containers/Admin/SPEC.md) | ролі і правы, чарга, модулі адмінкі (ADM, *-A) | усе `/admin/*` |
 

@@ -33,6 +33,8 @@ import { checkPermission } from '@/utils/permissions';
 
 import { MD, UploadFile } from '@/components';
 
+import { useDispatch, useSelector } from 'react-redux';
+import { getMyAuthorProfileRequest, getMyAuthorProfileSelector } from '@/modules/authors';
 import { useHooks } from './hooks';
 import { AUTOSAVE_STORAGE_KEY, AUTOSAVE_INTERVAL_MS } from './constants';
 import { UploadController } from './components/UploadController';
@@ -90,6 +92,21 @@ const Editor = ({ params: { id } }: { params: { id: number | string } }) => {
             window.removeEventListener('beforeunload', onBeforeUnload);
         };
     }, [hasUnsavedChanges, t]);
+
+    // Псеўданім з профілю аўтара: бэкэнд усё роўна падставіць яго (AR-10), тут толькі паказваем.
+    // Чужы артыкул (правіць SUPERADMIN) — пакідаем імя ўладальніка.
+    const dispatch = useDispatch();
+    const authorProfile = useSelector<any, { profile?: { displayName?: string } | null } | undefined>(
+        getMyAuthorProfileSelector,
+    );
+    useEffect(() => {
+        dispatch(getMyAuthorProfileRequest());
+    }, [dispatch]);
+    const ownArticle = isAdd || artickleData?.meta?.user_id === currentUser?.user_id;
+    const pseudonym = ownArticle ? authorProfile?.profile?.displayName : undefined;
+    useEffect(() => {
+        if (pseudonym && values.author !== pseudonym) setFieldValue('author', pseudonym);
+    }, [pseudonym, values.author, setFieldValue]);
 
     const [mode, setMode] = React.useState('0');
     const [isChatOpen, setIsChatOpen] = React.useState(false);
@@ -283,8 +300,17 @@ const Editor = ({ params: { id } }: { params: { id: number | string } }) => {
                             value={values.author}
                             size="small"
                             onChange={handleChange('author')}
+                            disabled={Boolean(pseudonym)}
                             error={touched.author && Boolean(errors.author)}
-                            helperText={touched.author && errors.author}
+                            helperText={
+                                pseudonym ? (
+                                    <Link href="/profile?tab=author">{t('editor.author_from_profile')}</Link>
+                                ) : (
+                                    (touched.author && errors.author) || (
+                                        <Link href="/profile?tab=author">{t('editor.author_set_profile')}</Link>
+                                    )
+                                )
+                            }
                         />
                     </Grid>
                     <Grid item md={6}>

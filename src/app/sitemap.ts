@@ -8,6 +8,7 @@ import { fetchNewsList } from '@/modules/news/api';
 import { fetchGames, gameHref, hasOwnPage } from '@/modules/games/api';
 import { GAME_SECTIONS, gameSectionHref } from '@/modules/games/sections';
 import { TOPIC_FEEDS } from '@/modules/topics/feeds';
+import { authorHref, fetchAuthorSlugs } from '@/modules/authors/api';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const { articles = [] } = await getDataWrapper(
@@ -22,6 +23,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const { items: news } = await fetchNewsList({ limit: 50 });
     // у sitemap — толькі запісы са сваёй старонкай (гульня ў акне або тэкст пра праект)
     const games = (await fetchGames()).filter(hasOwnPage);
+    const authors = await fetchAuthorSlugs();
 
     const url = 'https://bel-geek.com';
 
@@ -85,6 +87,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             lastModified: new Date(item.createdAt),
             changeFrequency: 'monthly' as const,
             priority: 0.6,
+        })),
+        ...authors.map((author) => ({
+            url: `${url}${authorHref(author.slug)}`,
+            lastModified: author.updated_at ? new Date(author.updated_at) : new Date(),
+            changeFrequency: 'weekly' as const,
+            priority: 0.5,
         })),
         ...articles.map(({ artickle_id }: { artickle_id: number }) => ({
             url: `${url}/article/${artickle_id}`,

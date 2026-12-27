@@ -8,6 +8,8 @@ import { PixelIcon, Win, retro as r } from '@/components/Retro';
 import { ArticleInterface } from '@/modules/artickles/types/article';
 import { getReadingMinutes, stripMarkdown } from '@/modules/artickles/preview';
 import { useTranslation } from '@/modules/i18next';
+import { useDispatch } from 'react-redux';
+import { addArticleViewRequest, authorHref, shouldCountView } from '@/modules/authors';
 
 import Error from '../Error';
 import { Comments } from '../Comments';
@@ -32,6 +34,16 @@ const parseTags = (tags?: string[] | string) =>
 /** Старонка артыкула ў акне «Чытанка» */
 const Article = ({ article, toolbarExtra }: { article: ArticleInterface; toolbarExtra?: React.ReactNode }) => {
     const { t } = useTranslation();
+    const dispatch = useDispatch();
+    const articleId = article?.id;
+    const isPublished = Boolean(article?.meta?.isActive && !article?.meta?.isBlocked);
+    // прагляд — раз за сесію; бэкэнд не лічыць чарнавікі і прагляды самога аўтара (AR-9)
+    React.useEffect(() => {
+        if (articleId && isPublished && shouldCountView(articleId)) {
+            dispatch(addArticleViewRequest({ id: articleId }));
+        }
+    }, [articleId, isPublished, dispatch]);
+
     if (!article) {
         return null;
     }
@@ -47,6 +59,10 @@ const Article = ({ article, toolbarExtra }: { article: ArticleInterface; toolbar
             : '';
     const date = meta?.dateArticle ? moment(meta.dateArticle) : null;
     const tags = parseTags(meta?.tags);
+    // профіль аўтара (bf_backend AR-11): спасылка на /author/[slug] і аватар
+    const byline = meta?.authorProfile;
+    const authorName = byline?.displayName || meta?.author || '';
+    const authorLink = byline?.slug ? <Link href={authorHref(byline.slug)}>{authorName}</Link> : authorName;
 
     return (
         <Reader
@@ -76,10 +92,15 @@ const Article = ({ article, toolbarExtra }: { article: ArticleInterface; toolbar
             {lead ? <p className={readerStyle.lead}>{lead}</p> : null}
 
             <div className={readerStyle.byline}>
-                <span className={readerStyle.ava} aria-hidden="true">
-                    {initials(meta?.author)}
-                </span>
-                <b>{meta?.author}</b>
+                {byline?.avatar ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img className={readerStyle.ava} src={byline.avatar} alt="" />
+                ) : (
+                    <span className={readerStyle.ava} aria-hidden="true">
+                        {initials(authorName)}
+                    </span>
+                )}
+                <b>{authorLink}</b>
                 {date ? <time dateTime={date.toISOString()}>{date.format('DD.MM.YYYY')}</time> : null}
                 <span>{t('retro.read_time', { count: minutes })}</span>
                 {likes ? <span>♥ {likes}</span> : null}
@@ -103,7 +124,7 @@ const Article = ({ article, toolbarExtra }: { article: ArticleInterface; toolbar
                 <div>
                     <b>{t('retro.properties')}</b>
                     <p>
-                        {t('retro.prop_author')}: {meta?.author}
+                        {t('retro.prop_author')}: {authorLink}
                         {date ? (
                             <>
                                 <br />
