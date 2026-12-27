@@ -76,10 +76,21 @@
         height: 11px;
     }
 
+    // [+]/[−] — лініі градыентамі, а не сімвал шрыфту: так яны роўна па цэнтры ў любым шрыфце
+    // (на Linux замест Tahoma — DejaVu Sans, і «+» з'язджаў). Унутры 9×9, лініі 5×1 і 1×5 — цэлыя пікселі.
     .toggle {
         border: 1px solid var(--r-lo);
-        background: var(--r-pane);
-        font: 700 10px/1 var(--font-ui);
+        background: linear-gradient(currentColor, currentColor) center / 5px
+                1px no-repeat,
+            var(--r-pane);
+
+        &[aria-expanded='false'] {
+            background: linear-gradient(currentColor, currentColor) center /
+                    5px 1px no-repeat,
+                linear-gradient(currentColor, currentColor) center / 1px 5px
+                    no-repeat,
+                var(--r-pane);
+        }
     }
 
     :root & a.link {

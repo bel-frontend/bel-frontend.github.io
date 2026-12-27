@@ -349,13 +349,35 @@ const buildTheme = (mode: Mode) => {
                         '&.Mui-focused fieldset': { borderColor: p.primary },
                     },
                     input: { color: p.textPrimary },
+                    // DS-R11: подпіс стаіць над полем, таму выраз у рамцы пад яго не патрэбны
+                    notchedOutline: {
+                        top: 0,
+                        '& legend': { display: 'none' },
+                    },
                 },
             },
             MuiInputLabel: {
+                // DS-R11: подпіс заўсёды над полем, як у формах 90-х, а не ўнутры рамкі.
+                // Рамку поля малюе box-shadow (рэльеф), і «выраз» MUI пад подпіс у ім не атрымліваецца.
+                defaultProps: { shrink: true },
                 styleOverrides: {
                     root: {
                         color: p.textSecondary,
                         '&.Mui-focused': { color: p.primary },
+                    },
+                    outlined: {
+                        position: 'relative',
+                        transform: 'none',
+                        maxWidth: '100%',
+                        marginBottom: 4,
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis',
+                        whiteSpace: 'nowrap',
+                        color: p.textPrimary,
+                        fontSize: 13,
+                        lineHeight: 1.3,
+                        '&.Mui-focused': { color: p.textPrimary },
+                        '&.Mui-error': { color: p.error },
                     },
                 },
             },

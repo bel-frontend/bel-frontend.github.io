@@ -192,15 +192,12 @@ export const SiteTree = ({
                                 }: ${label}`}
                                 onClick={() => toggle(node.id, list)}
                             >
-                                <span aria-hidden="true">
-                                    {variant === 'tree'
-                                        ? expanded
-                                            ? '−'
-                                            : '+'
-                                        : expanded
-                                        ? '▾'
-                                        : '▸'}
-                                </span>
+                                {/* [+]/[−] правадыра малюе CSS (па aria-expanded): сімвал шрыфту не стаіць па цэнтры квадрата */}
+                                {variant === 'menu' ? (
+                                    <span aria-hidden="true">
+                                        {expanded ? '▾' : '▸'}
+                                    </span>
+                                ) : null}
                             </button>
                         ) : (
                             <span className={style.spacer} aria-hidden="true" />
