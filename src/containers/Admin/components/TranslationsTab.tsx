@@ -27,7 +27,9 @@ import {
 import {
     TRANSLATION_TYPES,
     TRANSLATION_VOICES,
+    isSerial,
     optionLabel,
+    releaseLabel,
 } from '@/modules/translations/catalog';
 import {
     addTranslationRequest,
@@ -48,7 +50,8 @@ const EMPTY_FORM = {
     title: '',
     originalTitle: '',
     year: '',
-    release: '',
+    season: '',
+    episodes: '',
     team: '',
     url: '',
     cover: '',
@@ -56,13 +59,31 @@ const EMPTY_FORM = {
 };
 type TranslationForm = typeof EMPTY_FORM;
 
+/** Тэкставыя палі, якія запаўняе «Праверыць», калі яны пустыя */
+const CHECKED_TEXTS = [
+    'title',
+    'originalTitle',
+    'year',
+    'season',
+    'episodes',
+    'team',
+    'cover',
+    'description',
+] as const;
+/** Пра гэтыя палі папярэджваем, калі сайт іх не паказаў */
+const CHECKED_BY_HAND = ['type', 'voice', 'team'] as const;
+
+const hasOption = (options: { id: string }[], id?: string) =>
+    options.some((option) => option.id === id);
+
 const toForm = (item: AdminTranslation): TranslationForm => ({
     type: item.type,
     voice: item.voice,
     title: item.title,
     originalTitle: item.originalTitle || '',
     year: item.year ? String(item.year) : '',
-    release: item.release || '',
+    season: item.season ? String(item.season) : '',
+    episodes: item.episodes || '',
     team: item.team,
     url: item.url,
     cover: item.cover || '',
@@ -114,7 +135,7 @@ const Rows = ({
                             </TableCell>
                             <TableCell>
                                 <b>{item.title}</b>
-                                {item.release ? ` · ${item.release}` : ''}
+                                {releaseLabel(item) ? ` · ${releaseLabel(item)}` : ''}
                                 <Typography
                                     variant="body2"
                                     color="text.secondary"
@@ -198,7 +219,7 @@ export const TranslationsTab = () => {
     const [page, setPage] = React.useState(1);
     const [busy, setBusy] = React.useState(false);
     const [notice, setNotice] = React.useState<{
-        severity: 'success' | 'error';
+        severity: 'success' | 'warning' | 'error';
         text: string;
     } | null>(null);
     const formRef = React.useRef<HTMLDivElement>(null);
@@ -253,15 +274,39 @@ export const TranslationsTab = () => {
     };
 
     const check = () =>
-        run(checkTranslationUrlRequest, { url: form.url }, (data) =>
-            setForm((prev) => ({
-                ...prev,
-                url: data?.url || prev.url,
-                title: prev.title || data?.title || '',
-                description: prev.description || data?.description || '',
-                cover: prev.cover || data?.cover || '',
-            })),
-        );
+        run(checkTranslationUrlRequest, { url: form.url }, (data = {}) => {
+            setForm((prev) => {
+                const next = { ...prev, url: data.url || prev.url };
+                CHECKED_TEXTS.forEach((key) => {
+                    next[key] = prev[key] || String(data[key] ?? '');
+                });
+                // у спісах заўсёды нешта выбрана, таму ў новым рэлізе верым сайту
+                if (!editId) {
+                    if (hasOption(TRANSLATION_TYPES, data.type)) {
+                        next.type = data.type;
+                    }
+                    if (hasOption(TRANSLATION_VOICES, data.voice)) {
+                        next.voice = data.voice;
+                    }
+                }
+                return next;
+            });
+            const missing = CHECKED_BY_HAND.filter(
+                (key) => !data[key] && (key !== 'team' || !form.team),
+            );
+            setNotice(
+                missing.length && !editId
+                    ? {
+                          severity: 'warning',
+                          text: t('admin.translations.check_missing', {
+                              fields: missing
+                                  .map((key) => t(`translations.fields.${key}`))
+                                  .join(', '),
+                          }),
+                      }
+                    : null,
+            );
+        });
 
     const uploadCover = (file?: File) => {
         if (!file) return;
@@ -274,9 +319,13 @@ export const TranslationsTab = () => {
     };
 
     const save = () => {
+        // у фільма сезона няма, нават калі поле запоўнілі да змены тыпу
+        const data = isSerial(form.type)
+            ? form
+            : { ...form, season: '', episodes: '' };
         const [action, payload] = editId
-            ? [updateTranslationRequest, { id: editId, ...form }]
-            : [addTranslationRequest, form];
+            ? [updateTranslationRequest, { id: editId, ...data }]
+            : [addTranslationRequest, data];
         run(action, payload, () => {
             setNotice({
                 severity: 'success',
@@ -396,7 +445,16 @@ export const TranslationsTab = () => {
                     {select('voice', TRANSLATION_VOICES)}
                     {field('title', { required: true })}
                     {field('originalTitle')}
-                    {field('release')}
+                    {isSerial(form.type) ? (
+                        <>
+                            {field('season')}
+                            {field('episodes', {
+                                helperText: t(
+                                    'admin.translations.episodes_hint',
+                                ),
+                            })}
+                        </>
+                    ) : null}
                     {field('year')}
                     {field('team', { required: true })}
                     <Box display="flex" gap={1}>

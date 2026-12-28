@@ -13,6 +13,7 @@ import {
 import {
     TRANSLATION_TYPES,
     TRANSLATION_VOICES,
+    isSerial,
 } from '@/modules/translations/catalog';
 
 export type SuggestKindId = 'video' | 'translation';
@@ -23,6 +24,9 @@ export interface SuggestField {
     /** Спіс значэнняў: поле — select, першае значэнне выбранае */
     options?: { id: string; label: string }[];
     multiline?: boolean;
+    /** Поле патрэбнае не заўсёды. Схаванае адпраўляецца пустым */
+    showIf?: (values: Record<string, string>) => boolean;
+    placeholder?: string;
     /** На ўсю шырыню формы */
     wide?: boolean;
     props?: Pick<
@@ -91,6 +95,23 @@ export const SUGGEST_KINDS: SuggestKind[] = [
                 props: { maxLength: TRANSLATION_LIMITS.originalTitle },
             },
             {
+                key: 'season',
+                labelKey: 'translations.fields.season',
+                showIf: ({ type }) => isSerial(type),
+                props: {
+                    inputMode: 'numeric',
+                    pattern: '[0-9]{1,3}',
+                    maxLength: TRANSLATION_LIMITS.season,
+                },
+            },
+            {
+                key: 'episodes',
+                labelKey: 'translations.fields.episodes',
+                showIf: ({ type }) => isSerial(type),
+                placeholder: '1–8',
+                props: { maxLength: TRANSLATION_LIMITS.episodes },
+            },
+            {
                 key: 'year',
                 labelKey: 'translations.fields.year',
                 props: {
@@ -98,11 +119,6 @@ export const SUGGEST_KINDS: SuggestKind[] = [
                     pattern: '[0-9]{4}',
                     maxLength: 4,
                 },
-            },
-            {
-                key: 'release',
-                labelKey: 'translations.fields.release',
-                props: { maxLength: TRANSLATION_LIMITS.release },
             },
             {
                 key: 'team',
@@ -134,3 +150,8 @@ export const emptyValues = ({ fields }: SuggestKind): Record<string, string> =>
     Object.fromEntries(
         fields.map(({ key, options }) => [key, options?.[0].id ?? '']),
     );
+
+export const visibleFields = (
+    { fields }: SuggestKind,
+    values: Record<string, string>,
+) => fields.filter(({ showIf }) => !showIf || showIf(values));

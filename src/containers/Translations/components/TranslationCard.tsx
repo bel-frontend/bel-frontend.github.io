@@ -4,6 +4,7 @@ import {
     TRANSLATION_TYPES,
     TRANSLATION_VOICES,
     optionLabel,
+    releaseLabel,
 } from '@/modules/translations/catalog';
 import type { Translation } from '@/modules/translations/types';
 
@@ -12,6 +13,7 @@ import style from '../style.module.scss';
 /** Картка рэліза. Уласнай старонкі няма: спасылка вядзе да каманды, якая зрабіла пераклад */
 export const TranslationCard = ({ item }: { item: Translation }) => {
     const original = [item.originalTitle, item.year].filter(Boolean).join(', ');
+    const release = releaseLabel(item);
 
     return (
         <article className={style.card}>
@@ -35,7 +37,7 @@ export const TranslationCard = ({ item }: { item: Translation }) => {
                 <p className={style.facts}>
                     <span>{optionLabel(TRANSLATION_TYPES, item.type)}</span>
                     <span>{optionLabel(TRANSLATION_VOICES, item.voice)}</span>
-                    {item.release ? <b>{item.release}</b> : null}
+                    {release ? <b>{release}</b> : null}
                 </p>
                 {item.description ? (
                     <p className={style.description}>{item.description}</p>

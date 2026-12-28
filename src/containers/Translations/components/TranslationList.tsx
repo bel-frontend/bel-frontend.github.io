@@ -2,6 +2,7 @@ import {
     TRANSLATION_TYPES,
     TRANSLATION_VOICES,
     optionLabel,
+    releaseLabel,
 } from '@/modules/translations/catalog';
 import type { Translation } from '@/modules/translations/types';
 
@@ -18,7 +19,7 @@ export const TranslationList = ({ items }: { items: Translation[] }) => (
                 <small>
                     {[
                         optionLabel(TRANSLATION_TYPES, item.type),
-                        item.release,
+                        releaseLabel(item),
                         optionLabel(TRANSLATION_VOICES, item.voice),
                         item.team,
                     ]

@@ -256,7 +256,9 @@
                 "registry": "Рэестр"
             },
             "translations": {
-                "hint": "Адзін запіс — адзін рэліз. Спасылка вядзе толькі на старонку каманды перакладу або легальны сэрвіс: без торэнтаў і прамых файлаў. «Праверыць» запоўніць назву, апісанне і постар. Постар лепш вертыкальны, 2:3.",
+                "hint": "Адзін запіс — адзін рэліз. Спасылка вядзе толькі на старонку каманды перакладу або легальны сэрвіс: без торэнтаў і прамых файлаў. «Праверыць» запоўніць назву, апісанне і постар, а для Кінакіпы і Anibel — амаль усе палі. Постар лепш вертыкальны, 2:3.",
+                "episodes_hint": "Што выйшла: 5 або 1–8. Пуста — увесь сезон",
+                "check_missing": "Сайт гэтага не паказвае, праверце самі: {{fields}}",
                 "queue_title": "Прапановы чакаюць праверкі",
                 "add_title": "Новы рэліз",
                 "edit_title": "Змяніць рэліз",
@@ -476,7 +478,8 @@
                 "title": "Назва па-беларуску",
                 "originalTitle": "Арыгінальная назва",
                 "year": "Год",
-                "release": "Сезон, серыя",
+                "season": "Сезон",
+                "episodes": "Серыі",
                 "team": "Хто пераклаў",
                 "url": "Старонка каманды або сэрвіса (https://…)",
                 "cover": "Постар (https://…)",
@@ -1001,7 +1004,9 @@
                 "registry": "Registry"
             },
             "translations": {
-                "hint": "One entry is one release. Link only to the translation team's page or a legal service: no torrents or direct files. “Check” fills in the title, description and poster. A vertical 2:3 poster works best.",
+                "hint": "One entry is one release. Link only to the translation team's page or a legal service: no torrents or direct files. “Check” fills in the title, description and poster, and almost every field for Kinakipa and Anibel. A vertical 2:3 poster works best.",
+                "episodes_hint": "What was released: 5 or 1–8. Leave empty for the whole season",
+                "check_missing": "The site doesn't show this, please set it yourself: {{fields}}",
                 "queue_title": "Suggestions waiting for review",
                 "add_title": "New release",
                 "edit_title": "Edit release",
@@ -1221,7 +1226,8 @@
                 "title": "Title in Belarusian",
                 "originalTitle": "Original title",
                 "year": "Year",
-                "release": "Season, episode",
+                "season": "Season",
+                "episodes": "Episodes",
                 "team": "Translated by",
                 "url": "Team or service page (https://…)",
                 "cover": "Poster (https://…)",

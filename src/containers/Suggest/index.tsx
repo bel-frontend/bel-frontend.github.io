@@ -13,11 +13,12 @@ import {
     SuggestKindId,
     emptyValues,
     findSuggestKind,
+    visibleFields,
 } from './kinds';
 import style from './style.module.scss';
 
 const Field = ({
-    field: { labelKey, options, multiline, wide, props },
+    field: { labelKey, options, multiline, wide, placeholder, props },
     value,
     onChange,
 }: {
@@ -49,7 +50,7 @@ const Field = ({
             ) : multiline ? (
                 <textarea {...common} rows={3} maxLength={props?.maxLength} />
             ) : (
-                <input {...common} {...props} />
+                <input {...common} {...props} placeholder={placeholder} />
             )}
         </label>
     );
@@ -65,6 +66,7 @@ export const SuggestForm = ({ kind: initial }: { kind: SuggestKindId }) => {
     const [kindId, setKindId] = React.useState(initial);
     const kind = findSuggestKind(kindId);
     const [values, setValues] = React.useState(() => emptyValues(kind));
+    const fields = visibleFields(kind, values);
     const [busy, setBusy] = React.useState(false);
     const [notice, setNotice] = React.useState<{
         error: boolean;
@@ -86,8 +88,14 @@ export const SuggestForm = ({ kind: initial }: { kind: SuggestKindId }) => {
         event.preventDefault();
         setBusy(true);
         setNotice(null);
+        const payload = {
+            ...emptyValues(kind),
+            ...Object.fromEntries(
+                fields.map(({ key }) => [key, values[key]]),
+            ),
+        };
         dispatch(
-            kind.request(values, {
+            kind.request(payload, {
                 onSuccess: () => {
                     setBusy(false);
                     setValues(emptyValues(kind));
@@ -149,7 +157,7 @@ export const SuggestForm = ({ kind: initial }: { kind: SuggestKindId }) => {
                         {t(`suggest.hints.${kindId}`)}{' '}
                         {t('suggest.author_hint')}
                     </p>
-                    {kind.fields.map((field) => (
+                    {fields.map((field) => (
                         <Field
                             key={field.key}
                             field={field}
