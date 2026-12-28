@@ -1,1 +1,17 @@
+# .env патрэбны зборцы (PROD_URL), таму яго тут няма
+.git
+.github
+.next
+.claude
+.codex
+.vscode
 node_modules
+design
+Dockerfile
+.dockerignore
+deploy.sh
+yarn.lock
+*.tsbuildinfo
+**/.DS_Store
+**/AGENTS.md
+**/SPEC.md
