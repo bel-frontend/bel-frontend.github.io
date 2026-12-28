@@ -16,7 +16,7 @@
 ## Файлы
 
 `containers/News/index.tsx` (стужка), `NewsDetail.tsx`, `LatestNews.tsx` (галоўная), `components/` (`NewsCard`, `CategoryNav`,
-`NewsPagination`, `AdminHideButton`). Даныя і катэгорыі — `modules/news/api.ts` (`NEWS_CATEGORIES`). Маршруты — `app/(non-auth)/news`.
+`AdminHideButton`). Даныя і катэгорыі — `modules/news/api.ts` (`NEWS_CATEGORIES`). Маршруты — `app/(non-auth)/news`.
 
 ## Рашэнні
 

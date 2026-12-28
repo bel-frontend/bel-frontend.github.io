@@ -13,9 +13,9 @@
 
 ## Файлы
 
-`containers/Games/GamesPage.tsx`, `GameView.tsx`, `components/` (`SectionTabs`, `GameCard`, `AppCard`, `GamePlayer`),
+`containers/Games/GamesPage.tsx`, `GameView.tsx`, `components/` (`GameCard`, `AppCard`, `GamePlayer`),
 `sections/` (`FeedSection`, `CatalogSection`, `index.ts` — `SECTION_RENDERERS`). Даныя — `modules/games/api.ts`
-(`hasOwnPage`, `gameHref`), рэестр — `modules/games/sections.ts`. Маршруты — `app/(non-auth)/games` (+ `metadata.ts`).
+(`hasOwnPage`, `gameHref`), рэестр — `modules/games/sections.ts`. Маршруты — `app/(non-auth)/games` (+ `metadata.ts`). Табы — агульны `components/SectionTabs`.
 
 ## Рашэнні
 

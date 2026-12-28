@@ -12,6 +12,8 @@
 - **MED-5 (P1)** «Стрымеры супольнасці»: каталог і картка «Дадаць свой канал» → заяўка, якую ўхваляе адмін.
 - **MED-6 (P1)** Умовы для стрымераў: беларуская мова, тэматыка тэхналогій / гульняў / мэйкерства. Парушэнне → адмін здымае канал. (Публічна пра палітыку не пішам, POL-1.)
 - **MED-7 (P1)** Дысклеймер унізе: «Bel-Geek — блог супольнасці, не СМІ. Відэа і стрымы адлюстроўваюць асабістую думку аўтараў».
+- **MED-8 (P1)** Табы з рэестра `MEDIA_SECTIONS`: «Відэа і стрымы» (`/media`, MED-1…7) і «Пераклады» (`/media/translations`, спека — `src/containers/Translations/SPEC.md`). Табы, маршруты, метаданыя, sitemap і дрэва сайта бяруцца з рэестра. *Зроблена 2026-12-28.*
+- **MED-9 (P1)** «Прапанаваць відэа» пад сеткай (форма — `src/containers/Suggest/SPEC.md`). Відэа з YouTube адкрываецца ў плэеры, з іншых сайтаў — па спасылцы ў новай укладцы; без выявы — чорная вокладка. *Зроблена 2026-12-28.*
 - **YT-3 (P1)** Плэер YouTube: `https://www.youtube-nocookie.com/embed/<videoId>` па кліку.
 - **TW-3 (P1)** Плэер Twitch: `https://player.twitch.tv/?channel=<login>&parent=bel-geek.com` (параметр `parent` абавязковы).
 
@@ -19,14 +21,17 @@
 
 ## Файлы
 
-`containers/Media/index.tsx`, `components/` (`LiveNow`, `VideoCard`, `ChannelList`), `href.ts`. Даныя — `modules/media/api.ts`
-(`MEDIA_TOPIC_LIST`), `modules/media/live.ts` (стан эфіру для панэлі задач). Маршрут — `app/(non-auth)/media`.
+`containers/Media/index.tsx` (загаловак і табы), `sections/` (`VideosSection`, `index.ts` — `SECTION_RENDERERS`), `components/` (`LiveNow`, `VideoCard`, `VideoGrid`, `ChannelList`), `href.ts`. Даныя — `modules/media/api.ts`
+(`MEDIA_TOPIC_LIST`), `modules/media/sections.ts` (рэестр табаў), `modules/media/live.ts` (стан эфіру для панэлі задач). Маршруты — `app/(non-auth)/media` і `media/[section]` (+ `metadata.ts`).
+
+Новы таб: радок у `MEDIA_SECTIONS` і рэндэрар у `SECTION_RENDERERS`.
 
 ## Рашэнні
 
 | Дата | Рашэнне |
 |---|---|
 | 2026-12-26 | Медыя MVP: каналы вядзе адмін; відэа давераных каналаў публікуюцца адразу, з іншых — пасля праверкі |
+| 2026-12-28 | Старонка падзелена на табы праз рэестр, як «Гульні»; першы таб застаўся на `/media`, старыя адрасы з `?topic=` і `?channel=` працуюць |
 
 ## Адкрытыя пытанні
 

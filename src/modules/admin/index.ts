@@ -257,3 +257,33 @@ apiRoutes.add(UPDATE_REGISTRY_MATCH_REQUEST, ({ id, status }: any = {}) => ({
 }));
 
 export const getRegistrySelector = apiSelector(GET_REGISTRY_REQUEST);
+
+// ---------- Пераклады фільмаў, серыялаў і анімэ ----------
+export const GET_TRANSLATIONS_ADMIN_REQUEST = `${modules}/GET_TRANSLATIONS_ADMIN_REQUEST`;
+/** Чарга прапаноў — асобны запыт, каб не залежала ад фільтра спіса */
+export const GET_TRANSLATIONS_QUEUE_REQUEST = `${modules}/GET_TRANSLATIONS_QUEUE_REQUEST`;
+export const CHECK_TRANSLATION_URL_REQUEST = `${modules}/CHECK_TRANSLATION_URL_REQUEST`;
+export const ADD_TRANSLATION_REQUEST = `${modules}/ADD_TRANSLATION_REQUEST`;
+export const UPDATE_TRANSLATION_REQUEST = `${modules}/UPDATE_TRANSLATION_REQUEST`;
+export const DELETE_TRANSLATION_REQUEST = `${modules}/DELETE_TRANSLATION_REQUEST`;
+
+export const getTranslationsAdminRequest = actionCreator(GET_TRANSLATIONS_ADMIN_REQUEST);
+export const getTranslationsQueueRequest = actionCreator(GET_TRANSLATIONS_QUEUE_REQUEST);
+export const checkTranslationUrlRequest = actionCreator(CHECK_TRANSLATION_URL_REQUEST);
+export const addTranslationRequest = actionCreator(ADD_TRANSLATION_REQUEST);
+export const updateTranslationRequest = actionCreator(UPDATE_TRANSLATION_REQUEST);
+export const deleteTranslationRequest = actionCreator(DELETE_TRANSLATION_REQUEST);
+
+apiRoutes.add(GET_TRANSLATIONS_ADMIN_REQUEST, ({ ...params }: any = {}) => ({ url: `/admin/translations`, method: 'get', params }));
+apiRoutes.add(GET_TRANSLATIONS_QUEUE_REQUEST, () => ({
+    url: `/admin/translations`,
+    method: 'get',
+    params: { status: 'pending', limit: 100 },
+}));
+apiRoutes.add(CHECK_TRANSLATION_URL_REQUEST, (data: any = {}) => ({ url: `/admin/translations/check`, method: 'post', data }));
+apiRoutes.add(ADD_TRANSLATION_REQUEST, (data: any = {}) => ({ url: `/admin/translations`, method: 'post', data }));
+apiRoutes.add(UPDATE_TRANSLATION_REQUEST, ({ id, ...data }: any = {}) => ({ url: `/admin/translations/${id}`, method: 'patch', data }));
+apiRoutes.add(DELETE_TRANSLATION_REQUEST, ({ id }: any = {}) => ({ url: `/admin/translations/${id}`, method: 'delete' }));
+
+export const getTranslationsAdminSelector = apiSelector(GET_TRANSLATIONS_ADMIN_REQUEST);
+export const getTranslationsQueueSelector = apiSelector(GET_TRANSLATIONS_QUEUE_REQUEST);

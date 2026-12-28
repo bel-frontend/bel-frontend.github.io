@@ -7,6 +7,8 @@ import {
     authorHref,
     fetchAuthor,
     fetchAuthorArticles,
+    fetchAuthorTranslations,
+    fetchAuthorVideos,
 } from '@/modules/authors/api';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://bel-geek.com';
@@ -42,9 +44,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function AuthorRoute({ params, searchParams }: Props) {
     const page = pageOf(searchParams);
-    const [author, { articles, total }] = await Promise.all([
+    const [author, { articles, total }, translations, videos] = await Promise.all([
         fetchAuthor(params.slug),
         fetchAuthorArticles(params.slug, page),
+        fetchAuthorTranslations(params.slug),
+        fetchAuthorVideos(params.slug),
     ]);
     if (!author) {
         notFound();
@@ -68,7 +72,14 @@ export default async function AuthorRoute({ params, searchParams }: Props) {
                 // bio і імя — тэкст карыстальніка: экрануем «<», каб не закрыць <script>
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
             />
-            <AuthorPage author={author} articles={articles} total={total} page={page} />
+            <AuthorPage
+                author={author}
+                articles={articles}
+                total={total}
+                page={page}
+                videos={videos}
+                translations={translations}
+            />
         </>
     );
 }

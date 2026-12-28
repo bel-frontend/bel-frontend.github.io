@@ -2,7 +2,7 @@
  * Дрэва сайта для правадыра на галоўнай і для меню «Пуск».
  *
  * Тут нічога не дублюецца: першы ўзровень — раздзелы з `SECTION_LINKS`, укладкі бяруцца з рэестраў саміх раздзелаў
- * (катэгорыі навін, тэмы відэа, табы гульняў, праекты, сацсеткі). Каб у дрэве з'явіўся новы раздзел ці таб,
+ * (катэгорыі навін, тэмы і табы відэа, табы гульняў, праекты, сацсеткі). Каб у дрэве з'явіўся новы раздзел ці таб,
  * дастаткова дадаць яго ў адпаведны рэестр. Каб раздзел атрымаў укладкі, дадайце радок у `SECTION_CHILDREN`.
  */
 import type { PixelIconName } from '@/components/Retro/icons';
@@ -13,6 +13,11 @@ import {
 } from '@/modules/games/sections';
 import { APPS, AppId } from '@/modules/apps/catalog';
 import { MEDIA_TOPIC_LIST } from '@/modules/media/api';
+import {
+    DEFAULT_MEDIA_SECTION,
+    MEDIA_SECTIONS,
+    mediaSectionHref,
+} from '@/modules/media/sections';
 import { NEWS_CATEGORIES } from '@/modules/news/api';
 import { TOPIC_FEEDS } from '@/modules/topics/feeds';
 
@@ -80,13 +85,28 @@ const SECTION_CHILDREN: Record<string, SiteNode[]> = {
         icon: 'news',
         isActive: queryActive('/news', 'category', id),
     })),
-    '/media': MEDIA_TOPIC_LIST.map(({ id, label }) => ({
-        id: `media-${id}`,
-        label,
-        href: `/media?topic=${id}`,
-        icon: 'video',
-        isActive: queryActive('/media', 'topic', id),
-    })),
+    // тэмы першага таба (сам ён — /media) і астатнія табы
+    '/media': [
+        ...MEDIA_TOPIC_LIST.map(
+            ({ id, label }): SiteNode => ({
+                id: `media-${id}`,
+                label,
+                href: `/media?topic=${id}`,
+                icon: 'video',
+                isActive: queryActive('/media', 'topic', id),
+            }),
+        ),
+        ...MEDIA_SECTIONS.filter(
+            ({ id }) => id !== DEFAULT_MEDIA_SECTION.id,
+        ).map(
+            ({ id, label }): SiteNode => ({
+                id: `media-${id}`,
+                label,
+                href: mediaSectionHref(id),
+                icon: 'video',
+            }),
+        ),
+    ],
     '/games': GAME_SECTIONS.map((section) => {
         const href = gameSectionHref(section);
         return {

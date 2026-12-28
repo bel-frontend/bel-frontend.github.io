@@ -1,10 +1,18 @@
 import { fetchNewsList, getCategoryLabel, isNewsCategory } from '@/modules/news/api';
+import { PageNav } from '@/components/PageNav';
 import { NewsCard } from './components/NewsCard';
 import { CategoryNav } from './components/CategoryNav';
-import { NewsPagination } from './components/NewsPagination';
 import styles from './style.module.scss';
 
 export const NEWS_PER_PAGE = 13; // 1 вялікая + сетка 12
+
+const newsPageHref = (page: number, category?: string) => {
+    const params = new URLSearchParams();
+    if (category) params.set('category', category);
+    if (page > 1) params.set('page', String(page));
+    const query = params.toString();
+    return query ? `/news?${query}` : '/news';
+};
 
 const NewsFeed = async ({ page, category }: { page: number; category?: string }) => {
     const activeCategory = isNewsCategory(category) ? category : undefined;
@@ -39,7 +47,12 @@ const NewsFeed = async ({ page, category }: { page: number; category?: string })
                 </>
             )}
 
-            <NewsPagination page={page} totalPages={totalPages} category={activeCategory} />
+            <PageNav
+                label="Старонкі навін"
+                page={page}
+                totalPages={totalPages}
+                hrefFor={(target) => newsPageHref(target, activeCategory)}
+            />
         </div>
     );
 };

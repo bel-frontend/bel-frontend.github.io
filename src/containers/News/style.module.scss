@@ -258,42 +258,6 @@ $radius-sm: 0;
 }
 
 // ---------- Пагінацыя ----------
-:root .page .pagination {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 6px;
-    margin-top: 8px;
-
-    a {
-        min-width: 40px;
-        padding: 8px 12px;
-        border-radius: var(--radius-sm);
-        text-align: center;
-        text-decoration: none;
-        color: var(--color-text);
-        border: 1px solid var(--color-border);
-        background: var(--color-bg-paper);
-
-        &:hover,
-        &:focus {
-            color: var(--color-text);
-            border-color: var(--color-primary);
-        }
-
-        &[aria-current='page'] {
-            color: var(--color-bg);
-            background: var(--color-primary);
-            border-color: var(--color-primary);
-        }
-
-        &:focus-visible {
-            outline: 2px solid var(--color-primary);
-            outline-offset: 2px;
-        }
-    }
-}
-
 // ---------- Дэталёвая старонка ----------
 :root .page .breadcrumbs {
     display: flex;
@@ -518,28 +482,6 @@ $pressed: inset -1px -1px var(--r-hi), inset 1px 1px var(--r-dk), inset -2px -2p
 .meta,
 .excerpt {
     color: var(--r-muted);
-}
-
-:root .page .pagination a {
-    min-width: 32px;
-    padding: 3px 10px;
-    border: 0;
-    background: var(--r-face);
-    color: var(--r-ink);
-    box-shadow: $raised;
-
-    &:hover,
-    &:focus {
-        border: 0;
-        color: var(--r-ink);
-    }
-
-    &[aria-current='page'] {
-        background: var(--r-face);
-        color: var(--r-ink);
-        font-weight: 700;
-        box-shadow: $pressed;
-    }
 }
 
 .detailTitle {

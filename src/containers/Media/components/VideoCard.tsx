@@ -6,14 +6,45 @@ import { MediaVideo, getMediaTopicLabel, videoPlayerSrc } from '@/modules/media/
 
 import style from '../style.module.scss';
 
-/** Картка відэа: вокладка, а плэер YouTube (nocookie) загружаецца толькі пасля кліку */
+/**
+ * Картка відэа. YouTube: плэер (nocookie) загружаецца толькі пасля кліку.
+ * Іншы сайт: вокладка — спасылка на старонку відэа.
+ */
 export const VideoCard = ({ video }: { video: MediaVideo }) => {
     const [playing, setPlaying] = React.useState(false);
+
+    const cover = (
+        <>
+            {video.thumbnail ? (
+                <img
+                    src={video.thumbnail}
+                    alt=""
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
+                />
+            ) : null}
+            {video.pinned ? <span className={style.pin}>📌</span> : null}
+            <span className={style.play} aria-hidden="true">
+                {video.platform === 'other' ? '↗' : '▶'}
+            </span>
+        </>
+    );
 
     return (
         <article className={style.card}>
             <div className={style.player}>
-                {playing ? (
+                {video.platform === 'other' ? (
+                    <a
+                        className={style.cover}
+                        href={video.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        tabIndex={-1}
+                        aria-hidden="true"
+                    >
+                        {cover}
+                    </a>
+                ) : playing ? (
                     <iframe
                         src={videoPlayerSrc(video.videoId)}
                         title={video.title}
@@ -27,11 +58,7 @@ export const VideoCard = ({ video }: { video: MediaVideo }) => {
                         onClick={() => setPlaying(true)}
                         aria-label={`Глядзець: ${video.title}`}
                     >
-                        <img src={video.thumbnail} alt="" loading="lazy" />
-                        {video.pinned ? <span className={style.pin}>📌</span> : null}
-                        <span className={style.play} aria-hidden="true">
-                            ▶
-                        </span>
+                        {cover}
                     </button>
                 )}
             </div>

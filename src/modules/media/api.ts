@@ -7,13 +7,19 @@ import { API_URL } from '@/modules/news/api';
 export type MediaPlatform = 'youtube' | 'twitch';
 export type MediaTopic = 'games' | 'hardware' | 'other';
 
+/** other — відэа з іншага сайта: плэера няма, толькі спасылка */
+export type VideoPlatform = 'youtube' | 'other';
+
 export interface MediaVideo {
     _id: string;
+    platform: VideoPlatform;
+    /** YouTube: id відэа; other: адрас старонкі */
     videoId: string;
     channelId: string;
     channelTitle: string;
     title: string;
     url: string;
+    /** other: можа быць пустым */
     thumbnail: string;
     publishedAt: string;
     status: 'pending' | 'approved' | 'hidden';

@@ -7,6 +7,7 @@ import {
 import { fetchNewsList } from '@/modules/news/api';
 import { fetchGames, gameHref, hasOwnPage } from '@/modules/games/api';
 import { GAME_SECTIONS, gameSectionHref } from '@/modules/games/sections';
+import { MEDIA_SECTIONS, mediaSectionHref } from '@/modules/media/sections';
 import { TOPIC_FEEDS } from '@/modules/topics/feeds';
 import { authorHref, fetchAuthorSlugs } from '@/modules/authors/api';
 
@@ -63,12 +64,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             changeFrequency: 'monthly' as const,
             priority: 0.5,
         })),
-        {
-            url: `${url}/media`,
+        ...MEDIA_SECTIONS.map(({ id }) => ({
+            url: `${url}${mediaSectionHref(id)}`,
             lastModified: new Date(),
-            changeFrequency: 'daily',
+            changeFrequency: 'daily' as const,
             priority: 0.7,
-        },
+        })),
         // старонкі тэматычных стужак (зараз «Жалеза»)
         ...Object.values(TOPIC_FEEDS).flatMap((feed) =>
             'page' in feed

@@ -6,6 +6,16 @@
     font-family: var(--font-ui);
 }
 
+// Сетка відэа, пад ёй спіс рэлізаў
+.videos {
+    display: grid;
+    gap: 16px;
+
+    .heading {
+        margin-bottom: 0;
+    }
+}
+
 .card {
     display: grid;
     grid-template-columns: auto 1fr;

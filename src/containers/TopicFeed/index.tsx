@@ -4,9 +4,8 @@ import { fetchMediaVideos } from '@/modules/media/api';
 import { fetchNewsList } from '@/modules/news/api';
 import { TopicFeed as TopicFeedConfig } from '@/modules/topics/feeds';
 import news from '@/containers/News/style.module.scss';
-import media from '@/containers/Media/style.module.scss';
 import { NewsCard } from '@/containers/News/components/NewsCard';
-import { VideoCard } from '@/containers/Media/components/VideoCard';
+import { VideoGrid } from '@/containers/Media/components/VideoGrid';
 
 import style from './style.module.scss';
 
@@ -39,9 +38,8 @@ export const TopicFeed = async ({
     return (
         <>
             {freshVideos.length ? (
-                // media.page — для стыляў VideoCard (яны прывязаныя да старонкі /media)
                 <section
-                    className={`${style.block} ${media.page}`}
+                    className={style.block}
                     aria-labelledby={`${feed.id}-videos`}
                 >
                     <h2 id={`${feed.id}-videos`} className={style.title}>
@@ -50,11 +48,7 @@ export const TopicFeed = async ({
                             Усе відэа {feed.about} →
                         </Link>
                     </h2>
-                    <div className={media.grid}>
-                        {freshVideos.map((video) => (
-                            <VideoCard key={video._id} video={video} />
-                        ))}
-                    </div>
+                    <VideoGrid videos={freshVideos} />
                 </section>
             ) : null}
 

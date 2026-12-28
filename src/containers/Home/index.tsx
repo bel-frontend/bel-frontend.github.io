@@ -24,6 +24,7 @@ import { ArticleFile, FeaturedFile } from './components/retro/ArticleFile';
 import { Pager } from './components/retro/Pager';
 import { LiveWin } from './components/retro/LiveWin';
 import { GamesWin } from './components/retro/GamesWin';
+import { TranslationsWin } from '@/containers/Translations';
 import {
     CommunityWin,
     CourseWin,
@@ -185,6 +186,7 @@ const Home = async ({
                 <LiveWin />
                 <LatestNews />
                 <GamesWin />
+                <TranslationsWin />
                 {/* абгорткі — каб «Класічны» выгляд мог змяніць парадак праз order */}
                 <div className={style.sideProjects}>
                     <ProjectsWin />

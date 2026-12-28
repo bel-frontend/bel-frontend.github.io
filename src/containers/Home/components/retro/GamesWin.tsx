@@ -41,7 +41,8 @@ export const GamesWin = async () => {
             {mainVideo ? (
                 <a className={style.video} href={mainVideo.url} target="_blank" rel="noopener noreferrer">
                     <span className={style.thumb}>
-                        <img src={mainVideo.thumbnail} alt="" loading="lazy" />
+                        {/* у відэа з іншых сайтаў выявы можа не быць */}
+                        {mainVideo.thumbnail ? <img src={mainVideo.thumbnail} alt="" loading="lazy" /> : null}
                         <span className={style.play} aria-hidden="true">
                             ▶
                         </span>
@@ -57,7 +58,13 @@ export const GamesWin = async () => {
                     {moreVideos.map((video) => (
                         <li key={video._id}>
                             <a href={video.url} target="_blank" rel="noopener noreferrer">
-                                <img src={video.thumbnail} alt="" loading="lazy" />
+                                {video.thumbnail ? (
+                                    <img src={video.thumbnail} alt="" loading="lazy" />
+                                ) : (
+                                    <span className={style.noThumb} aria-hidden="true">
+                                        ▶
+                                    </span>
+                                )}
                                 <span>
                                     <b>{video.title}</b>
                                     <small>{video.channelTitle}</small>

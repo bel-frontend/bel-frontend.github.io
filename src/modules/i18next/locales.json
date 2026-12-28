@@ -251,8 +251,31 @@
                 "moderation": "Мадэрацыя",
                 "news": "Навіны",
                 "media": "Відэа і стрымы",
+                "translations": "Пераклады",
                 "games": "Гульні",
                 "registry": "Рэестр"
+            },
+            "translations": {
+                "hint": "Адзін запіс — адзін рэліз. Спасылка вядзе толькі на старонку каманды перакладу або легальны сэрвіс: без торэнтаў і прамых файлаў. «Праверыць» запоўніць назву, апісанне і постар. Постар лепш вертыкальны, 2:3.",
+                "queue_title": "Прапановы чакаюць праверкі",
+                "add_title": "Новы рэліз",
+                "edit_title": "Змяніць рэліз",
+                "check": "Праверыць",
+                "upload": "Загрузіць",
+                "add": "Апублікаваць рэліз",
+                "save": "Захаваць",
+                "cancel_edit": "Скасаваць",
+                "added": "Рэліз апублікаваны",
+                "saved": "Захавана",
+                "publish": "Апублікаваць",
+                "hide": "Схаваць",
+                "edit": "Змяніць",
+                "delete": "Выдаліць",
+                "delete_confirm": "Выдаліць рэліз «{{title}}»?",
+                "published": "Апублікаваныя",
+                "hidden": "Схаваныя",
+                "empty": "Рэлізаў тут пакуль няма.",
+                "error": "Памылка: {{message}}"
             },
             "games": {
                 "hint": "Дадайце спасылку на гульню і націсніце «Праверыць»: назва, апісанне і выява запоўняцца самі, і будзе відаць, ці можна гуляць проста на сайце. Калі сайт не адказвае, палі можна запоўніць уручную.",
@@ -319,7 +342,7 @@
                 "filter_approved": "На сайце",
                 "filter_hidden": "Схаваныя",
                 "filter_all": "Усе",
-                "video_url": "Спасылка на відэа YouTube",
+                "video_url": "Спасылка на відэа (YouTube або іншы сайт)",
                 "add_video": "Дадаць відэа",
                 "approve": "Паказаць",
                 "hide": "Схаваць",
@@ -413,9 +436,51 @@
                     "article": "Артыкул",
                     "comment": "Каментар",
                     "news": "Навіна",
+                    "translation": "Рэліз перакладу",
                     "game": "Гульня",
                     "author": "Профіль аўтара"
                 }
+            }
+        },
+        "suggest": {
+            "open": {
+                "video": "Прапанаваць відэа",
+                "translation": "Прапанаваць пераклад"
+            },
+            "title": "Прапанаваць відэа або пераклад",
+            "kind": "Што прапануеце",
+            "kinds": {
+                "video": "Відэа",
+                "translation": "Пераклад"
+            },
+            "hints": {
+                "video": "Свой агляд, стрым або цікавае відэа па-беларуску: YouTube ці іншы сайт. Спасылка — на старонку з відэа, не на файл.",
+                "translation": "Фільм, серыял або анімэ, што выйшлі па-беларуску. Спасылка — на старонку каманды перакладу або сэрвіса, не на файл."
+            },
+            "author_hint": "Пасля праверкі гэта з'явіцца на сайце і на вашай старонцы аўтара, калі яна ёсць.",
+            "send": "Адправіць",
+            "sent": "Дзякуй! Пасля праверкі гэта з'явіцца на сайце.",
+            "error": "Не атрымалася адправіць. Паспрабуйце яшчэ раз.",
+            "login_hint": "Каб прапанаваць відэа або пераклад, увайдзіце на сайт.",
+            "login": "Увайсці",
+            "fields": {
+                "video_url": "Спасылка на відэа (https://…)",
+                "video_title": "Назва (для YouTube падставіцца сама)",
+                "topic": "Тэма"
+            }
+        },
+        "translations": {
+            "fields": {
+                "type": "Што гэта",
+                "voice": "Від перакладу",
+                "title": "Назва па-беларуску",
+                "originalTitle": "Арыгінальная назва",
+                "year": "Год",
+                "release": "Сезон, серыя",
+                "team": "Хто пераклаў",
+                "url": "Старонка каманды або сэрвіса (https://…)",
+                "cover": "Постар (https://…)",
+                "description": "Коратка пра рэліз"
             }
         },
         "moderation": {
@@ -931,8 +996,31 @@
                 "moderation": "Moderation",
                 "news": "News",
                 "media": "Videos & streams",
+                "translations": "Translations",
                 "games": "Games",
                 "registry": "Registry"
+            },
+            "translations": {
+                "hint": "One entry is one release. Link only to the translation team's page or a legal service: no torrents or direct files. “Check” fills in the title, description and poster. A vertical 2:3 poster works best.",
+                "queue_title": "Suggestions waiting for review",
+                "add_title": "New release",
+                "edit_title": "Edit release",
+                "check": "Check",
+                "upload": "Upload",
+                "add": "Publish release",
+                "save": "Save",
+                "cancel_edit": "Cancel",
+                "added": "Release published",
+                "saved": "Saved",
+                "publish": "Publish",
+                "hide": "Hide",
+                "edit": "Edit",
+                "delete": "Delete",
+                "delete_confirm": "Delete the release “{{title}}”?",
+                "published": "Published",
+                "hidden": "Hidden",
+                "empty": "No releases here yet.",
+                "error": "Error: {{message}}"
             },
             "games": {
                 "hint": "Paste a game link and press “Check”: the title, description and image fill in automatically, and you'll see whether it can be played right on the site. If the site doesn't respond, fill in the fields manually.",
@@ -1093,9 +1181,51 @@
                     "article": "Article",
                     "comment": "Comment",
                     "news": "News",
+                    "translation": "Translation release",
                     "game": "Game",
                     "author": "Author profile"
                 }
+            }
+        },
+        "suggest": {
+            "open": {
+                "video": "Suggest a video",
+                "translation": "Suggest a translation"
+            },
+            "title": "Suggest a video or translation",
+            "kind": "What are you suggesting",
+            "kinds": {
+                "video": "Video",
+                "translation": "Translation"
+            },
+            "hints": {
+                "video": "Your own review, a stream or an interesting video in Belarusian, on YouTube or another site. Link to the video page, not to a file.",
+                "translation": "A film, series or anime released in Belarusian. Link to the translation team's page or a streaming service, not to a file."
+            },
+            "author_hint": "After a check it will appear on the site and on your author page, if you have one.",
+            "send": "Send",
+            "sent": "Thank you! It will appear on the site after a check.",
+            "error": "Couldn't send it. Please try again.",
+            "login_hint": "Sign in to suggest a video or translation.",
+            "login": "Sign in",
+            "fields": {
+                "video_url": "Video link (https://…)",
+                "video_title": "Title (filled in automatically for YouTube)",
+                "topic": "Topic"
+            }
+        },
+        "translations": {
+            "fields": {
+                "type": "What is it",
+                "voice": "Translation type",
+                "title": "Title in Belarusian",
+                "originalTitle": "Original title",
+                "year": "Year",
+                "release": "Season, episode",
+                "team": "Translated by",
+                "url": "Team or service page (https://…)",
+                "cover": "Poster (https://…)",
+                "description": "About the release"
             }
         },
         "moderation": {

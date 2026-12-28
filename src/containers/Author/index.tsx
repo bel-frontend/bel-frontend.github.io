@@ -1,6 +1,6 @@
 /**
  * Публічная старонка аўтара /author/[slug]: картка (аватар, псеўданім, «пра сябе», спасылкі)
- * і яго апублікаваныя артыкулы. Server component, даныя — modules/authors/api (ISR).
+ * яго апублікаваныя артыкулы, а таксама відэа і рэлізы перакладаў, якія ён прапанаваў. Server component, даныя — modules/authors/api (ISR).
  * Сапраўднае імя, email і user_id не паказваем (POL-5).
  */
 import Link from 'next/link';
@@ -11,7 +11,11 @@ import { getArticleExcerpt, getReadingMinutes } from '@/modules/artickles/previe
 import { AUTHOR_PAGE_SIZE, authorHref } from '@/modules/authors/api';
 import { findLinkKind } from '@/modules/authors/links';
 import type { PublicAuthor } from '@/modules/authors/types';
+import type { MediaVideo } from '@/modules/media/api';
+import type { Translation } from '@/modules/translations/types';
 import { PixelIcon, retro as r } from '@/components/Retro';
+import { VideoGrid } from '@/containers/Media/components/VideoGrid';
+import { TranslationList } from '@/containers/Translations';
 
 import style from './style.module.scss';
 
@@ -100,11 +104,15 @@ export const AuthorPage = ({
     articles,
     total,
     page,
+    videos,
+    translations,
 }: {
     author: PublicAuthor;
     articles: ArticleInterface[];
     total: number;
     page: number;
+    videos: MediaVideo[];
+    translations: Translation[];
 }) => (
     <div className={style.page}>
         <AuthorCard author={author} />
@@ -123,5 +131,14 @@ export const AuthorPage = ({
             )}
             <Pager slug={author.slug} page={page} total={total} />
         </section>
+        {videos.length || translations.length ? (
+            <section className={style.videos} aria-labelledby="author-videos">
+                <h2 id="author-videos" className={style.heading}>
+                    Відэа
+                </h2>
+                {videos.length ? <VideoGrid videos={videos} /> : null}
+                {translations.length ? <TranslationList items={translations} /> : null}
+            </section>
+        ) : null}
     </div>
 );

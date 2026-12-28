@@ -1,7 +1,11 @@
-import { GameSection } from '@/modules/games/sections';
+import {
+    GAME_SECTIONS,
+    GameSection,
+    gameSectionHref,
+} from '@/modules/games/sections';
+import { SectionTabs } from '@/components/SectionTabs';
 import news from '@/containers/News/style.module.scss';
 
-import { SectionTabs } from './components/SectionTabs';
 import { SECTION_RENDERERS } from './sections';
 import style from './style.module.scss';
 
@@ -22,7 +26,15 @@ export const GamesPage = ({
                 <h1 className={news.pageTitle}>{section.title}</h1>
                 <p className={news.lead}>{section.lead}</p>
             </header>
-            <SectionTabs active={section} />
+            <SectionTabs
+                label="Раздзелы гульняў"
+                items={GAME_SECTIONS.map((item) => ({
+                    id: item.id,
+                    label: item.label,
+                    href: gameSectionHref(item),
+                }))}
+                activeId={section.id}
+            />
             <Renderer section={section} tag={tag} />
         </div>
     );

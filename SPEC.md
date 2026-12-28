@@ -65,6 +65,7 @@ Bel-Geek — **блог супольнасці** пра тэхналогіі н�
 | Коратка | `/news`, `/news/[id]` | змяняецца | P1 | `src/containers/News` |
 | Урокі | `/lessons` | змяняецца | P0 | `src/app/(non-auth)/lessons` |
 | Відэа і стрымы | `/media` | ёсць (MVP) | P1 | `src/containers/Media` |
+| Пераклады | `/media/translations` | ёсць | P1 | `src/containers/Translations` |
 | Гульні | `/games`, `/games/[section]`, `/games/[section]/[id]` | ёсць | P1 | `src/containers/Games` |
 | Жалеза | `/hardware` | ёсць | P1 | `src/containers/TopicFeed` |
 | Кантакты | `/contacts` | змяняецца | P0 | — |
@@ -101,18 +102,18 @@ bel-frontend.github.io/
     │   └── (non-auth)/lessons/SPEC.md          урокі (кода ў containers няма)
     │
     ├── containers/<Фіча>/    UI ФІЧ — кожная з SPEC.md (і AGENTS.md, калі ёсць пасткі)
-    │   ├── Home  Article  News  Media  Games  TopicFeed
+    │   ├── Home  Article  News  Media  Translations  Suggest  Games  TopicFeed
     │   ├── Editor  Profile (кабінет)  Author  Auth  Admin  Contacts
     │   └── layouts/          АБАЛОНКА: Layout (панэль задач, акно старонкі), EmptyLayout — SPEC.md абалонкі
     │
     ├── modules/
     │   ├── <фіча>/           ДАНЫЯ ФІЧ: api.ts, рэестры, стор, тыпы
-    │   │                     admin, apps, artickles, authors, chat, comments, files, games, media, news, topics
+    │   │                     admin, apps, artickles, authors, chat, comments, files, games, media, news, topics, translations
     │   └── <інфраструктура>/ ГЛАБАЛЬНАЕ: apiRoutes, auth, user, i18next, store, redux, reducers, saga.ts,
     │                         theme, design, viewport, cookies, popups, notification, init, firebase, leaveGuard.ts
     │
     ├── components/           ГЛАБАЛЬНЫЯ КАМПАНЕНТЫ: Retro (Win, PixelIcon), Taskbar, SiteTree, Footer, MD, Popup,
-    │                         Buttons, Skeleton, SupportBar, CookiesBanner, Bsod, ThemeToggle, LanguageSwitcher…
+    │                         Buttons, SectionTabs, PageNav, Skeleton, SupportBar, CookiesBanner, Bsod, ThemeToggle, LanguageSwitcher…
     │   └── Apps/             праграмы ў вокнах (Сапёр, пасьянсы) — SPEC.md
     ├── constants/            ГЛАБАЛЬНАЕ: navigation.ts, siteTree.ts (кампазіцыйныя рэестры), date, viewport, users
     ├── helpers/, utils/      ГЛАБАЛЬНЫЯ функцыі
@@ -134,6 +135,8 @@ bel-frontend.github.io/
 | [Артыкул](src/containers/Article/SPEC.md) | ART, каментары | articles, comments |
 | [Коратка](src/containers/News/SPEC.md) | NEWS | news_bot |
 | [Відэа і стрымы](src/containers/Media/SPEC.md) | MED, YT, TW | media |
+| [Прапановы](src/containers/Suggest/SPEC.md) | SUG: форма «Прапанаваць відэа або пераклад» | media, translations |
+| [Пераклады](src/containers/Translations/SPEC.md) | TRN: навіны пра пераклады фільмаў, серыялаў і анімэ, прапановы | translations |
 | [Гульні](src/containers/Games/SPEC.md) · [AGENTS](src/containers/Games/AGENTS.md) | каталог, табы | games |
 | [Праграмы ў вокнах](src/components/Apps/SPEC.md) · [AGENTS](src/components/Apps/AGENTS.md) | Сапёр, пасьянсы (DS-R7) | — |
 | [Тэматычныя стужкі](src/containers/TopicFeed/SPEC.md) · [AGENTS](src/containers/TopicFeed/AGENTS.md) | `/hardware`, таб «Навіны» ў «Гульнях» | media, news_bot |
@@ -184,9 +187,8 @@ bel-frontend.github.io/
 
 | Што | Дзе зараз | Куды |
 |---|---|---|
-| Стылі старонкі `news.page` і інш. бяруць Games, Media, TopicFeed | `containers/News/style.module.scss` | агульныя стылі старонкі `src/styles/page.module.scss` (або кампанент `components/Page`) |
-| Стылі `media.*` бярэ TopicFeed | `containers/Media/style.module.scss` | агульнае (разам з `VideoCard`) |
-| `NewsCard`, `VideoCard` выкарыстоўвае TopicFeed | `containers/News/components`, `containers/Media/components` | `components/Cards/` (агульныя карткі) |
+| Стылі старонкі `news.page` і інш. бяруць Games, Media, Translations, TopicFeed | `containers/News/style.module.scss` | агульныя стылі старонкі `src/styles/page.module.scss` (або кампанент `components/Page`) |
+| `NewsCard` выкарыстоўвае TopicFeed, `VideoGrid` — TopicFeed і Author | `containers/News/components`, `containers/Media/components` | `components/Cards/` (агульныя карткі) |
 | `CookiesBanner` (глабальны) імпартуе `PrivacyPolicy` з фічы Auth | `containers/Auth/SignUp/PrivacyPolicy` | `components/PrivacyPolicy` |
 | `LikeButton`, `MetaData` (глабальныя) залежаць ад `modules/artickles` | `components/Buttons/LikeButton`, `components/MetaData` | `containers/Article/components` (калі толькі для артыкулаў) або перадаваць даныя праз props |
 | Укладкі адмінкі пералічаныя ўручную з індэксамі | `containers/Admin/index.tsx` | рэестр `ADMIN_TABS` (ADM-5) |
@@ -207,6 +209,7 @@ bel-frontend.github.io/
 | 2026-12-26 | Публічныя тэксты не згадваюць палітыку (POL-1) |
 | 2026-12-26 | Спекі ляжаць побач з кодам: каранёвыя `SPEC.md` + `AGENTS.md`, у кожнай фічы `SPEC.md` (+ `AGENTS.md`, калі ёсць пасткі). `docs/v2` раскладзены па модулях. Кожная змена фіксуецца ў спецы ў тым жа камміце |
 | 2026-12-26 | Малая звязанасць: код фічы — у тэчках фічы, глабальнае — у глабальных і не ведае пра фічы. Цяперашнія парушэнні — §9 |
+| 2026-12-28 | Табы раздзелаў і пагінацыя — агульныя `components/SectionTabs` і `components/PageNav` (былі ў Games, News і Media) |
 
 ## 11. Адкрытыя пытанні
 

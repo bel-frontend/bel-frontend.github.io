@@ -8,7 +8,7 @@
 ## 0. Што ёсць цяпер у кодзе і агульныя патрабаванні
 
 Укладкі адмінкі — кожная асобны кампанент у `components/`: «Карыстальнікі» (`UsersTab`), «Мадэрацыя» (`ModerationTab`),
-«Навіны» (`NewsTab`), «Відэа і стрымы» (`MediaTab`), «Гульні» (`GamesTab`), «Рэестр» (`RegistryTab`). Запыты — `modules/admin`. Маршрут — `app/(authorized)/admin`.
+«Навіны» (`NewsTab`), «Відэа і стрымы» (`MediaTab`), «Пераклады» (`TranslationsTab`), «Гульні» (`GamesTab`), «Рэестр» (`RegistryTab`). Запыты — `modules/admin`. Маршрут — `app/(authorized)/admin`.
 Спіс укладак — рэестр `ADMIN_TABS` у `tabs.ts` (ключ, подпіс, кампанент), гл. ADM-5.
 
 - **ADM-1 (P0)** Навіны: статыстыка, спіс, схаваць / выдаліць, ачысціць гісторыю адпраўкі (ужо ёсць).
@@ -17,6 +17,8 @@
 - **ADM-4 (P1)** Каментары, скаргі, стрымеры, відэа, праекты, курацыя галоўнай.
   - *Зроблена (MVP, 2026-12-26):* укладка «Відэа і стрымы» (`MediaTab`): каналы YouTube/Twitch па спасылцы, сцяжкі «Давераны» і «Уключаны», тэма; відэа можна прымаць, хаваць, замацоўваць, дадаваць па спасылцы; «Праверыць зараз».
   - *Зроблена (2026-12-26):* укладка «Гульні» (`GamesTab`): каталог гульняў, праверка ўбудоўвання па спасылцы, раздзел з рэестра `GAME_SECTIONS`.
+  - *Зроблена (2026-12-28):* укладка «Пераклады» (`TranslationsTab`): чарга прапаноў, форма рэліза з «Праверыць» і загрузкай постара, апублікаваныя і схаваныя.
+  - *Зроблена (2026-12-28):* у чаргу «Відэа і стрымы» трапляюць і відэа, якія прапанавалі карыстальнікі; дадаць можна відэа не толькі з YouTube.
 - **ADM-5 (P0)** Новая ўкладка — новы кампанент у `components/` і радок у рэестры ўкладак (`ADMIN_TABS`); існуючыя ўкладкі не мяняюцца. *Зроблена 2026-12-27.*
 - **ADM-6 (P0)** Укладка «Рэестр» (`RegistryTab`): супадзенні сайта са знешнім спісам у абодва бакі (крыніца — у спецы бэкэнда), дата файла і апошняй праверкі, «Праверыць зараз», «Ігнараваць».
   Памылка праверкі паказваецца асобна і ніколі не выглядае як «супадзенняў няма». Адрасы са спіса — толькі тэкстам, не спасылкай.
@@ -101,7 +103,7 @@
 | Каментары | `comments.moderate`, `comments.delete` |
 | Скаргі | `reports.resolve` |
 | Коратка (навіны) | `news.hide`, `news.delete`, `news.run`, `news.history.clear`, `news.sources.manage`, `news.filter.manage` |
-| Медыя | `media.videos.manage`, `media.streamers.review`, `media.schedule.manage` |
+| Медыя | `media.videos.manage`, `media.translations.manage`, `media.streamers.review`, `media.schedule.manage` |
 | Сайт | `home.curate`, `projects.manage`, `lessons.manage` |
 | Карыстальнікі | `users.view`, `users.ban`, `users.ban.permanent`, `users.roles.assign` |
 | Рассылка | `newsletter.manage`, `newsletter.send` |
@@ -154,6 +156,7 @@
   Журнал апрацоўкі
 Медыя
   Відэа (YouTube)
+  Пераклады
   Стрымеры (Twitch)
   Расклад
 Сайт
@@ -342,6 +345,7 @@
 | POST | `/admin/news/log/:id/publish` | `news.run` | Журнал апрацоўкі |
 | POST | `/admin/media/videos/sync` | `media.videos.manage` | Відэа |
 | PATCH | `/admin/media/videos/:id` | `media.videos.manage` | Відэа |
+| GET / POST / PATCH / DELETE | `/admin/translations[/:id]`, POST `/admin/translations/check` (ёсць) | `media.translations.manage` | Пераклады |
 | GET / PATCH | `/admin/media/streamers[/:id]` | `media.streamers.review` | Стрымеры |
 | GET / POST / PATCH / DELETE | `/admin/media/schedule[/:id]` | `media.schedule.manage` | Расклад |
 | GET / PUT | `/admin/home` | `home.curate` | Курацыя |

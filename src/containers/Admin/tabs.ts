@@ -4,6 +4,7 @@ import { ModerationTab } from './components/ModerationTab';
 import { NewsTab } from './components/NewsTab';
 import { MediaTab } from './components/MediaTab';
 import { GamesTab } from './components/GamesTab';
+import { TranslationsTab } from './components/TranslationsTab';
 import { RegistryTab } from './components/RegistryTab';
 
 export interface AdminTabProps {
@@ -23,6 +24,7 @@ export const ADMIN_TABS: AdminTab[] = [
     { key: 'moderation', labelKey: 'admin.tabs.moderation', Component: ModerationTab },
     { key: 'news', labelKey: 'admin.tabs.news', Component: NewsTab },
     { key: 'media', labelKey: 'admin.tabs.media', Component: MediaTab },
+    { key: 'translations', labelKey: 'admin.tabs.translations', Component: TranslationsTab },
     { key: 'games', labelKey: 'admin.tabs.games', Component: GamesTab },
     { key: 'registry', labelKey: 'admin.tabs.registry', Component: RegistryTab },
 ];

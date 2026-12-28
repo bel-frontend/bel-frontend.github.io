@@ -370,15 +370,19 @@ export const MediaTab = () => {
                                 <TableRow key={video._id}>
                                     <TableCell sx={{ width: 132 }}>
                                         <a href={video.url} target="_blank" rel="noopener noreferrer">
-                                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                                            <img
-                                                src={video.thumbnail}
-                                                alt=""
-                                                width={120}
-                                                height={68}
-                                                style={{ objectFit: 'cover', display: 'block' }}
-                                                loading="lazy"
-                                            />
+                                            {video.thumbnail ? (
+                                                // eslint-disable-next-line @next/next/no-img-element
+                                                <img
+                                                    src={video.thumbnail}
+                                                    alt=""
+                                                    width={120}
+                                                    height={68}
+                                                    style={{ objectFit: 'cover', display: 'block' }}
+                                                    loading="lazy"
+                                                />
+                                            ) : (
+                                                '↗'
+                                            )}
                                         </a>
                                     </TableCell>
                                     <TableCell>

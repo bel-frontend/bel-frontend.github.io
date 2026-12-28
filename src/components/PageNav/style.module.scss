@@ -1,0 +1,31 @@
+// Пагінацыя на спасылках. Рэльеф і радыусы — толькі праз зменныя (DS-R10).
+
+.nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+:root nav.nav a {
+    min-width: 32px;
+    padding: 3px 10px;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: var(--r-face);
+    color: var(--r-ink);
+    text-align: center;
+    text-decoration: none;
+    box-shadow: var(--bv-raised);
+
+    &[aria-current='page'] {
+        font-weight: 700;
+        box-shadow: var(--bv-pressed);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+}
