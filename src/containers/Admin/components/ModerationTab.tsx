@@ -6,16 +6,11 @@ import {
     Box,
     Button,
     Chip,
-    Dialog,
-    DialogActions,
-    DialogContent,
-    DialogTitle,
     Table,
     TableBody,
     TableCell,
     TableHead,
     TableRow,
-    TextField,
     Typography,
 } from '@mui/material';
 import { useTranslation } from '@/modules/i18next';
@@ -25,6 +20,8 @@ import {
     getModerationArticlesSelector,
     setModerationDecisionRequest,
 } from '@/modules/admin';
+import { BanDialog } from './BanDialog';
+import { RejectDialog } from './RejectDialog';
 
 export const ModerationTab = () => {
     const { t }: { t: any } = useTranslation();
@@ -34,7 +31,7 @@ export const ModerationTab = () => {
     );
     const [rejectTarget, setRejectTarget] =
         React.useState<ModerationArticle | null>(null);
-    const [rejectReason, setRejectReason] = React.useState('');
+    const [banTarget, setBanTarget] = React.useState<ModerationArticle | null>(null);
 
     const fetchArticles = React.useCallback(() => {
         dispatch(getModerationArticlesRequest());
@@ -44,10 +41,10 @@ export const ModerationTab = () => {
         fetchArticles();
     }, [fetchArticles]);
 
-    const decide = (id: string, decision: 'approve' | 'reject', reason = '') =>
+    const approve = (id: string) =>
         dispatch(
             setModerationDecisionRequest(
-                { id, decision, reason },
+                { id, decision: 'approve' },
                 { onSuccess: fetchArticles },
             ),
         );
@@ -143,26 +140,23 @@ export const ModerationTab = () => {
                                         <Button
                                             size="small"
                                             color="success"
-                                            onClick={() =>
-                                                decide(
-                                                    article.artickle_id,
-                                                    'approve',
-                                                )
-                                            }
+                                            onClick={() => approve(article.artickle_id)}
                                         >
                                             {t('admin.moderation.approve')}
                                         </Button>
                                         <Button
                                             size="small"
                                             color="error"
-                                            onClick={() => {
-                                                setRejectReason(
-                                                    moderation?.reason || '',
-                                                );
-                                                setRejectTarget(article);
-                                            }}
+                                            onClick={() => setRejectTarget(article)}
                                         >
                                             {t('admin.moderation.reject')}
+                                        </Button>
+                                        <Button
+                                            size="small"
+                                            color="error"
+                                            onClick={() => setBanTarget(article)}
+                                        >
+                                            {t('admin.article.ban_author')}
                                         </Button>
                                     </TableCell>
                                 </TableRow>
@@ -186,48 +180,28 @@ export const ModerationTab = () => {
                 </Table>
             </Box>
 
-            <Dialog
-                open={Boolean(rejectTarget)}
-                onClose={() => setRejectTarget(null)}
-                fullWidth
-                maxWidth="sm"
-            >
-                <DialogTitle>{t('admin.moderation.reject_title')}</DialogTitle>
-                <DialogContent>
-                    <TextField
-                        autoFocus
-                        fullWidth
-                        multiline
-                        minRows={2}
-                        sx={{ mt: 1 }}
-                        label={t('admin.moderation.reject_reason')}
-                        value={rejectReason}
-                        inputProps={{ maxLength: 1000 }}
-                        onChange={(e) => setRejectReason(e.target.value)}
-                    />
-                </DialogContent>
-                <DialogActions>
-                    <Button onClick={() => setRejectTarget(null)}>
-                        {t('admin.cancel')}
-                    </Button>
-                    <Button
-                        color="error"
-                        variant="contained"
-                        onClick={() => {
-                            if (rejectTarget) {
-                                decide(
-                                    rejectTarget.artickle_id,
-                                    'reject',
-                                    rejectReason.trim(),
-                                );
-                            }
-                            setRejectTarget(null);
-                        }}
-                    >
-                        {t('admin.moderation.reject')}
-                    </Button>
-                </DialogActions>
-            </Dialog>
+            {rejectTarget ? (
+                <RejectDialog
+                    articleId={rejectTarget.artickle_id}
+                    initialReason={rejectTarget.moderation?.reason}
+                    onClose={() => setRejectTarget(null)}
+                    onDone={() => {
+                        setRejectTarget(null);
+                        fetchArticles();
+                    }}
+                />
+            ) : null}
+            {banTarget ? (
+                <BanDialog
+                    userId={banTarget.user_id}
+                    initialReason={banTarget.moderation?.reason}
+                    onClose={() => setBanTarget(null)}
+                    onDone={() => {
+                        setBanTarget(null);
+                        fetchArticles();
+                    }}
+                />
+            ) : null}
         </Box>
     );
 };

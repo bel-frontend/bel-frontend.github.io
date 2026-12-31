@@ -25,7 +25,10 @@
     gap: 6px;
     min-width: 75px;
     min-height: 28px;
-    padding: 3px 12px;
+    // водступы — зменнымі: націснутая кнопка любога памеру ссоўвае тэкст, але не мяняе шырыню
+    --btn-y: 3px;
+    --btn-x: 12px;
+    padding: var(--btn-y) var(--btn-x);
     border: 0;
     border-radius: var(--radius-sm);
     color: var(--r-ink);
@@ -45,7 +48,7 @@
     &[aria-pressed='true'],
     &[aria-current='page'] {
         @include pressed;
-        padding: 4px 11px 2px 13px;
+        padding: calc(var(--btn-y) + 1px) calc(var(--btn-x) - 1px) calc(var(--btn-y) - 1px) calc(var(--btn-x) + 1px);
     }
 
     &:focus-visible {
@@ -67,7 +70,8 @@
 .btnSmall {
     min-width: 0;
     min-height: 24px;
-    padding: 2px 8px;
+    --btn-y: 2px;
+    --btn-x: 8px;
 }
 
 // Тэкставае поле з «упалым» рэльефам
@@ -381,7 +385,7 @@
         &.on,
         &[aria-pressed='true'],
         &[aria-current='page'] {
-            padding: 3px 12px;
+            padding: var(--btn-y) var(--btn-x);
             background: var(--color-brand-soft);
             color: var(--color-primary);
         }

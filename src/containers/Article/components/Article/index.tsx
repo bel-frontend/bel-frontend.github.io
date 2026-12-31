@@ -1,5 +1,6 @@
 'use client';
 import React from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import moment from 'moment';
 
@@ -8,8 +9,11 @@ import { PixelIcon, Win, retro as r } from '@/components/Retro';
 import { ArticleInterface } from '@/modules/artickles/types/article';
 import { getReadingMinutes, stripMarkdown } from '@/modules/artickles/preview';
 import { useTranslation } from '@/modules/i18next';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
+import { USER_ROLES } from '@/constants/users';
+import { getCurrentUserSelector } from '@/modules/auth';
 import { addArticleViewRequest, authorHref, shouldCountView } from '@/modules/authors';
+import { checkPermission } from '@/utils/permissions';
 
 import Error from '../Error';
 import { Comments } from '../Comments';
@@ -17,6 +21,9 @@ import { Reader } from '../Reader';
 import readerStyle from '../Reader/style.module.scss';
 import { ArticleLikeBar } from './ArticleLikeBar';
 import style from './style.module.scss';
+
+// код мадэрацыі патрэбны толькі адмінам, таму ў бандл старонкі не трапляе (ART-13)
+const ArticleAdminActions = dynamic(() => import('@/containers/Admin/ArticleAdminActions'), { ssr: false });
 
 const initials = (name = '') =>
     name
@@ -35,6 +42,7 @@ const parseTags = (tags?: string[] | string) =>
 const Article = ({ article, toolbarExtra }: { article: ArticleInterface; toolbarExtra?: React.ReactNode }) => {
     const { t } = useTranslation();
     const dispatch = useDispatch();
+    const currentUser: any = useSelector(getCurrentUserSelector);
     const articleId = article?.id;
     const isPublished = Boolean(article?.meta?.isActive && !article?.meta?.isBlocked);
     // прагляд — раз за сесію; бэкэнд не лічыць чарнавікі і прагляды самога аўтара (AR-9)
@@ -50,6 +58,11 @@ const Article = ({ article, toolbarExtra }: { article: ArticleInterface; toolbar
 
     const { meta, id, content = '', likes = 0 } = article;
     const title = meta?.title || '';
+    const authorId = article.user_id || meta?.user_id;
+    const canModerate =
+        checkPermission(currentUser, [USER_ROLES.ADMIN, USER_ROLES.SUPERADMIN]) &&
+        Boolean(authorId) &&
+        authorId !== currentUser?.user_id;
     const minutes = getReadingMinutes(content);
     // Анонс паказваем, толькі калі ён не паўтарае назву і пачатак тэксту
     const description = (meta?.description || '').trim();
@@ -69,12 +82,25 @@ const Article = ({ article, toolbarExtra }: { article: ArticleInterface; toolbar
             title={title}
             minutes={minutes}
             contentKey={content}
-            toolbarExtra={toolbarExtra ?? <EditLink id={id} meta={meta} />}
+            toolbarExtra={
+                <>
+                    {toolbarExtra ?? <EditLink id={id} meta={meta} />}
+                    {canModerate ? (
+                        <ArticleAdminActions
+                            articleId={id}
+                            authorId={authorId}
+                            title={title}
+                            isBlocked={meta?.isBlocked}
+                            currentUserRole={currentUser?.role}
+                        />
+                    ) : null}
+                </>
+            }
             after={
                 <>
                     <Win as="div" titleAs="div" icon="chat" title={t('retro.guestbook')} active={false}>
                         <div className={style.guestbook}>
-                            <Comments articleId={id} articleAuthorId={article?.user_id || meta?.user_id} />
+                            <Comments articleId={id} articleAuthorId={authorId} />
                         </div>
                     </Win>
                 </>

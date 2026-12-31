@@ -35,6 +35,19 @@ export interface ModerationArticle {
     };
 }
 
+/** Што зрабіць з кантэнтам пры бане (bf_backend US-4) */
+export type BanContentMode = 'hide' | 'delete' | 'keep';
+
+export interface AdminUserContent {
+    user: AdminUser;
+    /** Колькасць па відах; спіс відаў вызначае бэкэнд */
+    counts: Record<string, number>;
+    /** Чаму баніць нельга, або null */
+    forbidden: string | null;
+    canDelete: boolean;
+}
+
+export const GET_USER_CONTENT_REQUEST = `${modules}/GET_USER_CONTENT_REQUEST`;
 export const GET_ADMIN_USERS_REQUEST = `${modules}/GET_ADMIN_USERS_REQUEST`;
 export const BAN_USER_REQUEST = `${modules}/BAN_USER_REQUEST`;
 export const UNBAN_USER_REQUEST = `${modules}/UNBAN_USER_REQUEST`;
@@ -42,6 +55,7 @@ export const GET_MODERATION_ARTICLES_REQUEST = `${modules}/GET_MODERATION_ARTICL
 export const SET_MODERATION_DECISION_REQUEST = `${modules}/SET_MODERATION_DECISION_REQUEST`;
 
 export const getAdminUsersRequest = actionCreator(GET_ADMIN_USERS_REQUEST);
+export const getUserContentRequest = actionCreator(GET_USER_CONTENT_REQUEST);
 export const banUserRequest = actionCreator(BAN_USER_REQUEST);
 export const unbanUserRequest = actionCreator(UNBAN_USER_REQUEST);
 export const getModerationArticlesRequest = actionCreator(
@@ -57,10 +71,15 @@ apiRoutes.add(GET_ADMIN_USERS_REQUEST, ({ ...params }: any = {}) => ({
     params,
 }));
 
-apiRoutes.add(BAN_USER_REQUEST, ({ user_id, reason }: any = {}) => ({
+apiRoutes.add(GET_USER_CONTENT_REQUEST, ({ user_id }: any = {}) => ({
+    url: `/admin/users/${user_id}/content`,
+    method: 'get',
+}));
+
+apiRoutes.add(BAN_USER_REQUEST, ({ user_id, reason, content }: any = {}) => ({
     url: `/admin/users/${user_id}/ban`,
     method: 'put',
-    data: { reason },
+    data: { reason, content },
 }));
 
 apiRoutes.add(UNBAN_USER_REQUEST, ({ user_id }: any = {}) => ({

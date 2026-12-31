@@ -5,10 +5,6 @@ import {
     Box,
     Button,
     Chip,
-    Dialog,
-    DialogActions,
-    DialogContent,
-    DialogTitle,
     InputAdornment,
     Table,
     TableBody,
@@ -25,11 +21,11 @@ import { debounce } from 'lodash';
 import { useTranslation } from '@/modules/i18next';
 import {
     AdminUser,
-    banUserRequest,
     getAdminUsersRequest,
     getAdminUsersSelector,
     unbanUserRequest,
 } from '@/modules/admin';
+import { BanDialog } from './BanDialog';
 
 const PAGE_SIZE = 20;
 
@@ -57,7 +53,6 @@ export const UsersTab = ({
     const [search, setSearch] = React.useState('');
     const [page, setPage] = React.useState(0);
     const [banTarget, setBanTarget] = React.useState<AdminUser | null>(null);
-    const [banReason, setBanReason] = React.useState('');
 
     const fetchUsers = React.useCallback(
         (searchValue: string, pageValue: number) => {
@@ -82,18 +77,6 @@ export const UsersTab = ({
     }, [fetchUsers]);
 
     const refresh = () => fetchUsers(search, page);
-
-    const confirmBan = () => {
-        if (!banTarget) return;
-        dispatch(
-            banUserRequest(
-                { user_id: banTarget.user_id, reason: banReason.trim() },
-                { onSuccess: refresh },
-            ),
-        );
-        setBanTarget(null);
-        setBanReason('');
-    };
 
     const users = data?.users || [];
     // same rules as on backend: nobody bans himself or superadmin,
@@ -171,22 +154,24 @@ export const UsersTab = ({
                                 </TableCell>
                                 <TableCell align="right">
                                     {!canManage(user) ? null : user.banned ? (
-                                        <Button
-                                            size="small"
-                                            onClick={() =>
-                                                dispatch(
-                                                    unbanUserRequest(
-                                                        {
-                                                            user_id:
-                                                                user.user_id,
-                                                        },
-                                                        { onSuccess: refresh },
-                                                    ),
-                                                )
-                                            }
-                                        >
-                                            {t('admin.users.unban')}
-                                        </Button>
+                                        <>
+                                            <Button size="small" onClick={() => setBanTarget(user)}>
+                                                {t('admin.users.content')}
+                                            </Button>
+                                            <Button
+                                                size="small"
+                                                onClick={() =>
+                                                    dispatch(
+                                                        unbanUserRequest(
+                                                            { user_id: user.user_id },
+                                                            { onSuccess: refresh },
+                                                        ),
+                                                    )
+                                                }
+                                            >
+                                                {t('admin.users.unban')}
+                                            </Button>
+                                        </>
                                     ) : (
                                         <Button
                                             size="small"
@@ -228,43 +213,16 @@ export const UsersTab = ({
                 }}
             />
 
-            <Dialog
-                open={Boolean(banTarget)}
-                onClose={() => setBanTarget(null)}
-                fullWidth
-                maxWidth="sm"
-            >
-                <DialogTitle>
-                    {t('admin.users.ban_title', { email: banTarget?.email })}
-                </DialogTitle>
-                <DialogContent>
-                    <Typography variant="body2" color="text.secondary" mb={2}>
-                        {t('admin.users.ban_hint')}
-                    </Typography>
-                    <TextField
-                        autoFocus
-                        fullWidth
-                        multiline
-                        minRows={2}
-                        label={t('admin.users.ban_reason')}
-                        value={banReason}
-                        inputProps={{ maxLength: 500 }}
-                        onChange={(e) => setBanReason(e.target.value)}
-                    />
-                </DialogContent>
-                <DialogActions>
-                    <Button onClick={() => setBanTarget(null)}>
-                        {t('admin.cancel')}
-                    </Button>
-                    <Button
-                        color="error"
-                        variant="contained"
-                        onClick={confirmBan}
-                    >
-                        {t('admin.users.ban')}
-                    </Button>
-                </DialogActions>
-            </Dialog>
+            {banTarget ? (
+                <BanDialog
+                    userId={banTarget.user_id}
+                    onClose={() => setBanTarget(null)}
+                    onDone={() => {
+                        setBanTarget(null);
+                        refresh();
+                    }}
+                />
+            ) : null}
         </Box>
     );
 };

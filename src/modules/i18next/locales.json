@@ -376,6 +376,41 @@
                 "empty": "Навін няма",
                 "error": "Памылка запыту"
             },
+            "ban": {
+                "title": "Заблакаваць {{email}}?",
+                "title_banned": "Кантэнт заблакаванага {{email}}",
+                "loading": "Глядзім, што ёсць у карыстальніка…",
+                "load_error": "Не атрымалася загрузіць звесткі пра карыстальніка",
+                "no_content": "Кантэнту на сайце няма",
+                "content_label": "Што зрабіць з кантэнтам",
+                "apply": "Ужыць",
+                "delete_confirm": "Разумею, што выдаленае нельга вярнуць",
+                "counts": {
+                    "articles": "Артыкулы",
+                    "comments": "Каментары",
+                    "videos": "Прапанаваныя відэа",
+                    "translations": "Прапанаваныя пераклады",
+                    "profile": "Профіль аўтара"
+                },
+                "modes": {
+                    "hide": "Схаваць усё",
+                    "hide_hint": "Пасля разблакавання кантэнт вернецца",
+                    "delete": "Выдаліць назаўсёды",
+                    "delete_hint": "Для відавочнага спаму. Каментары пад артыкуламі таксама знікнуць",
+                    "keep": "Пакінуць як ёсць",
+                    "keep_hint": "Карыстальнік не зможа ўвайсці, але яго тэксты застануцца"
+                },
+                "reasons": {
+                    "spam": "Спам і рэклама",
+                    "insults": "Абразы іншых удзельнікаў",
+                    "rules": "Парушэнне правіл сайта"
+                }
+            },
+            "article": {
+                "hide": "Схаваць",
+                "delete": "Выдаліць",
+                "ban_author": "Забаніць аўтара"
+            },
             "users": {
                 "search": "Пошук па email",
                 "email": "Email",
@@ -386,10 +421,9 @@
                 "banned": "Заблакаваны",
                 "active": "Актыўны",
                 "ban": "Заблакаваць",
+                "content": "Кантэнт",
                 "unban": "Разблакаваць",
                 "empty": "Карыстальнікаў не знойдзена",
-                "ban_title": "Заблакаваць {{email}}?",
-                "ban_hint": "Карыстальнік не зможа ўвайсці, пісаць артыкулы, каментаваць і галасаваць. Яго ранейшы кантэнт застанецца на сайце.",
                 "ban_reason": "Прычына (карыстальнік убачыць яе)"
             },
             "moderation": {
@@ -1124,6 +1158,41 @@
                 "empty": "No news",
                 "error": "Request failed"
             },
+            "ban": {
+                "title": "Ban {{email}}?",
+                "title_banned": "Content of banned {{email}}",
+                "loading": "Checking what the user has posted…",
+                "load_error": "Couldn't load user details",
+                "no_content": "No content on the site",
+                "content_label": "What to do with the content",
+                "apply": "Apply",
+                "delete_confirm": "I understand that deleted content can't be restored",
+                "counts": {
+                    "articles": "Articles",
+                    "comments": "Comments",
+                    "videos": "Suggested videos",
+                    "translations": "Suggested translations",
+                    "profile": "Author profile"
+                },
+                "modes": {
+                    "hide": "Hide everything",
+                    "hide_hint": "The content comes back after unbanning",
+                    "delete": "Delete permanently",
+                    "delete_hint": "For obvious spam. Comments under the articles are deleted too",
+                    "keep": "Leave as is",
+                    "keep_hint": "The user can't log in, but their texts stay"
+                },
+                "reasons": {
+                    "spam": "Spam and advertising",
+                    "insults": "Insulting other members",
+                    "rules": "Breaking the site rules"
+                }
+            },
+            "article": {
+                "hide": "Hide",
+                "delete": "Delete",
+                "ban_author": "Ban author"
+            },
             "users": {
                 "search": "Search by email",
                 "email": "Email",
@@ -1134,10 +1203,9 @@
                 "banned": "Banned",
                 "active": "Active",
                 "ban": "Ban",
+                "content": "Content",
                 "unban": "Unban",
                 "empty": "No users found",
-                "ban_title": "Ban {{email}}?",
-                "ban_hint": "The user won't be able to log in, write articles, comment or vote. Their existing content stays on the site.",
                 "ban_reason": "Reason (the user will see it)"
             },
             "moderation": {
