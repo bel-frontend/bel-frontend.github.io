@@ -5,6 +5,7 @@ import { useTranslation } from '@/modules/i18next';
 
 import { ArticleInterface } from '@/modules/artickles/types/article';
 import { EditLink } from '@/components';
+import { Bsod } from '@/components/Bsod';
 import { retro as r } from '@/components/Retro';
 import {
     getArtickleByIdRequest,
@@ -23,11 +24,17 @@ const Draft = ({
     const article: ArticleInterface = useSelector(getArtickleSelector);
     const { t } = useTranslation();
 
-    React.useEffect(() => {
-        dispatch(getArtickleByIdRequest({ id }));
-    }, []);
+    const [failed, setFailed] = React.useState(false);
 
-    return article ? (
+    React.useEffect(() => {
+        setFailed(false);
+        dispatch(getArtickleByIdRequest({ id }, { onFailure: () => setFailed(true) }));
+    }, [dispatch, id]);
+
+    if (failed) return <Bsod />;
+
+    // да адказу ў сторы пуста або ляжыць папярэдні артыкул
+    return article?.id === id ? (
         <ArticleView
             article={article}
             toolbarExtra={
