@@ -21,7 +21,14 @@ import {
 } from '@mui/material';
 
 import { useTranslation } from '@/modules/i18next';
-import { Game, GameKind, gameHref } from '@/modules/games/api';
+import { MD } from '@/components/MD';
+import {
+    Game,
+    GameCheck,
+    GameKind,
+    gameHref,
+} from '@/modules/games/api';
+import { gameBodyTemplate, hasBlanks } from '@/modules/games/bodyTemplate';
 import { CATALOG_SECTIONS, findGameSection } from '@/modules/games/sections';
 import {
     addGameRequest,
@@ -31,6 +38,8 @@ import {
     getGamesAdminSelector,
     updateGameRequest,
 } from '@/modules/admin';
+
+import { GameCoverField } from './GameCoverField';
 
 type Notice = {
     severity: 'success' | 'error' | 'info' | 'warning';
@@ -86,6 +95,34 @@ const toForm = (game: Game): GameForm => ({
     pinned: game.pinned,
 });
 
+/** Палі, якія запаўняе «Праверыць», калі яны пустыя */
+const CHECKED_TEXTS = [
+    'title',
+    'description',
+    'sourceUrl',
+    'license',
+    'author',
+] as const;
+
+/** Што знайшла «Праверыць» апроч палёў. Некалькі праверак запар дапаўняюць адна адну */
+type Found = Required<Pick<GameCheck, 'covers' | 'downloads'>> &
+    Pick<GameCheck, 'belarusian'>;
+const NOTHING_FOUND: Found = { covers: [], downloads: [] };
+
+const mergeByUrl = <T extends { url: string }>(old: T[], added: T[] = []) => [
+    ...old,
+    ...added.filter(({ url }) => !old.some((item) => item.url === url)),
+];
+
+const addTag = (tags: string, tag: string) =>
+    [...tags.split(',').map((item) => item.trim()), tag]
+        .filter(Boolean)
+        .join(', ');
+const hasTag = (tags: string, tag: string) =>
+    tags.split(',').some((item) => item.trim().toLowerCase() === tag);
+
+const isForeign = (text: string) => /[a-z]/i.test(text) && !/[а-яёіў]/i.test(text);
+
 /** Адмінка «Гульні»: каталог спасылак і браўзерных гульняў, якія можна ўбудаваць */
 export const GamesTab = () => {
     const { t }: { t: any } = useTranslation();
@@ -97,10 +134,9 @@ export const GamesTab = () => {
     const [form, setForm] = React.useState<GameForm>(EMPTY_FORM);
     const [editId, setEditId] = React.useState<string | null>(null);
     const [notice, setNotice] = React.useState<Notice>(null);
-    const [check, setCheck] = React.useState<{
-        embeddable: boolean;
-        reason?: string;
-    } | null>(null);
+    const [check, setCheck] = React.useState<GameCheck | null>(null);
+    const [found, setFound] = React.useState<Found>(NOTHING_FOUND);
+    const [preview, setPreview] = React.useState(false);
     const [busy, setBusy] = React.useState(false);
     const [sectionFilter, setSectionFilter] = React.useState<string>('all');
 
@@ -115,23 +151,27 @@ export const GamesTab = () => {
     const set = <K extends keyof GameForm>(key: K, value: GameForm[K]) =>
         setForm((prev) => ({ ...prev, [key]: value }));
 
+    const showError = (message: string) =>
+        setNotice({
+            severity: 'error',
+            text: t('admin.games.error', { message }),
+        });
+
     const run = (action: any, payload: any, onDone?: (data: any) => void) => {
         setBusy(true);
         dispatch(
             action(payload, {
-                onSuccess: (data: any) => {
+                // сюды прыходзіць увесь адказ, цела — у data
+                onSuccess: (response: any) => {
                     setBusy(false);
-                    onDone?.(data);
+                    onDone?.(response?.data);
                     return true;
                 },
                 onFailure: (error: any) => {
                     setBusy(false);
-                    const message =
-                        error?.response?.data?.error || error?.message || '';
-                    setNotice({
-                        severity: 'error',
-                        text: t('admin.games.error', { message }),
-                    });
+                    showError(
+                        error?.response?.data?.error || error?.message || '',
+                    );
                     return true;
                 },
             }),
@@ -139,29 +179,51 @@ export const GamesTab = () => {
     };
 
     const runCheck = () =>
-        run(checkGameUrlRequest, { url: form.url }, (data) => {
-            setCheck({
-                embeddable: Boolean(data?.embeddable),
-                reason: data?.reason,
+        run(checkGameUrlRequest, { url: form.url }, (data: GameCheck) => {
+            const covers = mergeByUrl(found.covers, data.covers);
+            setCheck(data);
+            setFound({
+                covers,
+                downloads: mergeByUrl(found.downloads, data.downloads),
+                belarusian: data.belarusian ?? found.belarusian,
             });
-            setForm((prev) => ({
-                ...prev,
-                url: data?.url || prev.url,
-                title: prev.title || data?.title || '',
-                description: prev.description || data?.description || '',
-                cover: prev.cover || data?.cover || '',
-                kind: data?.embeddable ? prev.kind : 'link',
-            }));
+            setForm((prev) => {
+                const next = { ...prev, url: data.url || prev.url };
+                CHECKED_TEXTS.forEach((key) => {
+                    next[key] = prev[key] || data[key] || '';
+                });
+                next.cover = prev.cover || covers[0]?.url || data.cover || '';
+                next.kind = data.embeddable ? prev.kind : 'link';
+                return next;
+            });
         });
 
-    const reset = () => {
-        setForm(EMPTY_FORM);
-        setEditId(null);
+    const selectSection = (id: string) =>
+        setForm((prev) => ({
+            ...prev,
+            section: id,
+            kind: findGameSection(id)?.defaultGameKind ?? prev.kind,
+        }));
+
+    const clearCheck = () => {
         setCheck(null);
+        setFound(NOTHING_FOUND);
+        setPreview(false);
+    };
+
+    const reset = () => {
+        // раздзел застаецца: гульні часта дадаюць па некалькі запар
+        setForm(({ section }) => ({
+            ...EMPTY_FORM,
+            section,
+            kind: findGameSection(section)?.defaultGameKind ?? EMPTY_FORM.kind,
+        }));
+        setEditId(null);
+        clearCheck();
     };
 
     const save = () => {
-        const payload = { ...form, tags: form.tags };
+        const payload = form;
         if (editId) {
             run(updateGameRequest, { id: editId, ...payload }, () => {
                 setNotice({
@@ -191,6 +253,19 @@ export const GamesTab = () => {
         sectionFilter === 'all'
             ? allItems
             : allItems.filter((game) => game.section === sectionFilter);
+    // у такім раздзеле гульні спампоўваюць, пра ўбудоўванне казаць няма чаго
+    const downloadOnly =
+        findGameSection(form.section)?.defaultGameKind === 'link';
+    // тэгі, якія ўжо ёсць у раздзеле: каб не разводзіць «рогалік» і «рогалікі»
+    const tagOptions = Array.from(
+        new Set(
+            allItems
+                .filter((game) => game.section === form.section)
+                .flatMap((game) => game.tags),
+        ),
+    )
+        .filter((tag) => !hasTag(form.tags, tag))
+        .sort();
     const sectionLabel = (id: string) => findGameSection(id)?.label ?? id;
 
     return (
@@ -208,6 +283,19 @@ export const GamesTab = () => {
                 <Typography variant="body2" color="text.secondary">
                     {t('admin.games.hint')}
                 </Typography>
+                <TextField
+                    select
+                    size="small"
+                    label={t('admin.games.section')}
+                    value={form.section}
+                    onChange={(e) => selectSection(e.target.value)}
+                >
+                    {CATALOG_SECTIONS.map((section) => (
+                        <MenuItem key={section.id} value={section.id}>
+                            {section.label}
+                        </MenuItem>
+                    ))}
+                </TextField>
                 <Box display="flex" gap={1} flexWrap="wrap">
                     <TextField
                         size="small"
@@ -226,7 +314,14 @@ export const GamesTab = () => {
                             : t('admin.games.check')}
                     </Button>
                 </Box>
-                {check ? (
+                {check?.source ? (
+                    <Alert severity="success">
+                        {t('admin.games.source_ok', { source: check.source })}
+                    </Alert>
+                ) : null}
+                {check &&
+                !downloadOnly &&
+                (check.embeddable || check.reason) ? (
                     <Alert severity={check.embeddable ? 'success' : 'warning'}>
                         {check.embeddable
                             ? t('admin.games.embed_ok')
@@ -241,20 +336,6 @@ export const GamesTab = () => {
                     gridTemplateColumns={{ xs: '1fr', md: '1fr 1fr' }}
                 >
                     <TextField
-                        select
-                        size="small"
-                        label={t('admin.games.section')}
-                        value={form.section}
-                        onChange={(e) => set('section', e.target.value)}
-                        sx={{ gridColumn: { md: '1 / -1' } }}
-                    >
-                        {CATALOG_SECTIONS.map((section) => (
-                            <MenuItem key={section.id} value={section.id}>
-                                {section.label}
-                            </MenuItem>
-                        ))}
-                    </TextField>
-                    <TextField
                         size="small"
                         label={t('admin.games.title')}
                         value={form.title}
@@ -266,31 +347,105 @@ export const GamesTab = () => {
                         value={form.tags}
                         onChange={(e) => set('tags', e.target.value)}
                     />
+                    {tagOptions.length ? (
+                        <Box
+                            display="flex"
+                            gap={0.5}
+                            flexWrap="wrap"
+                            sx={{ gridColumn: { md: '1 / -1' } }}
+                        >
+                            {tagOptions.map((tag) => (
+                                <Chip
+                                    key={tag}
+                                    size="small"
+                                    label={`+ ${tag}`}
+                                    onClick={() =>
+                                        set('tags', addTag(form.tags, tag))
+                                    }
+                                />
+                            ))}
+                        </Box>
+                    ) : null}
                     <TextField
                         size="small"
                         label={t('admin.games.description')}
                         value={form.description}
                         onChange={(e) => set('description', e.target.value)}
+                        helperText={
+                            isForeign(form.description)
+                                ? t('admin.games.description_foreign')
+                                : undefined
+                        }
                         multiline
                         minRows={2}
                         sx={{ gridColumn: { md: '1 / -1' } }}
                     />
-                    <TextField
-                        size="small"
-                        label={t('admin.games.body')}
-                        helperText={t('admin.games.body_hint')}
-                        value={form.body}
-                        onChange={(e) => set('body', e.target.value)}
-                        multiline
-                        minRows={4}
+                    <Box
+                        display="grid"
+                        gap={1}
                         sx={{ gridColumn: { md: '1 / -1' } }}
-                    />
-                    <TextField
-                        size="small"
-                        label={t('admin.games.cover')}
-                        value={form.cover}
-                        onChange={(e) => set('cover', e.target.value)}
-                    />
+                    >
+                        <TextField
+                            size="small"
+                            label={t('admin.games.body')}
+                            error={hasBlanks(form.body)}
+                            helperText={t(
+                                hasBlanks(form.body)
+                                    ? 'admin.games.body_blanks'
+                                    : 'admin.games.body_hint',
+                            )}
+                            value={form.body}
+                            onChange={(e) => set('body', e.target.value)}
+                            multiline
+                            minRows={4}
+                            maxRows={24}
+                        />
+                        <Box display="flex" gap={1}>
+                            <Button
+                                size="small"
+                                variant="outlined"
+                                // напісанае не перакрываем
+                                disabled={Boolean(form.body.trim())}
+                                onClick={() =>
+                                    set(
+                                        'body',
+                                        gameBodyTemplate({
+                                            title: form.title,
+                                            ...found,
+                                        }),
+                                    )
+                                }
+                            >
+                                {t('admin.games.body_template')}
+                            </Button>
+                            <Button
+                                size="small"
+                                disabled={!form.body.trim()}
+                                onClick={() => setPreview((value) => !value)}
+                            >
+                                {t(
+                                    preview
+                                        ? 'admin.games.preview_hide'
+                                        : 'admin.games.preview',
+                                )}
+                            </Button>
+                        </Box>
+                        {preview && form.body.trim() ? (
+                            <Box
+                                sx={{ p: 2, border: 1, borderColor: 'divider' }}
+                            >
+                                <MD>{form.body}</MD>
+                            </Box>
+                        ) : null}
+                    </Box>
+                    <Box sx={{ gridColumn: { md: '1 / -1' } }}>
+                        <GameCoverField
+                            value={form.cover}
+                            covers={found.covers}
+                            onChange={(url) => set('cover', url)}
+                            onError={showError}
+                        />
+                    </Box>
                     <TextField
                         size="small"
                         label={t('admin.games.source')}
@@ -509,7 +664,7 @@ export const GamesTab = () => {
                                                 onClick={() => {
                                                     setEditId(game._id);
                                                     setForm(toForm(game));
-                                                    setCheck(null);
+                                                    clearCheck();
                                                     window.scrollTo({
                                                         top: 0,
                                                         behavior: 'smooth',

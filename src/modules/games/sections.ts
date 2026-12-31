@@ -10,6 +10,7 @@
  */
 import type { AppId } from '@/modules/apps/catalog';
 import type { TopicFeedId } from '@/modules/topics/feeds';
+import type { GameKind } from './api';
 
 export type GameSectionKind = 'feed' | 'catalog';
 
@@ -26,6 +27,8 @@ export interface GameSection {
     empty: string;
     /** Убудаваныя праграмы з рэестра APPS, якія паказаць першымі */
     builtins?: AppId[];
+    /** Як паказваць новыя гульні раздзела: адмінка падстаўляе гэта пры выбары раздзела */
+    defaultGameKind?: GameKind;
     /** Для `kind: 'feed'` — якая тэматычная стужка */
     feed?: TopicFeedId;
 }
@@ -64,6 +67,15 @@ export const GAME_SECTIONS: GameSection[] = [
         lead: 'Браўзерныя гульні з адкрытым кодам: у многія можна гуляць проста тут і паглядзець, як яны зробленыя.',
         empty: 'Гульняў пакуль няма.',
         builtins: ['saper', 'klondike', 'spider', 'freecell'],
+    },
+    {
+        id: 'desktop',
+        kind: 'catalog',
+        defaultGameKind: 'link',
+        label: 'Вялікія open source',
+        title: 'Вялікія open source гульні',
+        lead: 'Бясплатныя гульні з адкрытым кодам, якія варта спампаваць: стратэгіі, рогалікі, гонкі і цэлыя светы. Некаторыя ёсць і па-беларуску.',
+        empty: 'Гульняў пакуль няма.',
     },
 ];
 

@@ -18,7 +18,6 @@ import {
 } from '@mui/material';
 
 import { useTranslation } from '@/modules/i18next';
-import { uploadImageForArticleRequest } from '@/modules/files';
 import {
     AdminTranslation,
     TRANSLATION_LIMITS,
@@ -41,6 +40,8 @@ import {
     getTranslationsQueueSelector,
     updateTranslationRequest,
 } from '@/modules/admin';
+
+import { ImageUploadButton } from './ImageUploadButton';
 
 const PAGE_SIZE = 50;
 
@@ -241,6 +242,12 @@ export const TranslationsTab = () => {
     const set = (key: keyof TranslationForm, value: string) =>
         setForm((prev) => ({ ...prev, [key]: value }));
 
+    const showError = (message: string) =>
+        setNotice({
+            severity: 'error',
+            text: t('admin.translations.error', { message }),
+        });
+
     const run = (action: any, payload: any, onDone: (data: any) => void) => {
         setBusy(true);
         dispatch(
@@ -253,15 +260,9 @@ export const TranslationsTab = () => {
                 },
                 onFailure: (error: any) => {
                     setBusy(false);
-                    setNotice({
-                        severity: 'error',
-                        text: t('admin.translations.error', {
-                            message:
-                                error?.response?.data?.error ||
-                                error?.message ||
-                                '',
-                        }),
-                    });
+                    showError(
+                        error?.response?.data?.error || error?.message || '',
+                    );
                     return true;
                 },
             }),
@@ -307,16 +308,6 @@ export const TranslationsTab = () => {
                     : null,
             );
         });
-
-    const uploadCover = (file?: File) => {
-        if (!file) return;
-        const data = new FormData();
-        data.append('image', file);
-        data.append('artickle_id', '');
-        run(uploadImageForArticleRequest, { data }, (image) => {
-            if (image?.url) set('cover', image.url);
-        });
-    };
 
     const save = () => {
         // у фільма сезона няма, нават калі поле запоўнілі да змены тыпу
@@ -459,18 +450,12 @@ export const TranslationsTab = () => {
                     {field('team', { required: true })}
                     <Box display="flex" gap={1}>
                         {field('cover', { sx: { flex: 1 } })}
-                        <Button component="label" disabled={busy}>
-                            {t('admin.translations.upload')}
-                            <input
-                                hidden
-                                type="file"
-                                accept="image/*"
-                                onChange={(event) => {
-                                    uploadCover(event.target.files?.[0]);
-                                    event.target.value = '';
-                                }}
-                            />
-                        </Button>
+                        <ImageUploadButton
+                            label={t('admin.translations.upload')}
+                            disabled={busy}
+                            onUploaded={(url) => set('cover', url)}
+                            onError={showError}
+                        />
                     </Box>
                     {field('description', {
                         multiline: true,

@@ -27,6 +27,39 @@ export interface Game {
     createdAt: string;
 }
 
+export interface GameCover {
+    url: string;
+    thumb: string;
+}
+
+export interface GameDownload {
+    label: string;
+    url: string;
+}
+
+/** Адказ «Праверыць» у адмінцы. Чаго крыніца не паказвае, таго няма */
+export interface GameCheck
+    extends Partial<
+        Pick<
+            Game,
+            | 'url'
+            | 'title'
+            | 'description'
+            | 'cover'
+            | 'sourceUrl'
+            | 'license'
+            | 'author'
+        >
+    > {
+    embeddable: boolean;
+    reason?: string;
+    /** Пляцоўка, якую бэкэнд умее чытаць: GitHub, Flathub, Steam */
+    source?: string;
+    covers?: GameCover[];
+    downloads?: GameDownload[];
+    belarusian?: boolean;
+}
+
 export const GAMES_REVALIDATE_SECONDS = 300;
 
 const getJson = async (path: string) => {
