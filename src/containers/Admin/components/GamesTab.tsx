@@ -256,7 +256,7 @@ export const GamesTab = () => {
     // у такім раздзеле гульні спампоўваюць, пра ўбудоўванне казаць няма чаго
     const downloadOnly =
         findGameSection(form.section)?.defaultGameKind === 'link';
-    // тэгі, якія ўжо ёсць у раздзеле: каб не разводзіць «рогалік» і «рогалікі»
+    // тэгі, якія ўжо ёсць у раздзеле: каб не разводзіць «рагалік» і «рагалікі»
     const tagOptions = Array.from(
         new Set(
             allItems
