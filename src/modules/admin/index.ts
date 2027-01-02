@@ -229,6 +229,8 @@ export interface TelegramQueueItem {
     markdown: string;
     withImage: boolean;
     silent: boolean;
+    /** Адмін пагадзіўся на другі пост у тым жа канале */
+    repeat?: boolean;
     scheduledAt: string;
     status: 'scheduled' | 'sending' | 'failed';
     results?: TelegramSendResult[];

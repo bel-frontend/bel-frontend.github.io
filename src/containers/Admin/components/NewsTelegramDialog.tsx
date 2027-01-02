@@ -144,7 +144,8 @@ export const NewsTelegramDialog = ({
     }, [dispatch, item?._id, queued?._id, withImage, edited, ownImage, isEmpty]);
 
     const text = edited ?? preview?.markdown ?? '';
-    const repeat = chatIds.some(isTaken);
+    // Навіны можа не быць у спісе (іншая старонка, фільтр), таму глядзім і на згоду, дадзеную раней
+    const repeat = chatIds.some((id) => isTaken(id) || (queued?.repeat && queued.chatIds.includes(id)));
 
     const post = {
         chatIds,

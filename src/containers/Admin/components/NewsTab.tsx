@@ -9,12 +9,14 @@ import {
     Checkbox,
     Chip,
     FormControlLabel,
+    MenuItem,
     Pagination,
     Table,
     TableBody,
     TableCell,
     TableHead,
     TableRow,
+    TextField,
     Typography,
 } from '@mui/material';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
@@ -22,7 +24,7 @@ import ScheduleIcon from '@mui/icons-material/Schedule';
 import TelegramIcon from '@mui/icons-material/Telegram';
 import moment from 'moment';
 import { useTranslation } from '@/modules/i18next';
-import { getCategoryLabel } from '@/modules/news/api';
+import { getCategoryLabel, NEWS_CATEGORIES } from '@/modules/news/api';
 import {
     AdminNewsItem,
     AdminNewsStats,
@@ -46,6 +48,8 @@ import { NewsTelegramSettings } from './NewsTelegramSettings';
 const PAGE_SIZE = 50;
 const QUEUE_REFRESH_MS = 60 * 1000;
 
+const NO_FILTERS = { category: '', date: '' };
+
 type Notice = { severity: 'success' | 'error'; text: string } | null;
 
 export const NewsTab = () => {
@@ -54,6 +58,7 @@ export const NewsTab = () => {
     const stats: AdminNewsStats | undefined = useSelector(getAdminNewsStatsSelector);
     const list: { items: AdminNewsItem[]; total: number } | undefined = useSelector(getAdminNewsSelector);
     const [page, setPage] = React.useState(1);
+    const [filters, setFilters] = React.useState(NO_FILTERS);
     const [includeFetched, setIncludeFetched] = React.useState(false);
     const [busy, setBusy] = React.useState(false);
     const [notice, setNotice] = React.useState<Notice>(null);
@@ -74,8 +79,23 @@ export const NewsTab = () => {
     const refresh = React.useCallback(() => {
         loadQueue();
         dispatch(getAdminNewsStatsRequest());
-        dispatch(getAdminNewsRequest({ page, limit: PAGE_SIZE }));
-    }, [dispatch, loadQueue, page]);
+        const day = filters.date ? moment(filters.date) : null;
+        dispatch(
+            getAdminNewsRequest({
+                page,
+                limit: PAGE_SIZE,
+                ...(filters.category && { category: filters.category }),
+                // Дзень — паводле гадзінніка адміна, як і час у спісе
+                ...(day && { from: day.toISOString(), to: day.clone().add(1, 'day').toISOString() }),
+            }),
+        );
+    }, [dispatch, loadQueue, page, filters]);
+
+    const isFiltered = Boolean(filters.category || filters.date);
+    const changeFilters = (changes: Partial<typeof NO_FILTERS>) => {
+        setFilters((current) => ({ ...current, ...changes }));
+        setPage(1);
+    };
 
     React.useEffect(() => {
         refresh();
@@ -219,9 +239,9 @@ export const NewsTab = () => {
                         <Button
                             color="error"
                             variant="contained"
-                            disabled={busy || !items.length}
+                            disabled={busy || (!items.length && !isFiltered)}
                             onClick={() =>
-                                run(t('admin.news.delete_all_confirm'), deleteAllNewsRequest, {}, (data) =>
+                                run(t(`admin.news.delete_all_confirm${isFiltered ? '_filtered' : ''}`), deleteAllNewsRequest, {}, (data) =>
                                     t('admin.news.delete_all_done', { count: data?.deleted ?? 0 }),
                                 )
                             }
@@ -229,6 +249,38 @@ export const NewsTab = () => {
                             {t('admin.news.delete_all')}
                         </Button>
                     </Box>
+                </Box>
+                <Box display="flex" alignItems="flex-end" gap={1} flexWrap="wrap" my={1}>
+                    <TextField
+                        select
+                        size="small"
+                        sx={{ minWidth: 200 }}
+                        label={t('admin.news.category')}
+                        value={filters.category}
+                        InputLabelProps={{ shrink: true }}
+                        SelectProps={{ displayEmpty: true }}
+                        onChange={(event) => changeFilters({ category: event.target.value })}
+                    >
+                        <MenuItem value="">{t('admin.news.all_categories')}</MenuItem>
+                        {NEWS_CATEGORIES.map(({ id, label }) => (
+                            <MenuItem key={id} value={id}>
+                                {label}
+                            </MenuItem>
+                        ))}
+                    </TextField>
+                    <TextField
+                        type="date"
+                        size="small"
+                        sx={{ minWidth: 200 }}
+                        label={t('admin.news.date')}
+                        value={filters.date}
+                        InputLabelProps={{ shrink: true }}
+                        inputProps={{ max: moment().format('YYYY-MM-DD') }}
+                        onChange={(event) => changeFilters({ date: event.target.value })}
+                    />
+                    {isFiltered ? (
+                        <Button onClick={() => changeFilters(NO_FILTERS)}>{t('admin.news.reset_filters')}</Button>
+                    ) : null}
                 </Box>
                 <Box sx={{ overflowX: 'auto' }}>
                     <Table size="small" sx={{ minWidth: 720 }}>
@@ -328,7 +380,7 @@ export const NewsTab = () => {
                                 <TableRow>
                                     <TableCell colSpan={5}>
                                         <Typography variant="body2" color="text.secondary" textAlign="center" py={2}>
-                                            {t('admin.news.empty')}
+                                            {t(`admin.news.${isFiltered ? 'empty_filtered' : 'empty'}`)}
                                         </Typography>
                                     </TableCell>
                                 </TableRow>
