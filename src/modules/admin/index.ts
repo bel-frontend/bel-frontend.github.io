@@ -194,10 +194,11 @@ export interface TelegramSettings {
 }
 
 export interface TelegramStatus {
-    configured: boolean;
+    /** Імя бота; няма — бот не падключаны. Токен API не аддае */
     bot?: string;
-    error?: string;
     settings: TelegramSettings;
+    /** Пасля замены бота: каналы, у якія ён не можа пісаць */
+    warnings?: string[];
 }
 
 export interface TelegramPreview {
@@ -218,16 +219,26 @@ export interface TelegramSendResult {
 
 export const GET_NEWS_TELEGRAM_REQUEST = `${modules}/GET_NEWS_TELEGRAM_REQUEST`;
 export const SAVE_NEWS_TELEGRAM_REQUEST = `${modules}/SAVE_NEWS_TELEGRAM_REQUEST`;
+export const CONNECT_TELEGRAM_BOT_REQUEST = `${modules}/CONNECT_TELEGRAM_BOT_REQUEST`;
+export const DISCONNECT_TELEGRAM_BOT_REQUEST = `${modules}/DISCONNECT_TELEGRAM_BOT_REQUEST`;
 export const PREVIEW_NEWS_TELEGRAM_REQUEST = `${modules}/PREVIEW_NEWS_TELEGRAM_REQUEST`;
 export const SEND_NEWS_TELEGRAM_REQUEST = `${modules}/SEND_NEWS_TELEGRAM_REQUEST`;
 
 export const getNewsTelegramRequest = actionCreator(GET_NEWS_TELEGRAM_REQUEST);
 export const saveNewsTelegramRequest = actionCreator(SAVE_NEWS_TELEGRAM_REQUEST);
+export const connectTelegramBotRequest = actionCreator(CONNECT_TELEGRAM_BOT_REQUEST);
+export const disconnectTelegramBotRequest = actionCreator(DISCONNECT_TELEGRAM_BOT_REQUEST);
 export const previewNewsTelegramRequest = actionCreator(PREVIEW_NEWS_TELEGRAM_REQUEST);
 export const sendNewsTelegramRequest = actionCreator(SEND_NEWS_TELEGRAM_REQUEST);
 
 apiRoutes.add(GET_NEWS_TELEGRAM_REQUEST, () => ({ url: `/admin/news/telegram`, method: 'get' }));
 apiRoutes.add(SAVE_NEWS_TELEGRAM_REQUEST, (data: any = {}) => ({ url: `/admin/news/telegram`, method: 'put', data }));
+apiRoutes.add(CONNECT_TELEGRAM_BOT_REQUEST, (data: any = {}) => ({
+    url: `/admin/news/telegram/bot`,
+    method: 'put',
+    data,
+}));
+apiRoutes.add(DISCONNECT_TELEGRAM_BOT_REQUEST, () => ({ url: `/admin/news/telegram/bot`, method: 'delete' }));
 apiRoutes.add(PREVIEW_NEWS_TELEGRAM_REQUEST, ({ id, ...data }: any = {}) => ({
     url: `/admin/news/${id}/telegram/preview`,
     method: 'post',

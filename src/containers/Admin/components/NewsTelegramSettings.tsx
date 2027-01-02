@@ -16,6 +16,7 @@ import {
     Typography,
 } from '@mui/material';
 import { useTranslation } from '@/modules/i18next';
+import { NewsTelegramBot } from './NewsTelegramBot';
 import { saveNewsTelegramRequest, TelegramSettings, TelegramStatus } from '@/modules/admin';
 
 export interface NewsTelegramSettingsProps {
@@ -24,7 +25,7 @@ export interface NewsTelegramSettingsProps {
     onClose: () => void;
 }
 
-/** Каналы і значэнні па змаўчанні для паста (NEWS-A8). Токен бота — толькі на серверы */
+/** Бот, каналы і значэнні па змаўчанні для паста (NEWS-A8) */
 export const NewsTelegramSettings = ({ status, onChange, onClose }: NewsTelegramSettingsProps) => {
     const { t }: { t: any } = useTranslation();
     const dispatch = useDispatch();
@@ -70,18 +71,17 @@ export const NewsTelegramSettings = ({ status, onChange, onClose }: NewsTelegram
             <DialogTitle>{t('admin.telegram.settings')}</DialogTitle>
             <DialogContent>
                 <Stack spacing={2}>
-                    {!status.configured ? <Alert severity="warning">{t('admin.telegram.no_token')}</Alert> : null}
-                    {status.error ? <Alert severity="error">{status.error}</Alert> : null}
-                    {status.bot ? (
-                        <Typography variant="body2" color="text.secondary">
-                            {t('admin.telegram.bot_hint', { bot: status.bot })}
-                        </Typography>
-                    ) : null}
+                    <NewsTelegramBot bot={status.bot} onChange={onChange} />
 
                     <Box component="section">
                         <Typography variant="subtitle1" component="h3">
                             {t('admin.telegram.channels')}
                         </Typography>
+                        {status.bot ? (
+                            <Typography variant="body2" color="text.secondary">
+                                {t('admin.telegram.bot_hint', { bot: status.bot })}
+                            </Typography>
+                        ) : null}
                         {form.channels.length ? (
                             <Typography variant="body2" color="text.secondary">
                                 {t('admin.telegram.selected_hint')}
@@ -140,10 +140,15 @@ export const NewsTelegramSettings = ({ status, onChange, onClose }: NewsTelegram
                                 fullWidth
                                 label={t('admin.telegram.channel_input')}
                                 value={input}
-                                disabled={!status.configured}
+                                disabled={!status.bot}
                                 onChange={(event) => setInput(event.target.value)}
                             />
-                            <Button type="submit" variant="outlined" disabled={busy || !status.configured || !input.trim()}>
+                            <Button
+                                type="submit"
+                                variant="outlined"
+                                disabled={busy || !status.bot || !input.trim()}
+                                sx={{ flexShrink: 0 }}
+                            >
                                 {t('admin.telegram.add')}
                             </Button>
                         </Box>

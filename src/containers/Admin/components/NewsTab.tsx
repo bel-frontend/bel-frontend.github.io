@@ -71,7 +71,7 @@ export const NewsTab = () => {
 
     /** Пакуль каналаў няма, кнопка «У TG» вядзе ў налады */
     const openTelegram = (id: string) =>
-        telegram?.configured && telegram.settings.channels.length ? setSendId(id) : setSettingsOpen(true);
+        telegram?.bot && telegram.settings.channels.length ? setSendId(id) : setSettingsOpen(true);
 
     /** Агульная абгортка: confirm → запыт → паведамленне → абнаўленне */
     const run = (confirmText: string, action: any, payload: any, onDone: (data: any) => string) => {
