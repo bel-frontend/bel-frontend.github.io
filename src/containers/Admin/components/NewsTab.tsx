@@ -18,7 +18,9 @@ import {
     Typography,
 } from '@mui/material';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
+import ScheduleIcon from '@mui/icons-material/Schedule';
 import TelegramIcon from '@mui/icons-material/Telegram';
+import moment from 'moment';
 import { useTranslation } from '@/modules/i18next';
 import { getCategoryLabel } from '@/modules/news/api';
 import {
@@ -32,12 +34,17 @@ import {
     getAdminNewsStatsRequest,
     getAdminNewsStatsSelector,
     getNewsTelegramRequest,
+    getTelegramQueueRequest,
+    TelegramQueue,
+    TelegramQueueItem,
     TelegramStatus,
 } from '@/modules/admin';
 import { NewsTelegramDialog } from './NewsTelegramDialog';
+import { NewsTelegramQueue } from './NewsTelegramQueue';
 import { NewsTelegramSettings } from './NewsTelegramSettings';
 
 const PAGE_SIZE = 50;
+const QUEUE_REFRESH_MS = 60 * 1000;
 
 type Notice = { severity: 'success' | 'error'; text: string } | null;
 
@@ -53,11 +60,20 @@ export const NewsTab = () => {
     const [telegram, setTelegram] = React.useState<TelegramStatus | null>(null);
     const [settingsOpen, setSettingsOpen] = React.useState(false);
     const [sendId, setSendId] = React.useState<string | null>(null);
+    const [queue, setQueue] = React.useState<TelegramQueue | null>(null);
+    const [queuedEdit, setQueuedEdit] = React.useState<TelegramQueueItem | null>(null);
+
+    const loadQueue = React.useCallback(
+        () =>
+            dispatch(getTelegramQueueRequest({}, { onSuccess: ({ data }: { data: TelegramQueue }) => setQueue(data) })),
+        [dispatch],
+    );
 
     const refresh = React.useCallback(() => {
+        loadQueue();
         dispatch(getAdminNewsStatsRequest());
         dispatch(getAdminNewsRequest({ page, limit: PAGE_SIZE }));
-    }, [dispatch, page]);
+    }, [dispatch, loadQueue, page]);
 
     React.useEffect(() => {
         refresh();
@@ -68,6 +84,14 @@ export const NewsTab = () => {
             getNewsTelegramRequest({}, { onSuccess: ({ data }: { data: TelegramStatus }) => setTelegram(data) }),
         );
     }, [dispatch]);
+
+    // Пакуль у чарзе нешта чакае, сочым, ці выйшла
+    const isWaiting = Boolean(queue?.items.some(({ status }) => status !== 'failed'));
+    React.useEffect(() => {
+        if (!isWaiting) return undefined;
+        const timer = setInterval(refresh, QUEUE_REFRESH_MS);
+        return () => clearInterval(timer);
+    }, [isWaiting, refresh]);
 
     /** Пакуль каналаў няма, кнопка «У TG» вядзе ў налады */
     const openTelegram = (id: string) =>
@@ -98,7 +122,12 @@ export const NewsTab = () => {
     };
 
     const items = list?.items || [];
-    const sendItem = items.find((item) => item._id === sendId);
+    const dialogNewsId = queuedEdit?.newsId ?? sendId;
+    const sendItem = items.find((item) => item._id === dialogNewsId);
+    const closeDialog = () => {
+        setSendId(null);
+        setQueuedEdit(null);
+    };
     const totalPages = Math.ceil((list?.total || 0) / PAGE_SIZE);
 
     return (
@@ -159,6 +188,15 @@ export const NewsTab = () => {
                 </Box>
             </Box>
 
+            {telegram && queue && (telegram.settings.channels.length || queue.items.length) ? (
+                <NewsTelegramQueue
+                    queue={queue}
+                    channels={telegram.settings.channels}
+                    onEdit={setQueuedEdit}
+                    onChange={refresh}
+                />
+            ) : null}
+
             {/* 2. Навіны на сайце */}
             <Box component="section" display="grid" gap={1}>
                 <Box display="flex" alignItems="center" justifyContent="space-between" gap={2} flexWrap="wrap">
@@ -209,6 +247,19 @@ export const NewsTab = () => {
                                         {item.hidden ? (
                                             <Chip size="small" label={t('admin.news.hidden')} sx={{ ml: 1 }} />
                                         ) : null}
+                                        {queue?.items
+                                            .filter(({ newsId, status }) => newsId === item._id && status !== 'failed')
+                                            .map(({ _id, scheduledAt }) => (
+                                                <Chip
+                                                    key={_id}
+                                                    size="small"
+                                                    variant="outlined"
+                                                    icon={<ScheduleIcon />}
+                                                    label={moment(scheduledAt).format('DD.MM, HH:mm')}
+                                                    title={t('admin.telegram.queue_title')}
+                                                    sx={{ ml: 1 }}
+                                                />
+                                            ))}
                                         {item.telegram?.map((post) => (
                                             <Chip
                                                 key={`${post.chatId}-${post.sentAt}`}
@@ -244,7 +295,7 @@ export const NewsTab = () => {
                                             size="small"
                                             startIcon={<TelegramIcon />}
                                             // схаваную навіну бэкэнд не адпраўляе
-                                            disabled={busy || !telegram || item.hidden}
+                                            disabled={busy || !telegram || !queue || item.hidden}
                                             aria-label={t('admin.telegram.send_label', { title: item.title })}
                                             onClick={() => openTelegram(item._id)}
                                         >
@@ -295,13 +346,20 @@ export const NewsTab = () => {
                     onClose={() => setSettingsOpen(false)}
                 />
             ) : null}
-            {telegram && sendItem ? (
+            {telegram && queue && (queuedEdit || sendItem) ? (
                 <NewsTelegramDialog
-                    key={sendItem._id}
-                    item={sendItem}
+                    key={queuedEdit?._id ?? sendId}
+                    item={sendItem ?? { _id: queuedEdit?.newsId ?? '' }}
                     settings={telegram.settings}
+                    queue={queue}
+                    queued={queuedEdit ?? undefined}
                     onSent={refresh}
-                    onClose={() => setSendId(null)}
+                    onScheduled={(text) => {
+                        closeDialog();
+                        setNotice({ severity: 'success', text });
+                        refresh();
+                    }}
+                    onClose={closeDialog}
                 />
             ) : null}
         </Box>

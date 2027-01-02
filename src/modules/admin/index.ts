@@ -191,6 +191,8 @@ export interface TelegramSettings {
     withImage: boolean;
     silent: boolean;
     signature: string;
+    /** Прамежак паміж пастамі ў чарзе, хвілін */
+    queueIntervalMin: number;
 }
 
 export interface TelegramStatus {
@@ -214,7 +216,32 @@ export interface TelegramSendResult {
     ok: boolean;
     link?: string;
     imageSkipped?: boolean;
+    /** Навіна ўжо была ў канале, другі раз не адпраўлялі */
+    skipped?: boolean;
     error?: string;
+}
+
+export interface TelegramQueueItem {
+    _id: string;
+    newsId: string;
+    title: string;
+    imageUrl?: string;
+    chatIds: string[];
+    markdown: string;
+    withImage: boolean;
+    silent: boolean;
+    scheduledAt: string;
+    status: 'scheduled' | 'sending' | 'failed';
+    results?: TelegramSendResult[];
+    error?: string;
+}
+
+export interface TelegramQueue {
+    items: TelegramQueueItem[];
+    /** Калі выйдзе пост, пастаўлены «У чаргу» зараз */
+    nextSlot: string;
+    /** false — крон на серверы выключаны, па часе нічога не выйдзе */
+    running: boolean;
 }
 
 export const GET_NEWS_TELEGRAM_REQUEST = `${modules}/GET_NEWS_TELEGRAM_REQUEST`;
@@ -248,6 +275,46 @@ apiRoutes.add(SEND_NEWS_TELEGRAM_REQUEST, ({ id, ...data }: any = {}) => ({
     url: `/admin/news/${id}/telegram`,
     method: 'post',
     data,
+}));
+
+const TELEGRAM_QUEUE_URL = `/admin/news/telegram/queue`;
+export const GET_TELEGRAM_QUEUE_REQUEST = `${modules}/GET_TELEGRAM_QUEUE_REQUEST`;
+export const SCHEDULE_TELEGRAM_REQUEST = `${modules}/SCHEDULE_TELEGRAM_REQUEST`;
+export const UPDATE_TELEGRAM_QUEUE_REQUEST = `${modules}/UPDATE_TELEGRAM_QUEUE_REQUEST`;
+export const DELETE_TELEGRAM_QUEUE_REQUEST = `${modules}/DELETE_TELEGRAM_QUEUE_REQUEST`;
+export const PREVIEW_TELEGRAM_QUEUE_REQUEST = `${modules}/PREVIEW_TELEGRAM_QUEUE_REQUEST`;
+export const SEND_TELEGRAM_QUEUE_REQUEST = `${modules}/SEND_TELEGRAM_QUEUE_REQUEST`;
+
+export const getTelegramQueueRequest = actionCreator(GET_TELEGRAM_QUEUE_REQUEST);
+export const scheduleTelegramRequest = actionCreator(SCHEDULE_TELEGRAM_REQUEST);
+export const updateTelegramQueueRequest = actionCreator(UPDATE_TELEGRAM_QUEUE_REQUEST);
+export const deleteTelegramQueueRequest = actionCreator(DELETE_TELEGRAM_QUEUE_REQUEST);
+export const previewTelegramQueueRequest = actionCreator(PREVIEW_TELEGRAM_QUEUE_REQUEST);
+export const sendTelegramQueueRequest = actionCreator(SEND_TELEGRAM_QUEUE_REQUEST);
+
+apiRoutes.add(GET_TELEGRAM_QUEUE_REQUEST, () => ({ url: TELEGRAM_QUEUE_URL, method: 'get' }));
+apiRoutes.add(SCHEDULE_TELEGRAM_REQUEST, ({ id, ...data }: any = {}) => ({
+    url: `/admin/news/${id}/telegram/schedule`,
+    method: 'post',
+    data,
+}));
+apiRoutes.add(UPDATE_TELEGRAM_QUEUE_REQUEST, ({ id, ...data }: any = {}) => ({
+    url: `${TELEGRAM_QUEUE_URL}/${id}`,
+    method: 'put',
+    data,
+}));
+apiRoutes.add(DELETE_TELEGRAM_QUEUE_REQUEST, ({ id }: any = {}) => ({
+    url: `${TELEGRAM_QUEUE_URL}/${id}`,
+    method: 'delete',
+}));
+apiRoutes.add(PREVIEW_TELEGRAM_QUEUE_REQUEST, ({ id, ...data }: any = {}) => ({
+    url: `${TELEGRAM_QUEUE_URL}/${id}/preview`,
+    method: 'post',
+    data,
+}));
+apiRoutes.add(SEND_TELEGRAM_QUEUE_REQUEST, ({ id }: any = {}) => ({
+    url: `${TELEGRAM_QUEUE_URL}/${id}/send`,
+    method: 'post',
 }));
 
 // ---------- Відэа і стрымы (bf_backend: src/routes/media.ts) ----------

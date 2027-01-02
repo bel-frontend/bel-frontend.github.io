@@ -45,7 +45,7 @@ if (process.env.NODE_ENV == 'development') {
 
 // requests whose result is visible immediately: no success toast
 const SILENT_URLS =
-    /\/like\/[^/?]+(?:\?[^#]*)?$|\/comment\/[^/]+\/vote$|\/artickles\/[^/]+\/view$|\/telegram(?:\/preview|\/bot)?$/;
+    /\/like\/[^/?]+(?:\?[^#]*)?$|\/comment\/[^/]+\/vote$|\/artickles\/[^/]+\/view$|\/admin\/news\/(?:[^/]+\/)?telegram(?:\/|$)/;
 // background requests: their errors are not shown to user
 const isSilentBackgroundRequest = (config: any = {}) =>
     (config.method === 'get' && /\/like\/[^/?]+(?:\?[^#]*)?$/.test(config.url || '')) ||

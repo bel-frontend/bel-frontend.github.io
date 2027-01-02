@@ -177,6 +177,16 @@ export const NewsTelegramSettings = ({ status, onChange, onClose }: NewsTelegram
                             label={t('admin.telegram.silent')}
                         />
                         <TextField
+                            type="number"
+                            size="small"
+                            fullWidth
+                            sx={{ mt: 1 }}
+                            label={t('admin.telegram.queue_interval')}
+                            value={form.queueIntervalMin || ''}
+                            inputProps={{ min: 5, max: 1440 }}
+                            onChange={(event) => patch({ queueIntervalMin: Number(event.target.value) })}
+                        />
+                        <TextField
                             fullWidth
                             multiline
                             minRows={2}

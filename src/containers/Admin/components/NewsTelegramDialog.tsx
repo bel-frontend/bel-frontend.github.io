@@ -11,39 +11,86 @@ import {
     DialogContent,
     DialogTitle,
     FormControlLabel,
+    Radio,
+    RadioGroup,
     TextField,
     Typography,
 } from '@mui/material';
+import moment from 'moment';
 import { useTranslation } from '@/modules/i18next';
 import {
     AdminNewsItem,
     previewNewsTelegramRequest,
+    previewTelegramQueueRequest,
+    scheduleTelegramRequest,
     sendNewsTelegramRequest,
     TelegramPreview,
+    TelegramQueue,
+    TelegramQueueItem,
     TelegramSendResult,
     TelegramSettings,
+    updateTelegramQueueRequest,
 } from '@/modules/admin';
 
 const PREVIEW_DELAY_MS = 400;
+/** Фармат поля datetime-local: мясцовы час без пояса */
+const INPUT_TIME = 'YYYY-MM-DDTHH:mm';
+const DISPLAY_TIME = 'DD.MM.YYYY, HH:mm';
+
+type When = 'now' | 'queue' | 'time';
 
 export interface NewsTelegramDialogProps {
-    item: AdminNewsItem;
+    /** Навіны са спіса або з чаргі: у чарзе можа быць тая, якой на сайце ўжо няма */
+    item: Pick<AdminNewsItem, '_id' | 'telegram'>;
     settings: TelegramSettings;
+    queue: TelegramQueue;
+    /** Рэдагаванне паста з чаргі */
+    queued?: TelegramQueueItem;
     onSent: () => void;
+    /** Пост у чарзе: акно можна закрываць */
+    onScheduled: (message: string) => void;
     onClose: () => void;
 }
 
 /** Пост у Telegram: каналы, тэкст і прагляд. Фарматаванне робіць бэкэнд, таму прагляд = тое, што пойдзе ў канал */
-export const NewsTelegramDialog = ({ item, settings, onSent, onClose }: NewsTelegramDialogProps) => {
+export const NewsTelegramDialog = ({
+    item,
+    settings,
+    queue,
+    queued,
+    onSent,
+    onScheduled,
+    onClose,
+}: NewsTelegramDialogProps) => {
     const { t }: { t: any } = useTranslation();
     const dispatch = useDispatch();
     const isSent = (chatId: string) => Boolean(item.telegram?.some((post) => post.chatId === chatId));
+    const waiting = (chatId: string) =>
+        queue.items.find(
+            (other) =>
+                other.newsId === item._id &&
+                other._id !== queued?._id &&
+                other.status !== 'failed' &&
+                other.chatIds.includes(chatId),
+        );
+    const isTaken = (chatId: string) => isSent(chatId) || Boolean(waiting(chatId));
+    const channelNote = (chatId: string) => {
+        if (isSent(chatId)) return ` — ${t('admin.telegram.already_sent')}`;
+        const other = waiting(chatId);
+        return other ? ` — ${t('admin.telegram.already_queued', { time: moment(other.scheduledAt).format(DISPLAY_TIME) })}` : '';
+    };
 
     const [chatIds, setChatIds] = React.useState(() =>
-        settings.channels.filter(({ chatId, selected }) => selected && !isSent(chatId)).map(({ chatId }) => chatId),
+        settings.channels
+            .filter(({ chatId, selected }) => (queued ? queued.chatIds.includes(chatId) : selected && !isTaken(chatId)))
+            .map(({ chatId }) => chatId),
     );
-    const [withImage, setWithImage] = React.useState(settings.withImage);
-    const [silent, setSilent] = React.useState(settings.silent);
+    const [withImage, setWithImage] = React.useState((queued ?? settings).withImage);
+    const [silent, setSilent] = React.useState((queued ?? settings).silent);
+    const [when, setWhen] = React.useState<When>(queued ? 'time' : 'now');
+    const [time, setTime] = React.useState(() =>
+        moment(queued && moment(queued.scheduledAt).isAfter() ? queued.scheduledAt : queue.nextSlot).format(INPUT_TIME),
+    );
     /** null — адмін тэкст не мяняў, паказваем той, што прыслаў бэкэнд */
     const [edited, setEdited] = React.useState<string | null>(null);
     const [preview, setPreview] = React.useState<TelegramPreview | null>(null);
@@ -58,8 +105,8 @@ export const NewsTelegramDialog = ({ item, settings, onSent, onClose }: NewsTele
         const timer = setTimeout(
             () =>
                 dispatch(
-                    previewNewsTelegramRequest(
-                        { id: item._id, withImage, ...(edited !== null && { markdown: edited }) },
+                    (queued ? previewTelegramQueueRequest : previewNewsTelegramRequest)(
+                        { id: queued?._id ?? item._id, withImage, ...(edited !== null && { markdown: edited }) },
                         {
                             onSuccess: ({ data }: { data: TelegramPreview }) => {
                                 if (!active) return;
@@ -77,10 +124,40 @@ export const NewsTelegramDialog = ({ item, settings, onSent, onClose }: NewsTele
             clearTimeout(timer);
         };
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [dispatch, item._id, withImage, edited]);
+    }, [dispatch, item._id, queued?._id, withImage, edited]);
 
     const text = edited ?? preview?.markdown ?? '';
-    const repeat = chatIds.some(isSent);
+    const repeat = chatIds.some(isTaken);
+
+    const post = { chatIds, markdown: text, withImage, silent, repeat };
+    const onFailure = (failure: any) => {
+        setBusy(false);
+        setError(errorText(failure));
+        onSent();
+    };
+
+    const schedule = () => {
+        setBusy(true);
+        setError('');
+        dispatch(
+            (queued ? updateTelegramQueueRequest : scheduleTelegramRequest)(
+                {
+                    ...post,
+                    id: queued?._id ?? item._id,
+                    ...(when === 'time' && { scheduledAt: moment(time).toISOString() }),
+                },
+                {
+                    onSuccess: ({ data }: { data: { item: TelegramQueueItem } }) =>
+                        onScheduled(
+                            t('admin.telegram.scheduled', {
+                                time: moment(data.item.scheduledAt).format(DISPLAY_TIME),
+                            }),
+                        ),
+                    onFailure,
+                },
+            ),
+        );
+    };
 
     const send = () => {
         setBusy(true);
@@ -88,7 +165,7 @@ export const NewsTelegramDialog = ({ item, settings, onSent, onClose }: NewsTele
         setResults([]);
         dispatch(
             sendNewsTelegramRequest(
-                { id: item._id, chatIds, markdown: text, withImage, silent, repeat },
+                { id: item._id, ...post },
                 {
                     onSuccess: ({ data }: { data: { results: TelegramSendResult[] } }) => {
                         setBusy(false);
@@ -97,19 +174,17 @@ export const NewsTelegramDialog = ({ item, settings, onSent, onClose }: NewsTele
                         setChatIds(data.results.filter(({ ok, link }) => !ok && !link).map(({ chatId }) => chatId));
                         onSent();
                     },
-                    onFailure: (failure: any) => {
-                        setBusy(false);
-                        setError(errorText(failure));
-                        onSent();
-                    },
+                    onFailure,
                 },
             ),
         );
     };
 
+    const submitLabel = when === 'now' ? (busy ? 'sending' : 'send') : queued ? 'save' : 'schedule';
+
     return (
         <Dialog open onClose={busy ? undefined : onClose} fullWidth maxWidth="md">
-            <DialogTitle>{t('admin.telegram.send_title')}</DialogTitle>
+            <DialogTitle>{t(queued ? 'admin.telegram.edit_title' : 'admin.telegram.send_title')}</DialogTitle>
             <DialogContent>
                 <Box display="grid" gap={3} gridTemplateColumns={{ xs: 'minmax(0, 1fr)', md: 'repeat(2, minmax(0, 1fr))' }}>
                     <Box display="grid" gap={1.5} alignContent="start">
@@ -134,7 +209,7 @@ export const NewsTelegramDialog = ({ item, settings, onSent, onClose }: NewsTele
                                             }
                                         />
                                     }
-                                    label={isSent(chatId) ? `${title} — ${t('admin.telegram.already_sent')}` : title}
+                                    label={`${title}${channelNote(chatId)}`}
                                 />
                             ))}
                         </Box>
@@ -163,6 +238,47 @@ export const NewsTelegramDialog = ({ item, settings, onSent, onClose }: NewsTele
                                 }
                                 label={t('admin.telegram.silent')}
                             />
+                        </Box>
+                        <Box>
+                            <Typography variant="subtitle2" id="telegram-when">
+                                {t('admin.telegram.when')}
+                            </Typography>
+                            <RadioGroup
+                                aria-labelledby="telegram-when"
+                                value={when}
+                                onChange={(event) => setWhen(event.target.value as When)}
+                            >
+                                {(queued ? (['queue', 'time'] as const) : (['now', 'queue', 'time'] as const)).map(
+                                    (value) => (
+                                        <FormControlLabel
+                                            key={value}
+                                            value={value}
+                                            disabled={busy}
+                                            control={<Radio size="small" />}
+                                            label={t(`admin.telegram.when_${value}`, {
+                                                time: moment(queue.nextSlot).format(DISPLAY_TIME),
+                                            })}
+                                        />
+                                    ),
+                                )}
+                            </RadioGroup>
+                            {when === 'time' ? (
+                                <TextField
+                                    type="datetime-local"
+                                    size="small"
+                                    fullWidth
+                                    label={t('admin.telegram.time')}
+                                    helperText={t('admin.telegram.time_hint')}
+                                    value={time}
+                                    disabled={busy}
+                                    InputLabelProps={{ shrink: true }}
+                                    inputProps={{ min: moment().format(INPUT_TIME) }}
+                                    onChange={(event) => setTime(event.target.value)}
+                                />
+                            ) : null}
+                            {when !== 'now' && !queue.running ? (
+                                <Alert severity="warning">{t('admin.telegram.not_running')}</Alert>
+                            ) : null}
                         </Box>
                         <TextField
                             fullWidth
@@ -248,10 +364,10 @@ export const NewsTelegramDialog = ({ item, settings, onSent, onClose }: NewsTele
                 </Button>
                 <Button
                     variant="contained"
-                    disabled={busy || !preview || !text.trim() || !chatIds.length}
-                    onClick={send}
+                    disabled={busy || !preview || !text.trim() || !chatIds.length || (when === 'time' && !time)}
+                    onClick={when === 'now' ? send : schedule}
                 >
-                    {t(busy ? 'admin.telegram.sending' : 'admin.telegram.send')}
+                    {t(`admin.telegram.${submitLabel}`)}
                 </Button>
             </DialogActions>
         </Dialog>
