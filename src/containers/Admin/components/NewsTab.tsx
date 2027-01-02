@@ -18,6 +18,7 @@ import {
     Typography,
 } from '@mui/material';
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
+import TelegramIcon from '@mui/icons-material/Telegram';
 import { useTranslation } from '@/modules/i18next';
 import { getCategoryLabel } from '@/modules/news/api';
 import {
@@ -30,7 +31,11 @@ import {
     getAdminNewsSelector,
     getAdminNewsStatsRequest,
     getAdminNewsStatsSelector,
+    getNewsTelegramRequest,
+    TelegramStatus,
 } from '@/modules/admin';
+import { NewsTelegramDialog } from './NewsTelegramDialog';
+import { NewsTelegramSettings } from './NewsTelegramSettings';
 
 const PAGE_SIZE = 50;
 
@@ -45,6 +50,9 @@ export const NewsTab = () => {
     const [includeFetched, setIncludeFetched] = React.useState(false);
     const [busy, setBusy] = React.useState(false);
     const [notice, setNotice] = React.useState<Notice>(null);
+    const [telegram, setTelegram] = React.useState<TelegramStatus | null>(null);
+    const [settingsOpen, setSettingsOpen] = React.useState(false);
+    const [sendId, setSendId] = React.useState<string | null>(null);
 
     const refresh = React.useCallback(() => {
         dispatch(getAdminNewsStatsRequest());
@@ -54,6 +62,16 @@ export const NewsTab = () => {
     React.useEffect(() => {
         refresh();
     }, [refresh]);
+
+    React.useEffect(() => {
+        dispatch(
+            getNewsTelegramRequest({}, { onSuccess: ({ data }: { data: TelegramStatus }) => setTelegram(data) }),
+        );
+    }, [dispatch]);
+
+    /** Пакуль каналаў няма, кнопка «У TG» вядзе ў налады */
+    const openTelegram = (id: string) =>
+        telegram?.configured && telegram.settings.channels.length ? setSendId(id) : setSettingsOpen(true);
 
     /** Агульная абгортка: confirm → запыт → паведамленне → абнаўленне */
     const run = (confirmText: string, action: any, payload: any, onDone: (data: any) => string) => {
@@ -80,6 +98,7 @@ export const NewsTab = () => {
     };
 
     const items = list?.items || [];
+    const sendItem = items.find((item) => item._id === sendId);
     const totalPages = Math.ceil((list?.total || 0) / PAGE_SIZE);
 
     return (
@@ -146,18 +165,28 @@ export const NewsTab = () => {
                     <Typography variant="h6" component="h2">
                         {t('admin.news.list_title')}
                     </Typography>
-                    <Button
-                        color="error"
-                        variant="contained"
-                        disabled={busy || !items.length}
-                        onClick={() =>
-                            run(t('admin.news.delete_all_confirm'), deleteAllNewsRequest, {}, (data) =>
-                                t('admin.news.delete_all_done', { count: data?.deleted ?? 0 }),
-                            )
-                        }
-                    >
-                        {t('admin.news.delete_all')}
-                    </Button>
+                    <Box display="flex" gap={1} flexWrap="wrap">
+                        <Button
+                            variant="outlined"
+                            startIcon={<TelegramIcon />}
+                            disabled={!telegram}
+                            onClick={() => setSettingsOpen(true)}
+                        >
+                            {t('admin.telegram.settings')}
+                        </Button>
+                        <Button
+                            color="error"
+                            variant="contained"
+                            disabled={busy || !items.length}
+                            onClick={() =>
+                                run(t('admin.news.delete_all_confirm'), deleteAllNewsRequest, {}, (data) =>
+                                    t('admin.news.delete_all_done', { count: data?.deleted ?? 0 }),
+                                )
+                            }
+                        >
+                            {t('admin.news.delete_all')}
+                        </Button>
+                    </Box>
                 </Box>
                 <Box sx={{ overflowX: 'auto' }}>
                     <Table size="small" sx={{ minWidth: 720 }}>
@@ -180,6 +209,26 @@ export const NewsTab = () => {
                                         {item.hidden ? (
                                             <Chip size="small" label={t('admin.news.hidden')} sx={{ ml: 1 }} />
                                         ) : null}
+                                        {item.telegram?.map((post) => (
+                                            <Chip
+                                                key={`${post.chatId}-${post.sentAt}`}
+                                                size="small"
+                                                variant="outlined"
+                                                icon={<TelegramIcon />}
+                                                label={post.title}
+                                                title={new Date(post.sentAt).toLocaleString('be')}
+                                                sx={{ ml: 1 }}
+                                                {...(post.link
+                                                    ? {
+                                                          component: 'a',
+                                                          href: post.link,
+                                                          target: '_blank',
+                                                          rel: 'noopener noreferrer',
+                                                          clickable: true,
+                                                      }
+                                                    : {})}
+                                            />
+                                        ))}
                                     </TableCell>
                                     <TableCell>{getCategoryLabel(item.category)}</TableCell>
                                     <TableCell>
@@ -190,7 +239,17 @@ export const NewsTab = () => {
                                     <TableCell sx={{ whiteSpace: 'nowrap' }}>
                                         {new Date(item.publishedAt).toLocaleString('be')}
                                     </TableCell>
-                                    <TableCell align="right">
+                                    <TableCell align="right" sx={{ whiteSpace: 'nowrap' }}>
+                                        <Button
+                                            size="small"
+                                            startIcon={<TelegramIcon />}
+                                            // схаваную навіну бэкэнд не адпраўляе
+                                            disabled={busy || !telegram || item.hidden}
+                                            aria-label={t('admin.telegram.send_label', { title: item.title })}
+                                            onClick={() => openTelegram(item._id)}
+                                        >
+                                            {t('admin.telegram.send_short')}
+                                        </Button>
                                         <Button
                                             size="small"
                                             color="error"
@@ -228,6 +287,23 @@ export const NewsTab = () => {
                     </Box>
                 ) : null}
             </Box>
+
+            {telegram && settingsOpen ? (
+                <NewsTelegramSettings
+                    status={telegram}
+                    onChange={setTelegram}
+                    onClose={() => setSettingsOpen(false)}
+                />
+            ) : null}
+            {telegram && sendItem ? (
+                <NewsTelegramDialog
+                    key={sendItem._id}
+                    item={sendItem}
+                    settings={telegram.settings}
+                    onSent={refresh}
+                    onClose={() => setSendId(null)}
+                />
+            ) : null}
         </Box>
     );
 };

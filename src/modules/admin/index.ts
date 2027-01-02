@@ -118,6 +118,15 @@ export interface AdminNewsItem {
     link: string;
     publishedAt: string;
     hidden: boolean;
+    /** Куды навіна ўжо адпраўлена */
+    telegram?: TelegramPost[];
+}
+
+export interface TelegramPost {
+    chatId: string;
+    title: string;
+    link?: string;
+    sentAt: string;
 }
 
 export interface AdminNewsStats {
@@ -168,6 +177,67 @@ apiRoutes.add(DELETE_NEWS_REQUEST, ({ id }: any = {}) => ({
 
 export const getAdminNewsStatsSelector = apiSelector(GET_ADMIN_NEWS_STATS_REQUEST);
 export const getAdminNewsSelector = apiSelector(GET_ADMIN_NEWS_REQUEST);
+
+// ---------- Навіны ў Telegram (bf_backend: news_bot/telegram) ----------
+export interface TelegramChannel {
+    chatId: string;
+    title: string;
+    username?: string;
+    selected: boolean;
+}
+
+export interface TelegramSettings {
+    channels: TelegramChannel[];
+    withImage: boolean;
+    silent: boolean;
+    signature: string;
+}
+
+export interface TelegramStatus {
+    configured: boolean;
+    bot?: string;
+    error?: string;
+    settings: TelegramSettings;
+}
+
+export interface TelegramPreview {
+    markdown: string;
+    imageUrl?: string;
+    /** Гатовы HTML Telegram, па адным радку на паведамленне */
+    messages: string[];
+}
+
+export interface TelegramSendResult {
+    chatId: string;
+    title: string;
+    ok: boolean;
+    link?: string;
+    imageSkipped?: boolean;
+    error?: string;
+}
+
+export const GET_NEWS_TELEGRAM_REQUEST = `${modules}/GET_NEWS_TELEGRAM_REQUEST`;
+export const SAVE_NEWS_TELEGRAM_REQUEST = `${modules}/SAVE_NEWS_TELEGRAM_REQUEST`;
+export const PREVIEW_NEWS_TELEGRAM_REQUEST = `${modules}/PREVIEW_NEWS_TELEGRAM_REQUEST`;
+export const SEND_NEWS_TELEGRAM_REQUEST = `${modules}/SEND_NEWS_TELEGRAM_REQUEST`;
+
+export const getNewsTelegramRequest = actionCreator(GET_NEWS_TELEGRAM_REQUEST);
+export const saveNewsTelegramRequest = actionCreator(SAVE_NEWS_TELEGRAM_REQUEST);
+export const previewNewsTelegramRequest = actionCreator(PREVIEW_NEWS_TELEGRAM_REQUEST);
+export const sendNewsTelegramRequest = actionCreator(SEND_NEWS_TELEGRAM_REQUEST);
+
+apiRoutes.add(GET_NEWS_TELEGRAM_REQUEST, () => ({ url: `/admin/news/telegram`, method: 'get' }));
+apiRoutes.add(SAVE_NEWS_TELEGRAM_REQUEST, (data: any = {}) => ({ url: `/admin/news/telegram`, method: 'put', data }));
+apiRoutes.add(PREVIEW_NEWS_TELEGRAM_REQUEST, ({ id, ...data }: any = {}) => ({
+    url: `/admin/news/${id}/telegram/preview`,
+    method: 'post',
+    data,
+}));
+apiRoutes.add(SEND_NEWS_TELEGRAM_REQUEST, ({ id, ...data }: any = {}) => ({
+    url: `/admin/news/${id}/telegram`,
+    method: 'post',
+    data,
+}));
 
 // ---------- Відэа і стрымы (bf_backend: src/routes/media.ts) ----------
 export const GET_MEDIA_STATUS_REQUEST = `${modules}/GET_MEDIA_STATUS_REQUEST`;
