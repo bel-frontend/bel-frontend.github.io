@@ -191,8 +191,6 @@ export interface TelegramSettings {
     withImage: boolean;
     silent: boolean;
     signature: string;
-    /** Прамежак паміж пастамі ў чарзе, хвілін */
-    queueIntervalMin: number;
 }
 
 export interface TelegramStatus {
@@ -223,7 +221,8 @@ export interface TelegramSendResult {
 
 export interface TelegramQueueItem {
     _id: string;
-    newsId: string;
+    /** Няма — свой пост, а не навіна са спіса */
+    newsId?: string;
     title: string;
     imageUrl?: string;
     chatIds: string[];
@@ -240,8 +239,6 @@ export interface TelegramQueue {
     items: TelegramQueueItem[];
     /** Калі выйдзе пост, пастаўлены «У чаргу» зараз */
     nextSlot: string;
-    /** false — крон на серверы выключаны, па часе нічога не выйдзе */
-    running: boolean;
 }
 
 export const GET_NEWS_TELEGRAM_REQUEST = `${modules}/GET_NEWS_TELEGRAM_REQUEST`;
@@ -266,13 +263,16 @@ apiRoutes.add(CONNECT_TELEGRAM_BOT_REQUEST, (data: any = {}) => ({
     data,
 }));
 apiRoutes.add(DISCONNECT_TELEGRAM_BOT_REQUEST, () => ({ url: `/admin/news/telegram/bot`, method: 'delete' }));
+/** Без id — свой пост */
+const telegramPostUrl = (id?: string) => (id ? `/admin/news/${id}/telegram` : `/admin/news/telegram/posts`);
+
 apiRoutes.add(PREVIEW_NEWS_TELEGRAM_REQUEST, ({ id, ...data }: any = {}) => ({
-    url: `/admin/news/${id}/telegram/preview`,
+    url: `${telegramPostUrl(id)}/preview`,
     method: 'post',
     data,
 }));
 apiRoutes.add(SEND_NEWS_TELEGRAM_REQUEST, ({ id, ...data }: any = {}) => ({
-    url: `/admin/news/${id}/telegram`,
+    url: telegramPostUrl(id),
     method: 'post',
     data,
 }));
@@ -294,7 +294,7 @@ export const sendTelegramQueueRequest = actionCreator(SEND_TELEGRAM_QUEUE_REQUES
 
 apiRoutes.add(GET_TELEGRAM_QUEUE_REQUEST, () => ({ url: TELEGRAM_QUEUE_URL, method: 'get' }));
 apiRoutes.add(SCHEDULE_TELEGRAM_REQUEST, ({ id, ...data }: any = {}) => ({
-    url: `/admin/news/${id}/telegram/schedule`,
+    url: `${telegramPostUrl(id)}/schedule`,
     method: 'post',
     data,
 }));

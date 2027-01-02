@@ -12,6 +12,7 @@ import {
     TableRow,
     Typography,
 } from '@mui/material';
+import TelegramIcon from '@mui/icons-material/Telegram';
 import moment from 'moment';
 import { useTranslation } from '@/modules/i18next';
 import {
@@ -26,12 +27,13 @@ import {
 export interface NewsTelegramQueueProps {
     queue: TelegramQueue;
     channels: TelegramChannel[];
+    onCreate: () => void;
     onEdit: (item: TelegramQueueItem) => void;
     onChange: () => void;
 }
 
 /** Чарга адкладзеных пастоў (NEWS-A9): чаканыя і няўдалыя. Адпраўленыя знікаюць і атрымліваюць пазнаку ў спісе навін */
-export const NewsTelegramQueue = ({ queue, channels, onEdit, onChange }: NewsTelegramQueueProps) => {
+export const NewsTelegramQueue = ({ queue, channels, onCreate, onEdit, onChange }: NewsTelegramQueueProps) => {
     const { t }: { t: any } = useTranslation();
     const dispatch = useDispatch();
     const [busy, setBusy] = React.useState(false);
@@ -76,10 +78,14 @@ export const NewsTelegramQueue = ({ queue, channels, onEdit, onChange }: NewsTel
 
     return (
         <Box component="section" display="grid" gap={1}>
-            <Typography variant="h6" component="h2">
-                {t('admin.telegram.queue_title')}
-            </Typography>
-            {!queue.running ? <Alert severity="warning">{t('admin.telegram.not_running')}</Alert> : null}
+            <Box display="flex" alignItems="center" justifyContent="space-between" gap={2} flexWrap="wrap">
+                <Typography variant="h6" component="h2">
+                    {t('admin.telegram.queue_title')}
+                </Typography>
+                <Button variant="contained" startIcon={<TelegramIcon />} onClick={onCreate}>
+                    {t('admin.telegram.own_post')}
+                </Button>
+            </Box>
             {notice ? (
                 <Alert severity={notice.severity} onClose={() => setNotice(null)}>
                     {notice.text}

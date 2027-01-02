@@ -63,6 +63,8 @@ export const NewsTab = () => {
     const [queue, setQueue] = React.useState<TelegramQueue | null>(null);
     const [queuedEdit, setQueuedEdit] = React.useState<TelegramQueueItem | null>(null);
 
+    const [ownPost, setOwnPost] = React.useState(false);
+
     const loadQueue = React.useCallback(
         () =>
             dispatch(getTelegramQueueRequest({}, { onSuccess: ({ data }: { data: TelegramQueue }) => setQueue(data) })),
@@ -93,9 +95,9 @@ export const NewsTab = () => {
         return () => clearInterval(timer);
     }, [isWaiting, refresh]);
 
-    /** Пакуль каналаў няма, кнопка «У TG» вядзе ў налады */
-    const openTelegram = (id: string) =>
-        telegram?.bot && telegram.settings.channels.length ? setSendId(id) : setSettingsOpen(true);
+    /** Пакуль каналаў няма, «У TG» і «Свой пост» вядуць у налады */
+    const openTelegram = (open: () => void) =>
+        telegram?.bot && telegram.settings.channels.length ? open() : setSettingsOpen(true);
 
     /** Агульная абгортка: confirm → запыт → паведамленне → абнаўленне */
     const run = (confirmText: string, action: any, payload: any, onDone: (data: any) => string) => {
@@ -127,6 +129,7 @@ export const NewsTab = () => {
     const closeDialog = () => {
         setSendId(null);
         setQueuedEdit(null);
+        setOwnPost(false);
     };
     const totalPages = Math.ceil((list?.total || 0) / PAGE_SIZE);
 
@@ -188,10 +191,11 @@ export const NewsTab = () => {
                 </Box>
             </Box>
 
-            {telegram && queue && (telegram.settings.channels.length || queue.items.length) ? (
+            {telegram && queue ? (
                 <NewsTelegramQueue
                     queue={queue}
                     channels={telegram.settings.channels}
+                    onCreate={() => openTelegram(() => setOwnPost(true))}
                     onEdit={setQueuedEdit}
                     onChange={refresh}
                 />
@@ -297,7 +301,7 @@ export const NewsTab = () => {
                                             // схаваную навіну бэкэнд не адпраўляе
                                             disabled={busy || !telegram || !queue || item.hidden}
                                             aria-label={t('admin.telegram.send_label', { title: item.title })}
-                                            onClick={() => openTelegram(item._id)}
+                                            onClick={() => openTelegram(() => setSendId(item._id))}
                                         >
                                             {t('admin.telegram.send_short')}
                                         </Button>
@@ -346,10 +350,10 @@ export const NewsTab = () => {
                     onClose={() => setSettingsOpen(false)}
                 />
             ) : null}
-            {telegram && queue && (queuedEdit || sendItem) ? (
+            {telegram && queue && (queuedEdit || sendItem || ownPost) ? (
                 <NewsTelegramDialog
-                    key={queuedEdit?._id ?? sendId}
-                    item={sendItem ?? { _id: queuedEdit?.newsId ?? '' }}
+                    key={queuedEdit?._id ?? sendId ?? 'own'}
+                    item={sendItem ?? (queuedEdit?.newsId ? { _id: queuedEdit.newsId } : undefined)}
                     settings={telegram.settings}
                     queue={queue}
                     queued={queuedEdit ?? undefined}

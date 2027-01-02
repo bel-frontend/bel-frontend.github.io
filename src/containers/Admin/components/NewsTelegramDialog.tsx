@@ -31,6 +31,7 @@ import {
     TelegramSettings,
     updateTelegramQueueRequest,
 } from '@/modules/admin';
+import { ImageUploadButton } from './ImageUploadButton';
 
 const PREVIEW_DELAY_MS = 400;
 /** Фармат поля datetime-local: мясцовы час без пояса */
@@ -40,8 +41,8 @@ const DISPLAY_TIME = 'DD.MM.YYYY, HH:mm';
 type When = 'now' | 'queue' | 'time';
 
 export interface NewsTelegramDialogProps {
-    /** Навіны са спіса або з чаргі: у чарзе можа быць тая, якой на сайце ўжо няма */
-    item: Pick<AdminNewsItem, '_id' | 'telegram'>;
+    /** Навіна са спіса або з чаргі (на сайце яе ўжо можа не быць). Няма — свой пост */
+    item?: Pick<AdminNewsItem, '_id' | 'telegram'>;
     settings: TelegramSettings;
     queue: TelegramQueue;
     /** Рэдагаванне паста з чаргі */
@@ -64,10 +65,12 @@ export const NewsTelegramDialog = ({
 }: NewsTelegramDialogProps) => {
     const { t }: { t: any } = useTranslation();
     const dispatch = useDispatch();
-    const isSent = (chatId: string) => Boolean(item.telegram?.some((post) => post.chatId === chatId));
+    const isOwn = !item;
+    const isSent = (chatId: string) => Boolean(item?.telegram?.some((post) => post.chatId === chatId));
     const waiting = (chatId: string) =>
         queue.items.find(
             (other) =>
+                item &&
                 other.newsId === item._id &&
                 other._id !== queued?._id &&
                 other.status !== 'failed' &&
@@ -91,8 +94,13 @@ export const NewsTelegramDialog = ({
     const [time, setTime] = React.useState(() =>
         moment(queued && moment(queued.scheduledAt).isAfter() ? queued.scheduledAt : queue.nextSlot).format(INPUT_TIME),
     );
-    /** null — адмін тэкст не мяняў, паказваем той, што прыслаў бэкэнд */
-    const [edited, setEdited] = React.useState<string | null>(null);
+    const timeInput = React.useRef<HTMLInputElement>(null);
+    /** Новы свой пост пачынаецца з аднаго подпісу */
+    const ownStart = settings.signature ? `\n\n${settings.signature}` : '';
+    /** null — тэкст навіны адмін не мяняў, паказваем той, што прыслаў бэкэнд */
+    const [edited, setEdited] = React.useState<string | null>(isOwn ? (queued?.markdown ?? ownStart) : null);
+    /** Выява свайго паста; у навіны яна свая */
+    const [ownImage, setOwnImage] = React.useState(queued?.imageUrl ?? '');
     const [preview, setPreview] = React.useState<TelegramPreview | null>(null);
     const [error, setError] = React.useState('');
     const [results, setResults] = React.useState<TelegramSendResult[]>([]);
@@ -100,13 +108,22 @@ export const NewsTelegramDialog = ({
 
     const errorText = (failure: any) => failure?.response?.data?.message || t('admin.telegram.error');
 
+    const isEmpty = isOwn && (!edited?.trim() || edited.trim() === settings.signature.trim());
+
     React.useEffect(() => {
+        if (isEmpty) {
+            setPreview(null);
+            setError('');
+            return undefined;
+        }
         let active = true;
         const timer = setTimeout(
             () =>
                 dispatch(
-                    (queued ? previewTelegramQueueRequest : previewNewsTelegramRequest)(
-                        { id: queued?._id ?? item._id, withImage, ...(edited !== null && { markdown: edited }) },
+                    (queued && item ? previewTelegramQueueRequest : previewNewsTelegramRequest)(
+                        item
+                            ? { id: queued?._id ?? item._id, withImage, ...(edited !== null && { markdown: edited }) }
+                            : { markdown: edited, imageUrl: ownImage },
                         {
                             onSuccess: ({ data }: { data: TelegramPreview }) => {
                                 if (!active) return;
@@ -124,12 +141,18 @@ export const NewsTelegramDialog = ({
             clearTimeout(timer);
         };
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [dispatch, item._id, queued?._id, withImage, edited]);
+    }, [dispatch, item?._id, queued?._id, withImage, edited, ownImage, isEmpty]);
 
     const text = edited ?? preview?.markdown ?? '';
     const repeat = chatIds.some(isTaken);
 
-    const post = { chatIds, markdown: text, withImage, silent, repeat };
+    const post = {
+        chatIds,
+        markdown: text,
+        silent,
+        repeat,
+        ...(isOwn ? { withImage: Boolean(ownImage), imageUrl: ownImage } : { withImage }),
+    };
     const onFailure = (failure: any) => {
         setBusy(false);
         setError(errorText(failure));
@@ -143,7 +166,7 @@ export const NewsTelegramDialog = ({
             (queued ? updateTelegramQueueRequest : scheduleTelegramRequest)(
                 {
                     ...post,
-                    id: queued?._id ?? item._id,
+                    id: queued?._id ?? item?._id,
                     ...(when === 'time' && { scheduledAt: moment(time).toISOString() }),
                 },
                 {
@@ -165,7 +188,7 @@ export const NewsTelegramDialog = ({
         setResults([]);
         dispatch(
             sendNewsTelegramRequest(
-                { id: item._id, ...post },
+                { id: item?._id, ...post },
                 {
                     onSuccess: ({ data }: { data: { results: TelegramSendResult[] } }) => {
                         setBusy(false);
@@ -180,11 +203,24 @@ export const NewsTelegramDialog = ({
         );
     };
 
+    const openPicker = () => {
+        setWhen('time');
+        try {
+            timeInput.current?.showPicker();
+        } catch {
+            // стары браўзер: час можна набраць у полі
+        }
+    };
+    /** Напісаны тэкст не губляем ад выпадковага кліку міма акна */
+    const dismiss = () => {
+        if (!busy && (results.length || edited === null || isEmpty)) onClose();
+    };
+
     const submitLabel = when === 'now' ? (busy ? 'sending' : 'send') : queued ? 'save' : 'schedule';
 
     return (
-        <Dialog open onClose={busy ? undefined : onClose} fullWidth maxWidth="md">
-            <DialogTitle>{t(queued ? 'admin.telegram.edit_title' : 'admin.telegram.send_title')}</DialogTitle>
+        <Dialog open onClose={dismiss} fullWidth maxWidth="md">
+            <DialogTitle>{t(`admin.telegram.${queued ? 'edit_title' : isOwn ? 'own_post' : 'send_title'}`)}</DialogTitle>
             <DialogContent>
                 <Box display="grid" gap={3} gridTemplateColumns={{ xs: 'minmax(0, 1fr)', md: 'repeat(2, minmax(0, 1fr))' }}>
                     <Box display="grid" gap={1.5} alignContent="start">
@@ -214,20 +250,44 @@ export const NewsTelegramDialog = ({
                             ))}
                         </Box>
                         <Box>
-                            <FormControlLabel
-                                control={
-                                    <Checkbox
-                                        checked={withImage && Boolean(preview?.imageUrl)}
-                                        disabled={busy || !preview?.imageUrl}
-                                        onChange={(event) => setWithImage(event.target.checked)}
+                            {isOwn ? (
+                                <Box display="flex" alignItems="center" gap={1}>
+                                    {ownImage ? (
+                                        // eslint-disable-next-line @next/next/no-img-element
+                                        <img
+                                            src={ownImage}
+                                            alt=""
+                                            style={{ width: 64, height: 48, objectFit: 'cover', borderRadius: 4 }}
+                                        />
+                                    ) : null}
+                                    <ImageUploadButton
+                                        label={t(`admin.telegram.${ownImage ? 'image_replace' : 'image_add'}`)}
+                                        disabled={busy}
+                                        onUploaded={setOwnImage}
+                                        onError={(message) => setError(message || t('admin.telegram.error'))}
                                     />
-                                }
-                                label={t(
-                                    preview && !preview.imageUrl
-                                        ? 'admin.telegram.no_image'
-                                        : 'admin.telegram.with_image',
-                                )}
-                            />
+                                    {ownImage ? (
+                                        <Button color="error" disabled={busy} onClick={() => setOwnImage('')}>
+                                            {t('admin.telegram.remove')}
+                                        </Button>
+                                    ) : null}
+                                </Box>
+                            ) : (
+                                <FormControlLabel
+                                    control={
+                                        <Checkbox
+                                            checked={withImage && Boolean(preview?.imageUrl)}
+                                            disabled={busy || !preview?.imageUrl}
+                                            onChange={(event) => setWithImage(event.target.checked)}
+                                        />
+                                    }
+                                    label={t(
+                                        preview && !preview.imageUrl
+                                            ? 'admin.telegram.no_image'
+                                            : 'admin.telegram.with_image',
+                                    )}
+                                />
+                            )}
                             <FormControlLabel
                                 control={
                                     <Checkbox
@@ -262,23 +322,23 @@ export const NewsTelegramDialog = ({
                                     ),
                                 )}
                             </RadioGroup>
-                            {when === 'time' ? (
-                                <TextField
-                                    type="datetime-local"
-                                    size="small"
-                                    fullWidth
-                                    label={t('admin.telegram.time')}
-                                    helperText={t('admin.telegram.time_hint')}
-                                    value={time}
-                                    disabled={busy}
-                                    InputLabelProps={{ shrink: true }}
-                                    inputProps={{ min: moment().format(INPUT_TIME) }}
-                                    onChange={(event) => setTime(event.target.value)}
-                                />
-                            ) : null}
-                            {when !== 'now' && !queue.running ? (
-                                <Alert severity="warning">{t('admin.telegram.not_running')}</Alert>
-                            ) : null}
+                            <TextField
+                                type="datetime-local"
+                                size="small"
+                                fullWidth
+                                sx={{ mt: 1 }}
+                                label={t('admin.telegram.date_time')}
+                                helperText={t('admin.telegram.time_hint')}
+                                value={time}
+                                disabled={busy}
+                                inputRef={timeInput}
+                                InputLabelProps={{ shrink: true }}
+                                inputProps={{ min: moment().format(INPUT_TIME), onClick: openPicker }}
+                                onChange={(event) => {
+                                    setTime(event.target.value);
+                                    setWhen('time');
+                                }}
+                            />
                         </Box>
                         <TextField
                             fullWidth
@@ -288,7 +348,7 @@ export const NewsTelegramDialog = ({
                             label={t('admin.telegram.text')}
                             helperText={t('admin.telegram.text_hint')}
                             value={text}
-                            disabled={busy || !preview}
+                            disabled={busy || (!isOwn && !preview)}
                             onChange={(event) => setEdited(event.target.value)}
                         />
                     </Box>
@@ -298,12 +358,17 @@ export const NewsTelegramDialog = ({
                             {t('admin.telegram.preview')}
                             {preview ? ` · ${t('admin.telegram.messages', { count: preview.messages.length })}` : ''}
                         </Typography>
+                        {isEmpty ? (
+                            <Typography variant="body2" color="text.secondary">
+                                {t('admin.telegram.preview_empty')}
+                            </Typography>
+                        ) : null}
                         {preview?.messages.map((html, index) => (
                             <Box
                                 key={index}
                                 sx={{ border: 1, borderColor: 'divider', borderRadius: 2, overflow: 'hidden' }}
                             >
-                                {index === 0 && withImage && preview.imageUrl ? (
+                                {index === 0 && (isOwn || withImage) && preview.imageUrl ? (
                                     // eslint-disable-next-line @next/next/no-img-element
                                     <img
                                         src={preview.imageUrl}
